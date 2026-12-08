@@ -1,0 +1,162 @@
+{
+ "filename": "Rule mistakes that cost pros big",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 3,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "One tiny rules mistake can cost a pro a fortune.",
+    "These three really happened."
+   ],
+   "top": "ONE TINY RULES MISTAKE",
+   "punch": "COST THEM BIG.",
+   "sub": "Three true stories.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "STORY #1",
+   "headline": [
+    "One club too many",
+    "at *THE OPEN*."
+   ],
+   "lines": [
+    "Number one. Ian Woosnam, final round of the two thousand one Open Championship.",
+    "On the second tee, his caddie found a spare driver in the bag. Fifteen clubs. The limit is fourteen.",
+    "Two-stroke penalty. He finished tied for third."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "15 clubs",
+    "label": "The limit is 14.",
+    "cue": 1,
+    "delay": 1.2,
+    "note": {
+     "text": "2-stroke penalty · finished tied 3rd",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "STORY #2",
+   "headline": [
+    "A wrong number cost",
+    "him a *MASTERS*",
+    "playoff."
+   ],
+   "lines": [
+    "Number two. Roberto De Vicenzo, the nineteen sixty-eight Masters.",
+    "He birdied the seventeenth, but his playing partner marked a four, and De Vicenzo signed the card.",
+    "The higher score had to stand. He missed a playoff by one shot. His words? What a stupid I am."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "What he made on 17",
+      "value": "3",
+      "frac": 0.75,
+      "color": "accent",
+      "cue": 1
+     },
+     {
+      "label": "What he signed for",
+      "value": "4",
+      "frac": 1.0,
+      "color": "red",
+      "cue": 1,
+      "delay": 2.2
+     }
+    ],
+    "note": {
+     "text": "Missed the playoff by one shot.",
+     "cue": 2,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "STORY #3",
+   "headline": [
+    "Disqualified",
+    "over a *TOWEL*."
+   ],
+   "lines": [
+    "Number three. Craig Stadler, Torrey Pines, nineteen eighty-seven.",
+    "Under a tree, he knelt on a towel to keep his pants dry. That's building a stance. Two-stroke penalty.",
+    "TV viewers called it in after he'd signed his card. Disqualified. Thirty-seven thousand dollars, gone.",
+    "Eight years later, he cut that tree down with a chainsaw."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "$37,000",
+    "label": "lost over one towel",
+    "cue": 2,
+    "note": {
+     "text": "1995: he cut the tree down with a chainsaw.",
+     "cue": 3
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 3
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which one hurts the most? Comment one, two, or three.",
+    "And send this to the friend who never counts his clubs."
+   ],
+   "headline": [
+    "Which one",
+    "hurts the most?"
+   ],
+   "chip": "Comment 1, 2 or 3",
+   "notes": [
+    "Send this to the friend who",
+    "*never counts his clubs.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "DISQUALIFIED",
+    "color": "white",
+    "size": 150
+   },
+   {
+    "text": "FOR A TOWEL?!",
+    "color": "accent",
+    "size": 170
+   }
+  ],
+  "chip": "+ 2 more costly rule mistakes",
+  "chip_y": 1520
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "filename": "Golf myth or fact",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 4,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Golfers repeat these four facts all the time.",
+    "Let's see which ones are actually true."
+   ],
+   "top": "GOLF MYTH",
+   "punch": "OR FACT?",
+   "sub": "Four claims. Let's check.",
+   "bg": {
+    "kind": "course",
+    "tod": "sunset"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "MYTH OR FACT #1",
+   "headline": [
+    "GOLF stands for",
+    "*Gentlemen Only,*",
+    "*Ladies Forbidden*."
+   ],
+   "lines": [
+    "Number one. Golf stands for gentlemen only, ladies forbidden.",
+    "Myth. It's not an acronym at all. That's a twentieth-century joke.",
+    "The word most likely comes from an old word for club, like the Dutch kolf."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "MYTH",
+    "label": "not an acronym",
+    "cue": 1,
+    "note": {
+     "text": "Likely from an old word for club (Dutch: kolf).",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "MYTH OR FACT #2",
+   "headline": [
+    "18 holes, because",
+    "a bottle of Scotch",
+    "holds *18 SHOTS*."
+   ],
+   "lines": [
+    "Number two. A round has eighteen holes because a bottle of Scotch holds eighteen shots.",
+    "Myth. In seventeen sixty-four, St Andrews had twenty-two holes, and combined its shortest ones.",
+    "That left eighteen, and the rest of the golf world eventually followed."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "St Andrews before 1764",
+      "value": "22 holes",
+      "frac": 1.0,
+      "color": "alt",
+      "cue": 1,
+      "delay": 1.4
+     },
+     {
+      "label": "After 1764",
+      "value": "18 holes",
+      "frac": 0.82,
+      "color": "accent",
+      "cue": 1,
+      "delay": 3.2
+     }
+    ],
+    "note": {
+     "text": "MYTH: whisky had nothing to do with it.",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "MYTH OR FACT #3",
+   "headline": [
+    "Golf's hole size",
+    "dates back",
+    "to the *1820s*."
+   ],
+   "lines": [
+    "Number three. The size of the hole dates back to the eighteen twenties.",
+    "Fact. A hole cutter used at Musselburgh in eighteen twenty-nine was four and a quarter inches wide.",
+    "In eighteen ninety-one, the R and A made that the standard. It's still the rule today."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "4.25 in",
+    "label": "Musselburgh, 1829\nR&A standard since 1891",
+    "cue": 1,
+    "note": {
+     "text": "FACT. Still 108 mm today.",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "MYTH OR FACT #4",
+   "headline": [
+    "Ball on the lip?",
+    "You get *10 SECONDS*."
+   ],
+   "lines": [
+    "Number four. If your ball hangs on the lip, you only get ten seconds to wait for it.",
+    "Fact. You get a reasonable time to walk to the hole, plus ten seconds.",
+    "If it drops after that, it counts, but you add a penalty stroke."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "10 sec",
+    "label": "after you reach the hole",
+    "cue": 1,
+    "note": {
+     "text": "Drops later? It counts, plus 1 penalty stroke.",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "lip"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "How many did you get right? Comment your score out of four.",
+    "And send this to the buddy who still tells the whisky story."
+   ],
+   "headline": [
+    "How many did",
+    "you get right?"
+   ],
+   "chip": "Comment your score /4",
+   "notes": [
+    "Send this to the buddy who",
+    "*still tells the whisky story.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "sunset"
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "18 HOLES =",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "1 BOTTLE?",
+    "color": "accent",
+    "size": 190
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf myth or fact?",
+  "chip_y": 1520
+ }
+}
