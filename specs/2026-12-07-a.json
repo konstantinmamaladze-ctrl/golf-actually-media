@@ -1,0 +1,199 @@
+{
+ "filename": "Golf facts that sound fake",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 1,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "These four golf facts sound completely fake.",
+    "Every single one is true."
+   ],
+   "top": "THESE 4 GOLF FACTS",
+   "punch": "SOUND FAKE.",
+   "sub": "Every single one is true."
+  },
+  {
+   "type": "fact",
+   "chip": "FACT #1",
+   "headline": [
+    "Someone has played",
+    "golf on the *MOON*."
+   ],
+   "lines": [
+    "Number one. Someone has actually played golf on the Moon.",
+    "In February nineteen seventy-one, Apollo fourteen commander Alan Shepard hit two golf balls on the lunar surface.",
+    "His club? A six-iron head he snapped onto a tool meant for scooping up moon dust."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "1971",
+    "label": "Apollo 14 \u00b7 two golf balls\none makeshift 6-iron",
+    "cue": 1,
+    "note": {
+     "text": "The club head clipped onto a moon-dust scoop.",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "moon"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "FACT #2",
+   "headline": [
+    "*SCOTLAND*,",
+    "the home of golf,",
+    "once banned it."
+   ],
+   "lines": [
+    "Number two. Scotland, the home of golf, once banned it.",
+    "In fourteen fifty-seven, King James the Second's parliament outlawed golf, because men were playing instead of practising archery.",
+    "It didn't work. The ban had to be repeated in fourteen seventy-one, and again in fourteen ninety-one."
+   ],
+   "visual": {
+    "kind": "timeline",
+    "min": 1450,
+    "max": 1500,
+    "cue": 1,
+    "markers": [
+     {
+      "value": 1457,
+      "top": "1457",
+      "label": "Golf",
+      "sub": "banned",
+      "color": "red",
+      "cue": 1,
+      "delay": 0.6
+     },
+     {
+      "value": 1471,
+      "top": "1471",
+      "label": "Banned",
+      "sub": "again",
+      "color": "red",
+      "cue": 2,
+      "delay": 1.5
+     },
+     {
+      "value": 1491,
+      "top": "1491",
+      "label": "And",
+      "sub": "again",
+      "color": "red",
+      "cue": 2,
+      "delay": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "FACT #3",
+   "headline": [
+    "Golf balls used to be",
+    "stuffed with",
+    "*FEATHERS*."
+   ],
+   "lines": [
+    "Number three. Golf balls used to be stuffed with feathers.",
+    "The featherie was a leather pouch, packed with boiled feathers, about a top hat's worth per ball.",
+    "They were used for more than two hundred years, until rubbery gutta-percha balls took over in eighteen forty-eight."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "200+ years",
+    "label": "of hitting leather pouches\nfull of feathers",
+    "cue": 1,
+    "note": {
+     "text": "Replaced by gutta-percha balls in 1848.",
+     "cue": 2
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "FACT #4",
+   "headline": [
+    "A smooth golf ball",
+    "would fly about",
+    "*HALF AS FAR*."
+   ],
+   "lines": [
+    "Number four. Without dimples, your drive would go about half as far.",
+    "A dimpled ball drags a thin layer of turbulent air with it, which shrinks the wake behind the ball.",
+    "Hit a perfectly smooth one, and it would travel only about half the distance."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Dimpled ball",
+      "value": "Full drive",
+      "frac": 1.0,
+      "color": "accent",
+      "cue": 1
+     },
+     {
+      "label": "Smooth ball",
+      "value": "About half",
+      "frac": 0.5,
+      "color": "alt",
+      "cue": 2
+     }
+    ],
+    "note": {
+     "text": "Most golf balls have 300 to 500 dimples.",
+     "cue": 2,
+     "delay": 1.5
+    }
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which one did you not know? Comment the number.",
+    "And send this to your golf buddy who thinks he knows everything."
+   ],
+   "headline": [
+    "Which one",
+    "did you not know?"
+   ],
+   "chip": "Comment 1 to 4",
+   "notes": [
+    "Send this to your golf buddy",
+    "who knows *everything*."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "moon",
+   "ball": false
+  },
+  "t": 5.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "GOLF ON",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "THE MOON?!",
+    "color": "accent",
+    "size": 190
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 220
+  },
+  "chip": "+ 3 more facts that sound fake",
+  "chip_y": 1520
+ }
+}

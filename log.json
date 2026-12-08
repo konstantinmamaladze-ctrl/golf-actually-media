@@ -1,0 +1,27 @@
+{
+  "requests": [],
+  "made": [
+    {
+      "date": "2026-12-07",
+      "title": "Golf facts that sound fake",
+      "topics": [
+        "Alan Shepard hit golf balls on the Moon (Apollo 14, 1971)",
+        "Scotland banned golf in 1457 (repeated 1471, 1491)",
+        "Featherie balls stuffed with feathers for 200+ years until gutta-percha in 1848",
+        "A smooth ball flies about half as far as a dimpled one (300-500 dimples)"
+      ],
+      "video": "2026-12-07-golf-facts-that-sound-fake.mp4"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "How rare is a hole-in-one",
+      "topics": [
+        "Hole-in-one odds: average golfer 1 in 12,500 per par 3",
+        "Low handicapper ~1 in 5,000; tour pro ~1 in 3,000",
+        "Two players in the same group acing the same hole: 1 in 17 million",
+        "Two aces in one round: 1 in 67 million (Brian Harman, 2015 Barclays)"
+      ],
+      "video": "2026-12-07-how-rare-is-a-hole-in-one.mp4"
+    }
+  ]
+}

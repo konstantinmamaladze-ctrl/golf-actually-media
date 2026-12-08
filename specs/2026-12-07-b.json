@@ -1,0 +1,187 @@
+{
+ "filename": "How rare is a hole-in-one",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 2,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Your odds of making a hole-in-one are brutal.",
+    "Here are the real numbers."
+   ],
+   "top": "YOUR HOLE-IN-ONE ODDS",
+   "punch": "ARE BRUTAL.",
+   "sub": "Here are the real numbers.",
+   "bg": {
+    "kind": "hole",
+    "ball": "lip"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AVERAGE GOLFER",
+   "headline": [
+    "Your odds on",
+    "a single par 3"
+   ],
+   "lines": [
+    "If you're an average golfer, your odds of acing a par three are about one in twelve thousand five hundred.",
+    "That's the figure from the National Hole-in-One Registry."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "1 in 12,500",
+    "label": "average golfer",
+    "cue": 0,
+    "delay": 1.6,
+    "note": {
+     "text": "Source: National Hole-in-One Registry",
+     "cue": 1
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BETTER PLAYERS",
+   "headline": [
+    "Getting better",
+    "*HELPS*. A bit."
+   ],
+   "lines": [
+    "Getting better helps, but not as much as you'd think.",
+    "A low handicapper is still looking at about one in five thousand.",
+    "And even tour pros only ace it about once every three thousand tries."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Average golfer",
+      "value": "1 in 12,500",
+      "frac": 1.0,
+      "color": "red",
+      "cue": 0,
+      "delay": 1.0
+     },
+     {
+      "label": "Low handicapper",
+      "value": "1 in 5,000",
+      "frac": 0.4,
+      "color": "alt",
+      "cue": 1
+     },
+     {
+      "label": "Tour pro",
+      "value": "1 in 3,000",
+      "frac": 0.24,
+      "color": "accent",
+      "cue": 2
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "SAME FOURSOME",
+   "headline": [
+    "Two players in one group",
+    "ace the *SAME HOLE*"
+   ],
+   "lines": [
+    "Now it gets silly. Two players in the same foursome acing the same hole?",
+    "About one in seventeen million."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "1 in 17 million",
+    "label": "same group, same hole",
+    "cue": 1
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "TWO IN ONE ROUND",
+   "headline": [
+    "Two aces",
+    "in *ONE ROUND*"
+   ],
+   "lines": [
+    "And one player making two holes-in-one in the same round?",
+    "Roughly one in sixty-seven million.",
+    "Brian Harman pulled it off on the PGA Tour, at the twenty fifteen Barclays."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "1 in 67 million",
+    "label": "two holes-in-one, one round",
+    "cue": 1,
+    "note": {
+     "text": "Brian Harman did it at the 2015 Barclays.",
+     "cue": 2
+    }
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "So, have you ever made one? Comment yes or no.",
+    "And tag the friend who still hasn't."
+   ],
+   "headline": [
+    "Have you ever",
+    "made one?"
+   ],
+   "chip": "Comment YES or NO",
+   "notes": [
+    "Tag the friend who",
+    "*still hasn't.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "hole",
+   "ball": "lip"
+  },
+  "t": 4.0,
+  "y": 260,
+  "lines": [
+   {
+    "text": "HOLE-IN-ONE ODDS",
+    "color": "white",
+    "size": 96
+   },
+   {
+    "text": "1 IN 67",
+    "color": "accent",
+    "size": 220
+   },
+   {
+    "text": "MILLION",
+    "color": "accent",
+    "size": 220
+   }
+  ],
+  "chip": "Two aces. One round.",
+  "chip_y": 1540
+ }
+}
