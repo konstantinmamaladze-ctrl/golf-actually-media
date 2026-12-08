@@ -22,5 +22,9 @@ animated 3D-style golf scenes, synthesized music and a cover image.
    45–75 s, voice `am_michael` at speed 1.15, a `bg` per scene and a `thumbnail` block.
 5. Render: `python3 -I tool/make_short.py specs/<file>.json out/<a|b>` (add `--stills` first to check layout).
 6. Upload MP4 + cover to a release tagged with the date; commit specs and the updated `log.json`.
-7. Create Buffer **drafts** (YouTube type `short`, category 17 Sports) using the release asset URLs.
-   Do not schedule or publish without the owner's explicit approval.
+7. Schedule the posts in Buffer automatically (owner approved auto-posting on 2026-12-08), using the
+   raw.githubusercontent.com URLs of the MP4s on main: video A today 18:00, video B tomorrow 12:00
+   (Europe/Berlin), YouTube type `short`, category 17 Sports. Buffer allows max 3 YouTube posts per
+   day: check what is already scheduled/sent that day and move a post to the next free day if needed.
+   Instagram posts automatically only if the channel type is `business`; for a personal `profile`,
+   save the Reels as drafts and tell the owner to post them by hand.
