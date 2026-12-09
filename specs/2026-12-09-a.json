@@ -1,0 +1,115 @@
+{
+ "filename": "Golf rules that sound fake",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 5,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "These golf rules sound made up.",
+    "They are all in the official rule book."
+   ],
+   "top": "GOLF RULES THAT",
+   "punch": "SOUND FAKE.",
+   "sub": "All four are real.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "RULE #1",
+   "headline": ["Lost ball?", "You get *3 MINUTES*."],
+   "lines": [
+    "Number one. You only get three minutes to look for a lost ball.",
+    "Before twenty nineteen, it was five minutes.",
+    "After three minutes, the ball is officially lost, even if you find it a second later."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Before 2019", "value": "5 min", "frac": 1.0, "color": "alt", "cue": 1, "delay": 0.4},
+     {"label": "Since 2019", "value": "3 min", "frac": 0.6, "color": "accent", "cue": 1, "delay": 1.6}
+    ],
+    "note": {"text": "Rule 18.2: then it's officially lost.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "RULE #2",
+   "headline": ["You drop the ball", "from *KNEE HEIGHT*."],
+   "lines": [
+    "Number two. When you take relief, you drop the ball from knee height.",
+    "For years, golfers dropped from shoulder height.",
+    "Since twenty nineteen, it's straight down from your knee."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "KNEE",
+    "label": "not shoulder height",
+    "cue": 1,
+    "note": {"text": "Straight down, from knee height.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "RULE #3",
+   "headline": ["Putt with the", "*FLAGSTICK IN*."],
+   "lines": [
+    "Number three. You can putt with the flagstick still in the hole.",
+    "If your ball hits it, there's no penalty.",
+    "You just have to decide before you hit the putt."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "0",
+    "label": "penalty strokes",
+    "cue": 1,
+    "note": {"text": "Decide before the stroke.", "cue": 2}
+   },
+   "bg": {"kind": "hole", "ball": "in"}
+  },
+  {
+   "type": "fact",
+   "chip": "RULE #4",
+   "headline": ["Hit *YOURSELF*?", "No penalty."],
+   "lines": [
+    "Number four. If your ball accidentally hits you, your caddie, or your bag, there's no penalty.",
+    "And if you accidentally hit the ball twice in one swing? It counts as just one stroke."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {"text": "Ball hits you: *no penalty*", "cue": 0, "delay": 2.0},
+     {"text": "Hits your bag: *no penalty*", "cue": 0, "delay": 3.0},
+     {"text": "Double hit: *1 stroke*", "cue": 1, "delay": 1.5}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which one did you not know? Comment one, two, three, or four.",
+    "And send this to the friend who still drops from shoulder height."
+   ],
+   "headline": ["Which one", "did you not know?"],
+   "chip": "Comment 1, 2, 3 or 4",
+   "notes": ["Send this to the friend who", "*still drops from the shoulder.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "day"},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "ONLY 3 MINUTES", "color": "white", "size": 140},
+   {"text": "TO FIND IT?!", "color": "accent", "size": 170}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "+ 3 more golf rules that sound fake",
+  "chip_y": 1520
+ }
+}

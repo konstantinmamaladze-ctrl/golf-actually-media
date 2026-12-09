@@ -1,0 +1,116 @@
+{
+ "filename": "The golf ball has a speed limit",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 6,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Your golf ball has a legal speed limit.",
+    "And that's not even the weirdest equipment rule."
+   ],
+   "top": "YOUR GOLF BALL HAS",
+   "punch": "A SPEED LIMIT.",
+   "sub": "Gear rules that sound fake.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "GEAR FACT #1",
+   "headline": ["A golf ball can be", "*AS BIG* as you want."],
+   "lines": [
+    "Number one. A golf ball can't weigh more than one point six two ounces, about forty-six grams.",
+    "It can't be smaller than one point six eight inches across.",
+    "But there's no maximum size. Bigger is legal, it just flies worse."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "1.62 oz",
+    "label": "max weight · min 1.68 in wide",
+    "cue": 0,
+    "delay": 2.0,
+    "note": {"text": "No maximum size in the rules.", "cue": 2}
+   },
+   "bg": {"kind": "hole", "ball": "lip"}
+  },
+  {
+   "type": "fact",
+   "chip": "GEAR FACT #2",
+   "headline": ["Every ball must pass", "a *DISTANCE TEST*."],
+   "lines": [
+    "Number two. Every new ball is tested by a robot swinging at one hundred twenty miles per hour.",
+    "It can't carry and roll more than three hundred seventeen yards, plus a three-yard tolerance.",
+    "Go further, and it's illegal in competition."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "317 yds",
+    "label": "+ 3 yard tolerance",
+    "cue": 1,
+    "note": {"text": "Robot swing: 120 mph clubhead speed.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "GEAR FACT #3",
+   "headline": ["The *ROLLBACK*", "is on hold."],
+   "lines": [
+    "Number three. In twenty twenty-three, golf's rule makers announced a tougher test at one hundred twenty-five miles per hour.",
+    "The longest hitters would lose about thirteen to fifteen yards.",
+    "But in June twenty twenty-six, they put any change to the test on hold until twenty thirty."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Test swing today", "value": "120 mph", "frac": 0.96, "color": "alt", "cue": 0, "delay": 2.5},
+     {"label": "Proposed test", "value": "125 mph", "frac": 1.0, "color": "accent", "cue": 0, "delay": 4.0}
+    ],
+    "note": {"text": "Longest hitters: 13-15 yards shorter.", "cue": 1}
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "GEAR FACT #4",
+   "headline": ["Your driver has", "a *SIZE LIMIT*."],
+   "lines": [
+    "Number four. A driver head can't be bigger than four hundred sixty cubic centimeters.",
+    "And no club except a putter can be longer than forty-eight inches."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "460 cc",
+    "label": "max driver head size",
+    "cue": 0,
+    "delay": 2.2,
+    "note": {"text": "Max club length: 48 in (putters excepted).", "cue": 1}
+   },
+   "bg": {"kind": "course", "tod": "sunset"}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Should they roll the ball back? Comment yes or no.",
+    "And send this to the friend who blames his ball for every slice."
+   ],
+   "headline": ["Should they", "roll the ball back?"],
+   "chip": "Comment YES or NO",
+   "notes": ["Send this to the friend who", "*blames the ball for every slice.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "morning", "seed": 2},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "YOUR GOLF BALL", "color": "white", "size": 140},
+   {"text": "HAS A LIMIT?!", "color": "accent", "size": 170}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "Golf gear rules that sound fake",
+  "chip_y": 1520
+ }
+}
