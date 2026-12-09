@@ -26,5 +26,7 @@ animated 3D-style golf scenes, synthesized music and a cover image.
    raw.githubusercontent.com URLs of the MP4s on main: video A today 18:00, video B tomorrow 12:00
    (Europe/Berlin), YouTube type `short`, category 17 Sports. Buffer allows max 3 YouTube posts per
    day: check what is already scheduled/sent that day and move a post to the next free day if needed.
-   Instagram posts automatically only if the channel type is `business`; for a personal `profile`,
-   save the Reels as drafts and tell the owner to post them by hand.
+   Instagram (`golf_actually_34`) is connected as a `business` account since 2026-12-09: schedule the
+   Reels automatically at the same times as YouTube (type `reel`, shareToFeed). Only if it ever shows
+   as a personal `profile` again, save the Reels as drafts and tell the owner to reconnect it.
+   Attach videos as `{"video": {"url": "<raw MP4 URL>"}}`; Buffer's upload_asset lacks permission.
