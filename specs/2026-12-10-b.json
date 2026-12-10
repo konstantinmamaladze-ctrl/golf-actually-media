@@ -1,0 +1,122 @@
+{
+ "filename": "The Masters by the numbers",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 8,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "The Masters is golf's most exclusive tournament.",
+    "But some of its numbers sound completely fake."
+   ],
+   "top": "THE MASTERS",
+   "punch": "BY THE NUMBERS.",
+   "sub": "All four are real.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "NUMBER #1",
+   "headline": ["A sandwich for", "*$1.50*."],
+   "lines": [
+    "Number one. A pimento cheese sandwich at the Masters costs one dollar fifty.",
+    "It's been that price since two thousand two.",
+    "Even the most expensive things on the menu, beer and wine, are just six dollars."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "$1.50",
+    "label": "pimento cheese sandwich",
+    "cue": 0,
+    "delay": 2.0,
+    "note": {"text": "Same price since 2002. Beer: $6.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "NUMBER #2",
+   "headline": ["The green jacket", "*STAYS* at the club."],
+   "lines": [
+    "Number two. Members started wearing green jackets in nineteen thirty-seven.",
+    "The first champion to get one was Sam Snead, in nineteen forty-nine.",
+    "And only the defending champion can take it off the grounds."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Members' jackets", "value": "1937", "frac": 0.75, "color": "alt", "cue": 0, "delay": 2.0},
+     {"label": "First champion's jacket", "value": "1949", "frac": 1.0, "color": "accent", "cue": 1, "delay": 1.2}
+    ],
+    "note": {"text": "Only the defending champ takes it home.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "NUMBER #3",
+   "headline": ["*ZERO* phones", "for fans."],
+   "lines": [
+    "Number three. Fans at the Masters are not allowed to carry phones on the property.",
+    "Get caught, and you can be removed and lose your badge for good.",
+    "This year, former major champion Mark Calcavecchia was reportedly removed for using one."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "0",
+    "label": "phones allowed for patrons",
+    "cue": 0,
+    "delay": 2.0,
+    "note": {"text": "2026: Calcavecchia reportedly removed.", "cue": 2}
+   },
+   "bg": {"kind": "hole", "ball": "lip"}
+  },
+  {
+   "type": "fact",
+   "chip": "NUMBER #4",
+   "headline": ["The course was", "a *PLANT NURSERY*."],
+   "lines": [
+    "Number four. Augusta National sits on an old plant nursery called Fruitland.",
+    "It was run by the Berckmans family from eighteen fifty-eight to nineteen eighteen.",
+    "Their old house is now the clubhouse."
+   ],
+   "visual": {
+    "kind": "timeline",
+    "min": 1850,
+    "max": 1940,
+    "cue": 1,
+    "spans": [
+     {"from": 1858, "to": 1918, "label": "Fruitland Nurseries", "color": "accent", "side": "above", "cue": 1, "delay": 0.6}
+    ],
+    "markers": [
+     {"value": 1934, "top": "1934", "label": "1st", "sub": "Masters", "color": "alt", "cue": 2, "delay": 0.8}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which number surprised you most? Comment one, two, three, or four.",
+    "And send this to the friend who'd sneak a phone into Augusta."
+   ],
+   "headline": ["Which number", "surprised you?"],
+   "chip": "Comment 1, 2, 3 or 4",
+   "notes": ["Send this to the friend who'd", "*sneak a phone into Augusta.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "day"},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "A $1.50 LUNCH", "color": "white", "size": 140},
+   {"text": "AT THE MASTERS?!", "color": "accent", "size": 150}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "+ 3 more Masters numbers",
+  "chip_y": 1520
+ }
+}

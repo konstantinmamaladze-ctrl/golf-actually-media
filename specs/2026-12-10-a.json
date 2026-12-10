@@ -1,0 +1,117 @@
+{
+ "filename": "The first Open paid zero prize money",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 7,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Golf's oldest major started with eight players and no prize money.",
+    "The winner got a belt."
+   ],
+   "top": "THE FIRST OPEN PAID",
+   "punch": "ZERO.",
+   "sub": "Golf history that sounds fake.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "1860",
+   "headline": ["Only *8 PLAYERS*", "showed up."],
+   "lines": [
+    "October eighteen sixty, Prestwick, Scotland. The very first Open Championship.",
+    "Just eight professionals played.",
+    "Three rounds of a twelve-hole course, all on the same day."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "8",
+    "label": "players in the first Open",
+    "cue": 1,
+    "note": {"text": "3 rounds of 12 holes, in one day.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "THE PRIZE",
+   "headline": ["The winner got", "a *LEATHER BELT*."],
+   "lines": [
+    "Willie Park won by two strokes.",
+    "His prize? No money at all. Just a red leather belt with a silver buckle.",
+    "And he only got to keep it until the next Open."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "NO CASH",
+    "label": "just a red leather belt",
+    "cue": 1,
+    "note": {"text": "Kept only until the next Open.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "THE RULE",
+   "headline": ["Win it *3 TIMES*", "in a row, keep it."],
+   "lines": [
+    "The rule: win the belt three years in a row, and it's yours forever.",
+    "Young Tom Morris did it. Eighteen sixty-eight, sixty-nine, seventy.",
+    "So in eighteen seventy-one, there was no trophy, and no Open at all. Golf needed a new prize: the Claret Jug."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {"text": "1868: Young Tom *wins*", "cue": 1, "delay": 1.0},
+     {"text": "1869: *wins again*", "cue": 1, "delay": 2.2},
+     {"text": "1870: *keeps the belt*", "cue": 1, "delay": 3.2},
+     {"text": "1871: *no Open at all*", "color": "red", "mark": "!", "cue": 2, "delay": 0.8}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+  },
+  {
+   "type": "fact",
+   "chip": "THE RECORDS",
+   "headline": ["Still the *YOUNGEST*", "major champion."],
+   "lines": [
+    "Young Tom was seventeen when he first won. His dad finished second.",
+    "He's still the youngest major champion ever.",
+    "And his father, Old Tom, won the year before at forty-six. Still the oldest Open champion."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Young Tom, 1868", "value": "17", "frac": 0.37, "color": "accent", "cue": 0, "delay": 1.2},
+     {"label": "Old Tom, 1867", "value": "46", "frac": 1.0, "color": "alt", "cue": 2, "delay": 1.0}
+    ],
+    "note": {"text": "Youngest and oldest Open champions.", "cue": 2, "delay": 2.5}
+   },
+   "bg": {"kind": "hole", "ball": "in"}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you play for a belt or for cash? Comment belt or cash.",
+    "And send this to the friend who thinks golf was always about money."
+   ],
+   "headline": ["Belt", "or cash?"],
+   "chip": "Comment BELT or CASH",
+   "notes": ["Send this to the friend who", "*thinks golf was always about money.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "morning", "seed": 2},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "THE FIRST OPEN", "color": "white", "size": 140},
+   {"text": "PAID ZERO?!", "color": "accent", "size": 170}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "Golf history that sounds fake",
+  "chip_y": 1520
+ }
+}
