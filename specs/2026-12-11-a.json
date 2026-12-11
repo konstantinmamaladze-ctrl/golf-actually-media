@@ -1,0 +1,119 @@
+{
+ "filename": "She won the Olympics and never knew",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 9,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "The first American woman to win an Olympic event never found out she'd won.",
+    "Her sport? Golf."
+   ],
+   "top": "SHE WON THE OLYMPICS",
+   "punch": "AND NEVER KNEW.",
+   "sub": "Golf history that sounds fake.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "PARIS, 1900",
+   "headline": ["*47 SHOTS*", "for nine holes."],
+   "lines": [
+    "Paris, nineteen hundred. Margaret Abbott, a twenty-two-year-old American, entered a nine-hole women's tournament.",
+    "She shot forty-seven and won by two.",
+    "Her prize? Not a medal. An old porcelain bowl."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "47",
+    "label": "winning score over 9 holes",
+    "cue": 1,
+    "note": {"text": "Her prize: a porcelain bowl.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "THE TWIST",
+   "headline": ["She *NEVER* knew", "it was the Olympics."],
+   "lines": [
+    "Nobody told her it was part of the Olympic Games. She thought it was just a local championship.",
+    "Her mother played in the same event and finished tied for seventh.",
+    "Margaret died in nineteen fifty-five, still not knowing. A researcher finally pieced it together decades later."
+   ],
+   "visual": {
+    "kind": "timeline",
+    "min": 1890,
+    "max": 1996,
+    "cue": 0,
+    "markers": [
+     {"value": 1900, "top": "1900", "label": "Wins", "sub": "in Paris", "color": "accent", "cue": 0, "delay": 1.0},
+     {"value": 1955, "top": "1955", "label": "Dies", "sub": "never knew", "color": "red", "cue": 2, "delay": 0.5},
+     {"value": 1982, "top": "1980s", "label": "Truth", "sub": "comes out", "color": "alt", "cue": 2, "delay": 3.0}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "ST. LOUIS, 1904",
+   "headline": ["He celebrated", "on his *HANDS*."],
+   "lines": [
+    "Four years later in St. Louis, the field was seventy-four Americans and just three Canadians.",
+    "A forty-six-year-old Canadian, George Lyon, won gold.",
+    "At the awards dinner, he walked the length of the room on his hands."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Americans", "value": "74", "frac": 1.0, "color": "alt", "cue": 0, "delay": 2.5},
+     {"label": "Canadians", "value": "3", "frac": 0.06, "color": "accent", "cue": 0, "delay": 3.5}
+    ],
+    "note": {"text": "Winner: George Lyon, age 46.", "cue": 1, "delay": 0.8}
+   },
+   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+  },
+  {
+   "type": "fact",
+   "chip": "THE GAP",
+   "headline": ["Then golf vanished", "for *112 YEARS*."],
+   "lines": [
+    "And then golf disappeared from the Olympics.",
+    "It didn't come back until Rio, twenty sixteen.",
+    "A gap of one hundred and twelve years."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "112",
+    "label": "years without Olympic golf",
+    "cue": 1,
+    "note": {"text": "1904 St. Louis to 2016 Rio.", "cue": 2}
+   },
+   "bg": {"kind": "hole", "ball": "in"}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you rather win gold and never know, or know and finish fourth? Comment gold or fourth.",
+    "And send this to the friend who'd frame a scorecard from a local event."
+   ],
+   "headline": ["Gold", "or fourth?"],
+   "chip": "Comment GOLD or FOURTH",
+   "notes": ["Send this to the friend who'd", "*frame a local-event scorecard.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "morning", "seed": 2},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "OLYMPIC CHAMPION", "color": "white", "size": 130},
+   {"text": "...AND NEVER KNEW?!", "color": "accent", "size": 140}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "Golf history that sounds fake",
+  "chip_y": 1520
+ }
+}

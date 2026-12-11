@@ -1,0 +1,98 @@
+{
+ "filename": "How rare is an albatross",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 10,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "A hole-in-one is rare.",
+    "But there's a score in golf that's way, way rarer."
+   ],
+   "top": "RARER THAN AN ACE?",
+   "punch": "THE ALBATROSS.",
+   "sub": "Three under par on one hole.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "THE ODDS",
+   "headline": ["About *1 IN 6 MILLION*", "by one estimate."],
+   "lines": [
+    "An albatross, or double eagle, is three under par on a single hole. Usually a two on a par five.",
+    "One estimate puts the odds at six million to one.",
+    "A former U.S.G.A. handicap expert says it's closer to one in a million. Either way: rare."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Common estimate", "value": "1 in 6M", "frac": 1.0, "color": "accent", "cue": 1, "delay": 0.5},
+     {"label": "Expert's estimate", "value": "1 in 1M", "frac": 0.17, "color": "alt", "cue": 2, "delay": 1.5}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "THE MASTERS",
+   "headline": ["Only *4* in", "Masters history."],
+   "lines": [
+    "At the Masters, there have been only four albatrosses. Ever. One on each par five.",
+    "The first was Gene Sarazen in nineteen thirty-five. A four-wood from two hundred thirty-five yards on fifteen.",
+    "It erased a three-shot deficit, and he won the playoff."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {"text": "1935: Sarazen, *No. 15*", "cue": 1, "delay": 0.3},
+     {"text": "1967: Devlin, *No. 8*", "cue": 1, "delay": 1.3},
+     {"text": "1994: Maggert, *No. 13*", "cue": 1, "delay": 2.3},
+     {"text": "2012: Oosthuizen, *No. 2*", "cue": 1, "delay": 3.3}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "EVEN RARER",
+   "headline": ["A hole-in-one", "on a *PAR 5*."],
+   "lines": [
+    "And rarer still: the condor. A hole-in-one on a par five.",
+    "Only about five have ever been recorded.",
+    "The longest: Mike Crean, in Denver, two thousand two. He holed his drive on a five hundred seventeen yard hole."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "517 YDS",
+    "label": "longest hole-in-one on record",
+    "cue": 2,
+    "note": {"text": "Mike Crean, Denver, 2002. With a driver.", "cue": 2, "delay": 2.5}
+   },
+   "bg": {"kind": "hole", "ball": "in"}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Have you ever made an albatross? Comment yes or never.",
+    "And send this to the friend who's still waiting on their first birdie."
+   ],
+   "headline": ["Ever made", "an albatross?"],
+   "chip": "Comment YES or NEVER",
+   "notes": ["Send this to the friend who's", "*still waiting on a first birdie.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "day"},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "RARER THAN", "color": "white", "size": 140},
+   {"text": "A HOLE-IN-ONE?!", "color": "accent", "size": 150}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "1 in 6 million, by one estimate",
+  "chip_y": 1520
+ }
+}
