@@ -1,0 +1,203 @@
+{
+ "filename": "The golf tee was invented by a dentist",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 11,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "The golf tee was invented by a dentist.",
+    "And then a second dentist made it famous."
+   ],
+   "top": "THE GOLF TEE WAS",
+   "punch": "A DENTIST'S IDEA.",
+   "sub": "Golf history that sounds fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BEFORE TEES",
+   "headline": [
+    "You teed up on",
+    "*WET SAND*."
+   ],
+   "lines": [
+    "For centuries there was no tee. Golfers built a little mound of wet sand for every drive.",
+    "Courses kept a box of sand at each hole.",
+    "You shaped it by hand, or with a cone-shaped mold."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "1. Grab *wet sand*",
+      "cue": 1,
+      "delay": 0.2
+     },
+     {
+      "text": "2. Shape a *mound*",
+      "cue": 2,
+      "delay": 0.2
+     },
+     {
+      "text": "3. Balance the *ball*",
+      "cue": 2,
+      "delay": 1.4
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BOSTON, 1899",
+   "headline": [
+    "A dentist's",
+    "*PATENT*."
+   ],
+   "lines": [
+    "Enter Doctor George Franklin Grant, a Boston dentist, and the second African American to graduate from Harvard Dental School.",
+    "On December twelfth, eighteen ninety-nine, he patented a wooden tee with a rubber top.",
+    "U.S. patent number six three eight, nine two zero."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "638,920",
+    "label": "U.S. patent number",
+    "cue": 2,
+    "note": {
+     "text": "Granted Dec. 12, 1899.",
+     "cue": 1,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE TWIST",
+   "headline": [
+    "He never",
+    "*CASHED IN*."
+   ],
+   "lines": [
+    "But Doctor Grant never marketed it. He had tees made for himself and handed them out to friends.",
+    "Only in nineteen ninety-one did the U.S.G.A. recognize him as the original inventor of the wooden tee."
+   ],
+   "visual": {
+    "kind": "timeline",
+    "min": 1890,
+    "max": 2000,
+    "cue": 0,
+    "markers": [
+     {
+      "value": 1899,
+      "top": "1899",
+      "label": "Patent",
+      "sub": "wooden tee",
+      "color": "accent",
+      "cue": 0,
+      "delay": 0.5
+     },
+     {
+      "value": 1991,
+      "top": "1991",
+      "label": "Credit",
+      "sub": "from the USGA",
+      "color": "alt",
+      "cue": 1,
+      "delay": 1.5
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "DENTIST No. 2",
+   "headline": [
+    "Then came the",
+    "*REDDY TEE*."
+   ],
+   "lines": [
+    "In the early nineteen twenties, another dentist, William Lowell of New Jersey, made his own tee. First stained green, then red: the Reddy Tee.",
+    "He paid Walter Hagen and Joe Kirkwood to use them, and to leave them behind for fans.",
+    "By nineteen twenty-five, he was selling a hundred thousand dollars' worth of tees."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "$100,000",
+    "label": "in tee sales by 1925",
+    "cue": 2,
+    "note": {
+     "text": "Pushed by pro Walter Hagen.",
+     "cue": 1,
+     "delay": 0.5
+    }
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you rather tee up on a wooden peg, or a pile of wet sand? Comment tee or sand.",
+    "And send this to the friend who always forgets their tees."
+   ],
+   "headline": [
+    "Tee",
+    "or sand?"
+   ],
+   "chip": "Comment TEE or SAND",
+   "notes": [
+    "Send this to the friend who",
+    "*always forgets their tees.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "day"
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "INVENTED BY",
+    "color": "white",
+    "size": 140
+   },
+   {
+    "text": "A DENTIST?!",
+    "color": "accent",
+    "size": 160
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "The surprising story of the golf tee",
+  "chip_y": 1520
+ }
+}

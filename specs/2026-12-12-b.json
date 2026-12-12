@@ -1,0 +1,96 @@
+{
+ "filename": "The longest golf hole is a par 7",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 12,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "There's a golf hole that's over half a mile long.",
+    "And yes, it's a par seven."
+   ],
+   "top": "ONE GOLF HOLE.",
+   "punch": "PAR 7.",
+   "sub": "Golf's extremes, by the numbers.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "LONGEST HOLE",
+   "headline": ["*1,097 YARDS*.", "One hole."],
+   "lines": [
+    "At Gunsan Country Club in South Korea, the third hole is a par seven.",
+    "From the back tees it measures about one thousand ninety-seven yards. That's more than a kilometer.",
+    "The longest hole in the U.S.? An eight hundred forty-one yard par six in Virginia."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Gunsan No. 3, Korea", "value": "1,097 yd", "frac": 1.0, "color": "accent", "cue": 1, "delay": 0.5},
+     {"label": "Longest in the U.S.", "value": "841 yd", "frac": 0.77, "color": "alt", "cue": 2, "delay": 0.8}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "LONGEST COURSE",
+   "headline": ["*8,548 YARDS*", "of golf."],
+   "lines": [
+    "The longest course in the world, per Guinness World Records, is Jade Dragon Snow Mountain Golf Club in Lijiang, China.",
+    "Eight thousand five hundred forty-eight yards, par seventy-two, with a seven hundred eleven yard par five.",
+    "It sits about ten thousand eight hundred feet up, so the carts carry oxygen."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "8,548",
+    "label": "yards, par 72",
+    "cue": 1,
+    "note": {"text": "Altitude: about 10,800 feet.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "LOWEST COURSE",
+   "headline": ["*214 FEET*", "below sea level."],
+   "lines": [
+    "And the lowest course on Earth: Furnace Creek, in Death Valley, California.",
+    "Its fifth green sits two hundred fourteen feet below sea level.",
+    "In the hottest months it often hits a hundred and twenty degrees, so rounds have to start early."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "-214 FT",
+    "label": "lowest golf course on Earth",
+    "cue": 1,
+    "note": {"text": "Summer: often 120 degrees F.", "cue": 2}
+   },
+   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which would you rather play: the eleven-hundred-yard par seven, or Death Valley in July? Comment par seven or desert.",
+    "And send this to the friend who always plays the back tees."
+   ],
+   "headline": ["Par 7", "or desert?"],
+   "chip": "Comment PAR 7 or DESERT",
+   "notes": ["Send this to the friend who", "*always plays the back tees.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "morning", "seed": 2},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "A 1,097-YARD", "color": "white", "size": 140},
+   {"text": "PAR 7?!", "color": "accent", "size": 170}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "Golf's extremes, by the numbers",
+  "chip_y": 1520
+ }
+}
