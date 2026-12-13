@@ -1,0 +1,116 @@
+{
+ "filename": "A 64-year-old hit a 515-yard drive",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 13,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "The longest drive ever hit in competition went five hundred fifteen yards.",
+    "And the man who hit it was sixty-four."
+   ],
+   "top": "A 64-YEAR-OLD HIT IT",
+   "punch": "515 YARDS.",
+   "sub": "Golf records that sound fake.",
+   "bg": {"kind": "course", "ball": "flight"}
+  },
+  {
+   "type": "fact",
+   "chip": "LAS VEGAS, 1974",
+   "headline": ["Past the", "*GREEN*."],
+   "lines": [
+    "At the nineteen seventy-four U.S. National Seniors Open in Las Vegas, Mike Austin stood on the fifth tee.",
+    "A four hundred fifty yard par four.",
+    "His drive ran sixty-five yards past the flag. Guinness listed it as the longest drive in competition."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "515 yd",
+    "label": "on a 450-yard par 4",
+    "cue": 1,
+    "note": {"text": "Austin was 64 years old.", "cue": 2, "delay": 0.3}
+   },
+   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+  },
+  {
+   "type": "fact",
+   "chip": "THE GEAR",
+   "headline": ["With a", "*WOODEN* driver."],
+   "lines": [
+    "No titanium. He used a persimmon wood driver with a steel shaft,",
+    "and a balata-covered ball.",
+    "His secret helper: a tailwind of around twenty-seven miles an hour."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {"text": "*Persimmon* wood driver", "cue": 0, "delay": 1.2},
+     {"text": "*Balata*-covered ball", "cue": 1, "delay": 0.2},
+     {"text": "About *27 mph* tailwind", "cue": 2, "delay": 0.8}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "day"}
+  },
+  {
+   "type": "fact",
+   "chip": "PGA TOUR RECORD",
+   "headline": ["The pros?", "*SHORTER*."],
+   "lines": [
+    "The official PGA Tour ShotLink record is shorter.",
+    "Davis Love the Third hit four hundred seventy-six yards at Kapalua in two thousand four.",
+    "Max Homa beat it by a single yard in twenty twenty-four."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {"label": "Mike Austin, 1974", "value": "515 yd", "frac": 1.0, "color": "accent", "cue": 0, "delay": 0.3},
+     {"label": "Davis Love III, 2004", "value": "476 yd", "frac": 0.92, "color": "alt", "cue": 1, "delay": 0.8},
+     {"label": "Max Homa, 2024", "value": "477 yd", "frac": 0.93, "color": "alt", "cue": 2, "delay": 0.5}
+    ]
+   },
+   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+  },
+  {
+   "type": "fact",
+   "chip": "THE ASTERISK",
+   "headline": ["Then the", "*CART PATH*."],
+   "lines": [
+    "Unofficially, Carl Cooper went way farther at the nineteen ninety-two Texas Open.",
+    "His drive hit a downhill cart path and rolled behind the twelfth green.",
+    "His caddie measured seven hundred eighty-seven yards. He still made double bogey."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "787 yd",
+    "label": "per his caddie, 1992",
+    "cue": 2,
+    "note": {"text": "Never officially measured.", "cue": 2, "delay": 1.5}
+   },
+   "bg": {"kind": "hole", "ball": "in"}
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What's the longest drive you've ever hit? Comment your yardage.",
+    "And send this to the friend who swears they drive it three hundred."
+   ],
+   "headline": ["Your longest", "drive?"],
+   "chip": "Comment your YARDAGE",
+   "notes": ["Send this to the friend who", "*swears they hit it 300.*"]
+  }
+ ],
+ "thumbnail": {
+  "bg": {"kind": "course", "tod": "morning", "seed": 2},
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {"text": "515 YARDS", "color": "white", "size": 160},
+   {"text": "AT AGE 64?!", "color": "accent", "size": 150}
+  ],
+  "ball": {"x": 540, "y": 1200, "r": 200},
+  "chip": "The longest drive in competition",
+  "chip_y": 1520
+ }
+}
