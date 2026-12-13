@@ -398,9 +398,11 @@ def make_hole(dur, mode="in", z=(1.0, 1.1)):
 
 
 # ---------------------------------------------------------------- factory
-def make_bg(spec, dur, idx):
+def make_bg(spec, dur, idx, cues=None):
     spec = spec or {}
     kind = spec.get("kind", "course")
+    if kind == "replay":
+        return make_replay(spec, dur, cues)
     if kind == "moon":
         return make_moon(dur, ball=spec.get("ball", True))
     if kind == "hole":
@@ -408,3 +410,349 @@ def make_bg(spec, dur, idx):
     tods = ["day", "sunset", "morning"]
     return make_course(dur, tod=spec.get("tod", tods[idx % 3]), seed=spec.get("seed", 1 + idx % 3),
                        ball=spec.get("ball", "rest"))
+
+
+# ---------------------------------------------------------------- replay: the real event, re-created
+# A broadcast-style 3D flyover of a hole in real yards, with the actual shot(s) animated
+# (ball flight + tracer, bounces, roll, live yardage counter, ball dropping into the cup).
+# World coords are yards: x = left(-)/right(+) of the tee, y = distance from the tee, z = height.
+import os as _os
+
+def _font_path():
+    for p in ("/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf", "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        if _os.path.exists(p):
+            return p
+
+
+@lru_cache(None)
+def _font(size):
+    from PIL import ImageFont
+    return ImageFont.truetype(_font_path(), size)
+
+
+def _tag(img, text, cx, cy, size=40, fg=(255, 255, 255), bg=(10, 28, 16), alpha=1.0):
+    """rounded label centred at (cx, cy)"""
+    if alpha <= 0.01:
+        return
+    f = _font(size)
+    w = int(f.getlength(text)) + size; h = int(size * 1.45)
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2, fill=bg + (int(200 * alpha),))
+    d.text((size // 2, int(size * 0.18)), text, font=f, fill=fg + (int(255 * alpha),))
+    _paste(img, lay, int(cx - w / 2), int(cy - h / 2))
+
+
+RESULT_Y = 1620          # result banner sits low in the frame, clear of the headline (y 400-800)
+
+
+class _Proj:
+    """perspective camera above the tee and a little to one side (broadcast angle), framed so the tee sits at
+    (tee_x, bottom) on screen and `far` yards out sits at (far_x, top). The side offset is what makes a ball's
+    flight show as an arc above its ground track instead of overlapping it."""
+    def __init__(self, far, bottom=1740, top=900, back=0.4, lat=40.0, tee_x=660, far_x=420):
+        self.cb = back * far
+        ratio = (far + self.cb) / self.cb
+        self.hz = (top * ratio - bottom) / (ratio - 1)
+        self.A = (bottom - self.hz) * self.cb
+        # lateral scale: `lat` yards at the far end span ~ 120 px
+        self.f = 120 * (far + self.cb) / lat
+        self.H = self.A / self.f            # camera height in yards
+        k = 1 / self.cb - 1 / (far + self.cb)
+        self.off = (tee_x - far_x) / (self.f * k)          # camera sits `off` yards left of the tee line
+        self.cx = tee_x - self.f * self.off / self.cb
+
+    def __call__(self, x, y, z=0.0):
+        d = max(1.0, y + self.cb)
+        return self.cx + self.f * (x + self.off) / d, self.hz + self.A * (1 - z / self.H) / d
+
+    def inv_x(self, sx, d):
+        return (sx - self.cx) * d / self.f - self.off
+
+    def scale(self, y):
+        return self.f / max(1.0, y + self.cb)        # px per yard (lateral) at distance y
+
+
+def _fade(layer, a):
+    layer = layer.copy()
+    layer.putalpha(layer.getchannel("A").point(lambda v: int(v * a)))
+    return layer
+
+
+def _centerline(pts, y):
+    """x of the fairway centreline at distance y (vectorised); pts = [(x, y), ...] sorted by y"""
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    return np.interp(y, ys, xs)
+
+
+def _seg_dist(px, py, pts):
+    best = np.full(px.shape, 1e9)
+    for (x1, y1), (x2, y2) in zip(pts[:-1], pts[1:]):
+        dx, dy = x2 - x1, y2 - y1
+        L2 = dx * dx + dy * dy or 1e-9
+        u = np.clip(((px - x1) * dx + (py - y1) * dy) / L2, 0, 1)
+        best = np.minimum(best, np.hypot(px - (x1 + u * dx), py - (y1 + u * dy)))
+    return best
+
+
+def _hole_cfg(spec):
+    h = dict(spec.get("hole", {}))
+    L = float(h.get("length", 400))
+    green = h.get("green", [h.get("dogleg", 0), L])
+    h["green"] = [float(green[0]), float(green[1])]
+    h["route"] = h.get("route") or [[0, 0], [0, L * 0.55], h["green"]]
+    h["fairway_width"] = float(h.get("fairway_width", 42))
+    h["green_r"] = float(h.get("green_r", 16))
+    shots = spec.get("shots", [])
+    far_pts = [L] + [s["to"][1] for s in shots] + [p[1] for s in shots for p in s.get("via", [])]
+    for p in h.get("path", []):
+        far_pts.append(p[1])
+    h["far"] = float(spec.get("far", max(far_pts) * 1.06 + 15))
+    return h
+
+
+@lru_cache(None)
+def _replay_base(key):
+    import json as _j
+    spec = _j.loads(key)
+    h = _hole_cfg(spec)
+    cam = spec.get("camera", {})
+    P = _Proj(h["far"], lat=float(spec.get("lat", max(40.0, h["far"] * 0.08))),
+              tee_x=cam.get("tee_x", 660), far_x=cam.get("far_x", 420))
+    tod = TOD[spec.get("tod", "day")]
+    img = np.zeros((H, W, 3))
+    hz = int(P.hz)
+    # sky
+    sky_h = max(hz + 40, 2)
+    img[:sky_h] = vgrad(sky_h, W, tod["sky"])[:, :, :]
+    # ground: inverse projection per pixel
+    ys_s = np.arange(hz + 1, H)[:, None].astype(float)
+    d = P.A / (ys_s - P.hz)
+    wy = d - P.cb
+    wx = P.inv_x(np.arange(W)[None, :].astype(float), d)
+    wy = np.broadcast_to(wy, wx.shape)
+    c_rough = np.array(spec.get("rough", tod["fair"]), float) * 0.72
+    c_fair = np.array(tod["fair"], float) * 1.1
+    c_green = np.minimum(255, np.array(tod["fair"], float) * 1.38)
+    g = np.zeros(wx.shape + (3,)); g[:] = c_rough
+    noise = fbm(H - hz - 1, W, 5, octaves=6, base=10)
+    g *= (0.88 + 0.22 * noise)[..., None]
+    cx = _centerline(h["route"], wy)
+    fw = h["fairway_width"]
+    fair = (np.abs(wx - cx) < fw / 2) & (wy > 25) & (wy < h["green"][1] - h["green_r"] * 0.6)
+    stripes = (np.floor(wy / 14) % 2)[..., None]
+    gf = c_fair * (0.95 + 0.08 * stripes) * (0.93 + 0.14 * noise)[..., None]
+    g = np.where(fair[..., None], gf, g)
+    # tee box
+    tee = (np.abs(wx) < 9) & (wy > -9) & (wy < 6)
+    g = np.where(tee[..., None], c_fair * 1.12, g)
+    # extra greens (e.g. other holes the ball rolled past)
+    for eg in spec.get("hole", {}).get("other_greens", []):
+        m = np.hypot(wx - eg[0], (wy - eg[1]) * 1.15) < eg[2] if len(eg) > 2 else np.hypot(wx - eg[0], wy - eg[1]) < 14
+        g = np.where(m[..., None], c_green * 0.94, g)
+    # green with fringe
+    gd_ = np.hypot(wx - h["green"][0], (wy - h["green"][1]) * 1.1)
+    g = np.where((gd_ < h["green_r"] + 3)[..., None], c_fair * 1.18, g)
+    g = np.where((gd_ < h["green_r"])[..., None], c_green * (0.97 + 0.06 * noise)[..., None], g)
+    # bunkers [x, y, rx, ry]
+    for b in spec.get("hole", {}).get("bunkers", []):
+        rx, ry = (b[2], b[3]) if len(b) > 3 else (b[2], b[2])
+        m = ((wx - b[0]) / rx) ** 2 + ((wy - b[1]) / ry) ** 2
+        g = np.where((m < 1.25)[..., None], g * 0.8, g)
+        g = np.where((m < 1)[..., None], np.array([228, 208, 160.0]) * (0.92 + 0.1 * noise)[..., None], g)
+    # water [x, y, rx, ry]
+    for wtr in spec.get("hole", {}).get("water", []):
+        m = ((wx - wtr[0]) / wtr[2]) ** 2 + ((wy - wtr[1]) / wtr[3]) ** 2
+        g = np.where((m < 1)[..., None], np.array([40, 110, 180.0]) * (0.85 + 0.3 * noise)[..., None], g)
+    # cart path polyline
+    if spec.get("hole", {}).get("path"):
+        pd_ = _seg_dist(wx, wy, spec["hole"]["path"])
+        g = np.where((pd_ < 2.2)[..., None], np.array([196, 190, 176.0]) * (0.95 + 0.08 * noise)[..., None], g)
+    # distance haze
+    k = np.clip((wy / (h["far"] * 2.5)), 0, 1)[..., None] ** 1.5
+    haze = (np.array(tod["sky"][-1][1], float) + c_rough) / 2
+    g = g * (1 - 0.45 * k) + haze * 0.45 * k
+    img[hz + 1:] = g
+    out = _np2img(np.dstack([img, np.full((H, W), 255.0)]))
+    dr = ImageDraw.Draw(out)
+    shadows = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sdr = ImageDraw.Draw(shadows)
+    # trees along both sides, far to near
+    rng = random.Random(spec.get("seed", 3))
+    trees = []
+    yy = -20.0
+    while yy < h["far"] * 1.5:
+        for side in (-1, 1):
+            off = fw / 2 + rng.uniform(22, 60)
+            trees.append((float(_centerline(h["route"], yy)) + side * off + rng.uniform(-8, 8), yy + rng.uniform(-10, 10)))
+        yy += rng.uniform(16, 30)
+    path_pts = spec.get("hole", {}).get("path", [])
+    for tx, ty in sorted(trees, key=lambda p: -p[1]):
+        if path_pts and _seg_dist(np.array([tx]), np.array([ty]), path_pts)[0] < 8:
+            continue
+        sx, sy = P(tx, ty)
+        r = max(3, 7.5 * P.scale(ty))
+        kk = min(1, max(0.0, ty) / (h["far"] * 2.5)) ** 1.5
+        base_t = [min(255, int(v * 1.25)) for v in tod["trees"]]
+        tc = tuple(int(v * (1 - 0.4 * kk) + tod["sky"][-1][1][i] * 0.4 * kk) for i, v in enumerate(base_t))
+        sdr.ellipse([sx - r * 0.9, sy - r * 0.25, sx + r * 1.2, sy + r * 0.25], fill=(0, 0, 0, 255))
+        out.alpha_composite(_fade(shadows, 0.28)); shadows.paste((0, 0, 0, 0), (0, 0, W, H))
+        dr.ellipse([sx - r, sy - 2.3 * r, sx + r, sy - 0.2 * r], fill=tc + (255,))
+        dr.ellipse([sx - r * 0.55, sy - 2.15 * r, sx + r * 0.3, sy - 1.3 * r], fill=tuple(min(255, int(v * 1.35)) for v in tc) + (255,))
+    # horizon tree line
+    for x in range(0, W, 6):
+        hgt = 14 + 10 * math.sin(x / 37) + 6 * math.sin(x / 11)
+        dr.rectangle([x, hz - hgt, x + 6, hz + 2], fill=tuple(int(v * 0.8) for v in tod["trees"]) + (255,))
+    # yardage markers every 100 yd along the left edge of the fairway
+    step = 100 if h["far"] < 700 else 200
+    for yd in range(step, int(h["green"][1] - 30), step):
+        sx, sy = P(float(_centerline(h["route"], yd)) - fw / 2 - 6, yd)
+        _tag(out, f"{yd}", sx - 30, sy, size=max(20, int(30 * min(1.3, P.scale(yd) / P.scale(0) * 1.6))),
+             fg=(255, 255, 255), bg=(20, 40, 25), alpha=0.75)
+    return out.filter(ImageFilter.GaussianBlur(0.5)), P, h
+
+
+def _shot_pos(s, u):
+    """world position of the ball u in [0,1] through shot s"""
+    (x0, y0), (x1, y1) = s["from"], s["to"]
+    kind = s.get("type", "air")
+    if kind == "air":
+        x = x0 + (x1 - x0) * u + s.get("curve", 0) * 4 * u * (1 - u)
+        y = y0 + (y1 - y0) * u
+        hgt = s.get("height", max(8, 0.09 * math.hypot(x1 - x0, y1 - y0)))
+        # slightly asymmetric flight: apex at ~55 %
+        z = hgt * math.sin(math.pi * u ** 0.85)
+        return x, y, z
+    # ground roll (optionally along 'via' points, e.g. a cart path), with optional small hops
+    pts = [tuple(s["from"])] + [tuple(p) for p in s.get("via", [])] + [tuple(s["to"])]
+    segs = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts[:-1], pts[1:])]
+    tot = sum(segs) or 1
+    dist = tot * u
+    for (a, b), L in zip(zip(pts[:-1], pts[1:]), segs):
+        if dist <= L or L == segs[-1]:
+            k = dist / L if L else 1
+            x, y = a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
+            break
+        dist -= L
+    z = 0.0
+    hops = s.get("hops", 0)
+    if hops:
+        hu = u * hops * 1.6
+        if hu < hops:
+            n = int(hu)
+            z = s.get("hop_height", 5) * (0.5 ** n) * math.sin(math.pi * (hu - n))
+    return x, y, z
+
+
+def make_replay(spec, dur, cues=None):
+    import json as _j
+    cues = cues or [0.0]
+    base, P, h = _replay_base(_j.dumps(spec, sort_keys=True))
+    shots = spec.get("shots", [])
+    times = []
+    for s in shots:
+        c = cues[min(s.get("cue", 0), len(cues) - 1)] + s.get("delay", 0.3)
+        dflt = 2.4 if s.get("type", "air") == "air" else 1.6
+        times.append((c, s.get("dur", dflt)))
+    finish = spec.get("finish")              # "hole": ball drops into the cup at the end of the last shot
+    counter = spec.get("counter")             # {"unit": "yd", "final": 515} live distance from the tee
+    gx, gy = h["green"]
+    flag = spec.get("flag", [gx, gy])
+
+    def ball_state(t):
+        pos, trail, moving, done_i = None, [], False, -1
+        for i, (s, (t0, sd)) in enumerate(zip(shots, times)):
+            if t < t0:
+                break
+            u = min(1.0, (t - t0) / sd)
+            ue = u if s.get("type", "air") == "air" else 1 - (1 - u) ** 2
+            n = max(2, int(40 * ue))
+            pts = [_shot_pos(s, ue * k / n) for k in range(n + 1)]
+            trail.append((pts, s.get("type", "air"), u))
+            pos, moving, done_i = pts[-1], u < 1, i
+        return pos, trail, moving, done_i
+
+    def bg(t):
+        f = base.copy()
+        d = ImageDraw.Draw(f)
+        # flag
+        fx, fy = P(flag[0], flag[1])
+        sc = P.scale(flag[1])
+        hpx = max(26, 9 * sc * 1.8)
+        d.line([(fx, fy), (fx, fy - hpx)], fill=(250, 250, 250, 255), width=3)
+        wv = math.sin(t * 6) * 0.15
+        d.polygon([(fx, fy - hpx), (fx + hpx * (0.45 + wv * 0.2), fy - hpx * (0.86 + wv * 0.1)), (fx, fy - hpx * 0.72)], fill=(255, 70, 70, 255))
+        d.ellipse([fx - 4, fy - 2, fx + 4, fy + 2], fill=(15, 20, 15, 255))
+        pos, trail, moving, done_i = ball_state(t)
+        if pos is None:
+            # ball waiting on the tee
+            pos = (*shots[0]["from"], 0.0) if shots else None
+        # tracer(s)
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gdr = ImageDraw.Draw(glow)
+        core = ImageDraw.Draw(f)
+        for pts, kind, u in trail:
+            sp = [P(*p) for p in pts]
+            if len(sp) > 1:
+                colr = (255, 214, 60) if kind == "air" else (255, 255, 255)
+                gdr.line(sp, fill=colr + (150,), width=16, joint="curve")
+                core.line(sp, fill=colr + (255,), width=5, joint="curve")
+        f.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6)))
+        f.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 0)))
+        core = ImageDraw.Draw(f)
+        for pts, kind, u in trail:
+            sp = [P(*p) for p in pts]
+            if len(sp) > 1:
+                core.line(sp, fill=((255, 230, 120) if kind == "air" else (255, 255, 255)) + (255,), width=5, joint="curve")
+        # ball (+ shadow), unless it has dropped in the cup
+        last_t_end = times[-1][0] + times[-1][1] if times else 0
+        holed = finish == "hole" and t >= last_t_end
+        if pos is not None and not (holed and t > last_t_end + 0.25):
+            bx, by, bz = pos
+            sx, sy = P(bx, by, 0)
+            px, py = P(bx, by, bz)
+            R = max(7, min(26, 1.6 * P.scale(by)))
+            if holed:
+                R *= max(0.0, 1 - (t - last_t_end) / 0.25)
+            if R > 1:
+                sh = soft_blob((int(R * 2.2), int(R * 0.7)), (0, 0, 0), 110, 2)
+                _paste(f, sh, int(sx - sh.width / 2), int(sy - sh.height / 2))
+                paste_ball(f, px, py - R * 0.2, R, int(t * 30))
+        # live distance counter
+        if counter and pos is not None and (trail or t > 0):
+            ox, oy = shots[0]["from"] if shots else (0, 0)
+            dist = math.hypot(pos[0] - ox, pos[1] - oy)
+            final = counter.get("final")
+            all_done = done_i == len(shots) - 1 and not moving
+            val = final if (all_done and final) else min(dist, final or dist)
+            lx, ly = P(pos[0], pos[1], pos[2])
+            if trail:
+                _tag(f, f"{int(round(val)):,} {counter.get('unit', 'yd')}", lx, ly - 58, size=46,
+                     fg=(12, 30, 18), bg=(222, 255, 90))
+        # hole-in-one flash
+        if holed:
+            k = (t - last_t_end) / 0.8
+            if 0 <= k < 1:
+                r = 20 + 160 * k
+                ring = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(ring).ellipse([fx - r, fy - r * 0.45, fx + r, fy + r * 0.45], outline=(255, 255, 255, int(230 * (1 - k))), width=8)
+                f.alpha_composite(ring)
+            if spec.get("result"):
+                a = min(1.0, max(0.0, (t - last_t_end - 0.1) / 0.3))
+                _tag(f, spec["result"], W / 2, RESULT_Y, size=58, fg=(12, 30, 18), bg=(222, 255, 90), alpha=a)
+        elif spec.get("result") and times and t >= last_t_end + 0.2:
+            a = min(1.0, (t - last_t_end - 0.2) / 0.3)
+            _tag(f, spec["result"], W / 2, RESULT_Y, size=54, fg=(12, 30, 18), bg=(222, 255, 90), alpha=a)
+        # world-pinned labels
+        for m in spec.get("labels", []):
+            at = cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
+            if t >= at:
+                lx, ly = P(*m["at"])
+                _tag(f, m["text"], lx + m.get("dx", 0), ly + m.get("dy", -40), size=m.get("size", 36),
+                     alpha=min(1.0, (t - at) / 0.3))
+        # caption strip (e.g. "5th hole · 450-yd par 4")
+        if h.get("label"):
+            _tag(f, h["label"], W / 2, 1850, size=38, fg=(255, 255, 255), bg=(10, 28, 16))
+        return f
+    return bg

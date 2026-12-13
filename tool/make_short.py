@@ -593,7 +593,7 @@ def main():
         if bspec is None:
             bspec = {"kind": "course", "ball": "flight"} if sc["type"] == "hook" else \
                     {"kind": "course", "tod": "sunset"} if sc["type"] == "end" else {"kind": "course"}
-        bgs.append(scenes3d.make_bg(bspec, tm["dur"], i))
+        bgs.append(scenes3d.make_bg(bspec, tm["dur"], i, tm["cues"]))
 
     def frame(i, t):
         tm = timing["scenes"][i]

@@ -4,11 +4,12 @@ Vertical golf shorts ("golf facts that sound fake — all true") with an AI voic
 animated 3D-style golf scenes, synthesized music and a cover image.
 
 - `tool/make_short.py` — spec JSON in, finished MP4 (1080×1920, 30 fps, −14 LUFS) and cover PNG out
-- `tool/scenes3d.py` — procedural backdrops: dimpled ball, course (day/sunset/morning), moon, putting green
+- `tool/scenes3d.py` — procedural backdrops: dimpled ball, course (day/sunset/morning), moon, putting green,
+  and `replay`: a 3D re-creation of a real hole and the actual shot(s) (see below)
 - `tool/brand.py` — profile picture and channel banner
 - `specs/` — every video's spec, named `YYYY-MM-DD-a.json`, `-b.json`
 - `log.json` — every topic already used (never repeat one) plus `requests` to use first
-- Video files and covers are attached to GitHub Releases, one release per day (tag `YYYY-MM-DD`)
+- `videos/YYYY-MM-DD/` — each day's MP4s and cover PNGs (lowercase-hyphen names); folders older than 14 days are deleted
 
 ## Daily run
 
@@ -20,8 +21,19 @@ animated 3D-style golf scenes, synthesized music and a cover image.
    "by the numbers", "myth vs fact", golf history, gear science, rules oddities.
 4. Write two specs (copy the structure of the newest files in `specs/`): hook → 2–5 fact scenes → end CTA,
    45–75 s, voice `am_michael` at speed 1.15, a `bg` per scene and a `thumbnail` block.
+   **Show what actually happened (owner request, 2026-12-13).** Every fact scene about a specific real event
+   (a hole-in-one, an albatross, a record drive, a famous putt, a ball into the water…) must re-create that
+   event on screen with a `replay` background, using the real details you found: hole number, length, par,
+   carry/roll distances, where the ball finished. Research those details too; if one isn't known, use a
+   plausible layout but put only sourced numbers in labels, counters and captions. Time the shot to the
+   voice line that describes it (`cue`). Replay scenes usually need no `visual` panel. For events that
+   aren't a shot on a hole, use the closest fitting scene (e.g. `moon` for Alan Shepard), or add a new
+   backdrop kind to `tool/scenes3d.py` when that's quick, and commit it. Keep re-creations generic:
+   no real people's likenesses, logos or broadcast footage. Generic facts (rules, prices, odds) keep the
+   usual backdrops and visual panels.
 5. Render: `python3 -I tool/make_short.py specs/<file>.json out/<a|b>` (add `--stills` first to check layout).
-6. Upload MP4 + cover to a release tagged with the date; commit specs and the updated `log.json`.
+6. Copy MP4s + covers to `videos/<date>/`, add both videos to `log.json` `made`, delete video folders older
+   than 14 days, commit and push to main (`out/` is gitignored).
 7. Schedule the posts in Buffer automatically (owner approved auto-posting on 2026-12-08), using the
    raw.githubusercontent.com URLs of the MP4s on main: video A today 18:00, video B tomorrow 12:00
    (Europe/Berlin), YouTube type `short`, category 17 Sports. Buffer allows max 3 YouTube posts per
@@ -30,3 +42,39 @@ animated 3D-style golf scenes, synthesized music and a cover image.
    Reels automatically at the same times as YouTube (type `reel`, shareToFeed). Only if it ever shows
    as a personal `profile` again, save the Reels as drafts and tell the owner to reconnect it.
    Attach videos as `{"video": {"url": "<raw MP4 URL>"}}`; Buffer's upload_asset lacks permission.
+
+## `replay` backdrop: re-creating the real shot
+
+World coordinates are yards: `x` left(−)/right(+) of the tee line, `y` distance from the tee. The camera
+sits behind the tee, slightly to the side, so ball flights show as arcs with a tracer.
+
+```json
+"bg": {
+  "kind": "replay", "tod": "day",                       // day | sunset | morning
+  "hole": {
+    "length": 450, "par": 4,
+    "green": [0, 450], "green_r": 16,                   // green centre (default [dogleg, length])
+    "route": [[0, 0], [10, 250], [0, 450]],             // fairway centreline for doglegs (optional)
+    "fairway_width": 42,
+    "bunkers": [[-22, 430, 9, 6]],                      // [x, y, rx, ry]
+    "water": [[0, 80, 26, 22]],                         // [x, y, rx, ry]
+    "path": [[34, 250], [52, 450], [70, 787]],          // cart path polyline (optional)
+    "other_greens": [[30, 470, 14]],                    // [x, y, r] other holes' greens (optional)
+    "label": "Winterwood, 5th hole · 450-yd par 4"      // caption strip at the bottom
+  },
+  "shots": [                                            // played in order; each starts at cues[cue] + delay
+    {"from": [0, 0], "to": [2, 435], "height": 48, "curve": 0, "cue": 1, "delay": 0.2, "dur": 2.8},
+    {"from": [2, 435], "to": [3, 515], "type": "roll", "hops": 2, "hop_height": 6, "via": [], "cue": 2, "dur": 2.0}
+  ],
+  "finish": "hole",                                     // optional: ball drops into the cup + flash
+  "counter": {"unit": "yd", "final": 515},              // optional live distance tag on the ball
+  "result": "HOLE-IN-ONE!",                             // optional banner after the last shot
+  "labels": [{"at": [66, 560], "text": "Cart path", "dx": 120, "dy": 0, "cue": 1, "delay": 1.5}],
+  "camera": {"tee_x": 660, "far_x": 420}                // optional screen x of the tee and of the far end
+}
+```
+
+`type` is `air` (default; `height` = apex in yards, `curve` = sideways bend in yards) or `roll`
+(ground roll along `via` points, optional `hops`). For a hole-in-one, end the last shot at the `green`
+centre and set `"finish": "hole"`. Check the `--stills` contact sheet: the last frame of each scene
+shows the full tracer and labels.
