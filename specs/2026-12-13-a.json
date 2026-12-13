@@ -14,68 +14,124 @@
    "top": "GOLFERS USED TO CARRY",
    "punch": "30+ CLUBS.",
    "sub": "Golf rules history that sounds fake.",
-   "bg": {"kind": "course", "ball": "flight"}
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
   },
   {
    "type": "fact",
    "chip": "NO LIMIT",
-   "headline": ["Bags got", "*HUGE*."],
+   "headline": [
+    "Bags got",
+    "*HUGE*."
+   ],
    "lines": [
     "Francis Ouimet won the nineteen thirteen U.S. Open with just seven clubs.",
     "By the nineteen thirty-five U.S. Open, the average player carried eighteen.",
     "And one entrant had thirty-two: a full right-handed set, plus a left-handed one."
    ],
-   "visual": {
-    "kind": "bars",
-    "items": [
-     {"label": "Ouimet, 1913 U.S. Open", "value": "7", "frac": 0.22, "color": "alt", "cue": 0, "delay": 1.0},
-     {"label": "1935 U.S. Open average", "value": "18", "frac": 0.56, "color": "alt", "cue": 1, "delay": 0.8},
-     {"label": "One 1935 entrant", "value": "32", "frac": 1.0, "color": "accent", "cue": 2, "delay": 0.8}
+   "bg": {
+    "kind": "bag",
+    "tod": "morning",
+    "stages": [
+     {
+      "n": 7,
+      "cue": 0,
+      "delay": 1.0,
+      "label": "Ouimet, 1913"
+     },
+     {
+      "n": 18,
+      "cue": 1,
+      "delay": 0.8,
+      "label": "1935 average"
+     },
+     {
+      "n": 32,
+      "cue": 2,
+      "delay": 0.8,
+      "label": "one 1935 entrant"
+     }
     ]
-   },
-   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+   }
   },
   {
    "type": "fact",
    "chip": "LAWSON LITTLE",
-   "headline": ["A champion's", "*ARSENAL*."],
+   "headline": [
+    "A champion's",
+    "*ARSENAL*."
+   ],
    "lines": [
     "Lawson Little won both the U.S. and British Amateurs, in nineteen thirty-four and again in thirty-five.",
     "Reports say he carried up to thirty-one clubs.",
     "Caddies ended up lugging two bags instead of one."
    ],
-   "visual": {
-    "kind": "stat",
-    "value": "31",
-    "label": "clubs, by some reports",
-    "cue": 1,
-    "note": {"text": "Other reports say 25 or 26.", "cue": 2, "delay": 0.3}
-   },
-   "bg": {"kind": "course", "tod": "day"}
+   "bg": {
+    "kind": "bag",
+    "tod": "day",
+    "stages": [
+     {
+      "n": 31,
+      "cue": 1,
+      "delay": 0.3,
+      "label": "Little, per reports"
+     },
+     {
+      "n": 31,
+      "bags": 2,
+      "cue": 2,
+      "delay": 0.3,
+      "label": "two bags"
+     }
+    ]
+   }
   },
   {
    "type": "fact",
    "chip": "THE FIX",
-   "headline": ["Enter the", "*14-CLUB RULE*."],
+   "headline": [
+    "Enter the",
+    "*14-CLUB RULE*."
+   ],
    "lines": [
     "So in nineteen thirty-eight, the U.S.G.A. capped the bag at fourteen clubs.",
     "The R and A followed in nineteen thirty-nine.",
     "The goal: restore shotmaking, so players couldn't buy their shots in the pro shop."
    ],
-   "visual": {
-    "kind": "list",
-    "items": [
-     {"text": "*1938*: USGA sets 14", "cue": 0, "delay": 1.2},
-     {"text": "*1939*: the R&A follows", "cue": 1, "delay": 0.3},
-     {"text": "Goal: *restore shotmaking*", "cue": 2, "delay": 0.4}
+   "bg": {
+    "kind": "bag",
+    "tod": "sunset",
+    "stages": [
+     {
+      "n": 32,
+      "cue": 0,
+      "delay": 0.0,
+      "label": "before 1938"
+     },
+     {
+      "n": 14,
+      "cue": 0,
+      "delay": 2.0,
+      "label": "USGA, 1938"
+     },
+     {
+      "n": 14,
+      "cue": 1,
+      "delay": 0.3,
+      "label": "R&A, 1939"
+     }
     ]
-   },
-   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+   }
   },
   {
    "type": "fact",
    "chip": "TODAY",
-   "headline": ["Club 15", "*COSTS YOU*."],
+   "headline": [
+    "Club 15",
+    "*COSTS YOU*."
+   ],
    "lines": [
     "Today, carry a fifteenth club in stroke play and it's two penalty strokes for every hole, up to four per round.",
     "But there's no minimum. You can play with fewer than fourteen."
@@ -86,9 +142,16 @@
     "label": "strokes per hole, max 4",
     "cue": 0,
     "delay": 1.5,
-    "note": {"text": "No minimum number of clubs.", "cue": 1, "delay": 0.3}
+    "note": {
+     "text": "No minimum number of clubs.",
+     "cue": 1,
+     "delay": 0.3
+    }
    },
-   "bg": {"kind": "hole", "ball": "in"}
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
   },
   {
    "type": "end",
@@ -96,20 +159,41 @@
     "How many clubs are actually in your bag right now? Comment your number.",
     "And send this to the friend who carries three putters."
    ],
-   "headline": ["How many", "in your bag?"],
+   "headline": [
+    "How many",
+    "in your bag?"
+   ],
    "chip": "Comment your NUMBER",
-   "notes": ["Send this to the friend who", "*carries three putters.*"]
+   "notes": [
+    "Send this to the friend who",
+    "*carries three putters.*"
+   ]
   }
  ],
  "thumbnail": {
-  "bg": {"kind": "course", "tod": "day"},
+  "bg": {
+   "kind": "course",
+   "tod": "day"
+  },
   "t": 3.0,
   "y": 300,
   "lines": [
-   {"text": "30+ CLUBS", "color": "white", "size": 160},
-   {"text": "IN ONE BAG?!", "color": "accent", "size": 150}
+   {
+    "text": "30+ CLUBS",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "IN ONE BAG?!",
+    "color": "accent",
+    "size": 150
+   }
   ],
-  "ball": {"x": 540, "y": 1200, "r": 200},
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
   "chip": "Why golf has a 14-club limit",
   "chip_y": 1520
  }

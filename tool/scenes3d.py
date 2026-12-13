@@ -403,6 +403,8 @@ def make_bg(spec, dur, idx, cues=None):
     kind = spec.get("kind", "course")
     if kind == "replay":
         return make_replay(spec, dur, cues)
+    if kind == "bag":
+        return make_bag(spec, dur, cues)
     if kind == "moon":
         return make_moon(dur, ball=spec.get("ball", True))
     if kind == "hole":
@@ -756,3 +758,146 @@ def make_replay(spec, dur, cues=None):
             _tag(f, h["label"], W / 2, 1850, size=38, fg=(255, 255, 255), bg=(10, 28, 16))
         return f
     return bg
+
+
+# ---------------------------------------------------------------- bag: how many clubs someone actually carried
+# Golf bag(s) on the course; clubs pop in (or fly out) one by one to match real counts, timed to voice cues.
+@lru_cache(None)
+def _bag_body(w, h, color=(28, 72, 44), band=(222, 255, 90)):
+    img = Image.new("RGBA", (w + 40, h + 60), (0, 0, 0, 0))
+    a = np.zeros((h, w, 4))
+    xs = np.linspace(-1, 1, w)
+    shade = 0.45 + 0.75 * np.clip(np.sqrt(1 - xs ** 2) * 0.9 + 0.25 * (-xs), 0, 1)
+    a[..., :3] = np.array(color, float)[None, None, :] * shade[None, :, None]
+    a[..., 3] = 255
+    # accent band and a darker base
+    a[int(h * 0.10):int(h * 0.16), :, :3] = np.array(band, float)[None, None, :] * shade[None, :, None]
+    a[int(h * 0.88):, :, :3] *= 0.55
+    body = _np2img(a)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=w // 5, fill=255)
+    body.putalpha(mask)
+    d = ImageDraw.Draw(body)
+    # pocket + strap
+    d.rounded_rectangle([int(w * 0.18), int(h * 0.42), int(w * 0.82), int(h * 0.72)], radius=24,
+                        fill=tuple(int(v * 0.75) for v in color) + (255,), outline=(255, 255, 255, 60), width=3)
+    d.line([(int(w * 0.5), int(h * 0.42)), (int(w * 0.5), int(h * 0.72))], fill=(255, 255, 255, 50), width=3)
+    img.alpha_composite(body, (20, 20))
+    return img
+
+
+def _club_layer(kind, length, cover=None):
+    """one club pointing up, grip at the bottom of the layer; returns (image, grip anchor y)"""
+    wdt = 120
+    im = Image.new("RGBA", (wdt, length + 90), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = wdt // 2
+    d.line([(cx, 90), (cx, length + 90)], fill=(205, 210, 215, 255), width=7)        # shaft
+    d.line([(cx - 2, 90), (cx - 2, length + 90)], fill=(245, 248, 250, 255), width=2)
+    if kind == "wood":
+        c = cover or (222, 255, 90)
+        d.rounded_rectangle([cx - 38, 0, cx + 38, 110], radius=34, fill=c + (255,))
+        d.rounded_rectangle([cx - 38, 80, cx + 38, 110], radius=10, fill=tuple(int(v * 0.7) for v in c) + (255,))
+        d.ellipse([cx - 12, -6, cx + 12, 16], fill=tuple(int(v * 0.8) for v in c) + (255,))     # pom-pom
+    elif kind == "putter":
+        d.rounded_rectangle([cx - 36, 72, cx + 30, 98], radius=8, fill=(60, 64, 70, 255))
+    else:  # iron / wedge
+        d.polygon([(cx - 6, 66), (cx + 40, 74), (cx + 44, 104), (cx - 6, 100)], fill=(190, 196, 204, 255))
+        d.line([(cx + 2, 80), (cx + 38, 84)], fill=(140, 146, 154, 255), width=2)
+    return im
+
+
+def make_bag(spec, dur, cues=None):
+    cues = cues or [0.0]
+    course = make_course(dur, tod=spec.get("tod", "day"), seed=spec.get("seed", 2), ball="none")
+    stages = spec.get("stages", [{"n": 14, "cue": 0}])
+    times = [cues[min(s.get("cue", 0), len(cues) - 1)] + s.get("delay", 0.3) for s in stages]
+    rng = random.Random(7)
+    N = max(s["n"] for s in stages)
+    covers = [(222, 255, 90), (255, 92, 92), (120, 200, 255), (255, 210, 63), (180, 140, 255)]
+    clubs = []
+    for i in range(N):
+        kind = "wood" if i % 7 in (0, 3) else "putter" if i % 13 == 12 else "iron"
+        clubs.append(dict(kind=kind, cover=covers[i % len(covers)], jit=rng.uniform(-1, 1), len_j=rng.uniform(0.9, 1.1)))
+    BWD, BHT, TOPY = 290, 540, 1290
+
+    def count_at(t):
+        """(clubs shown as float with pop progress per club, bags, stage index)"""
+        n_prev, cur = 0, -1
+        for i, (s, t0) in enumerate(zip(stages, times)):
+            if t >= t0:
+                cur = i
+        if cur < 0:
+            return [], 1, -1
+        s = stages[cur]
+        t0 = times[cur]
+        n_prev = stages[cur - 1]["n"] if cur > 0 else 0
+        n = s["n"]
+        step = min(0.06, 1.2 / max(1, abs(n - n_prev)))
+        vis = []
+        for i in range(max(n, n_prev)):
+            if i < min(n, n_prev):
+                vis.append((i, 1.0))
+            elif n > n_prev:                 # popping in
+                vis.append((i, max(0.0, min(1.0, (t - t0 - (i - n_prev) * step) / 0.25))))
+            else:                            # flying out
+                vis.append((i, -max(0.0, min(1.0, (t - t0 - (n_prev - 1 - i) * step) / 0.35))))
+        return vis, s.get("bags", 1), cur
+
+    def bg(t):
+        f = course(t)
+        vis, nb, cur = count_at(t)
+        prev_nb = stages[cur - 1].get("bags", 1) if cur > 0 else (stages[0].get("bags", 1) if cur >= 0 else 1)
+        if cur < 0:
+            nb = stages[0].get("bags", 1)
+        k = 1.0
+        if cur >= 0 and nb != prev_nb:
+            k = min(1.0, max(0.0, (t - times[cur]) / 0.5))
+            k = 1 - (1 - k) ** 3
+        centers = [W / 2] if nb == 1 else [W / 2 - 210 * k, W / 2 + 210 * k + (1 - k) * 700]
+        # shadows
+        sh_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for cx in centers:
+            ImageDraw.Draw(sh_layer).ellipse([cx - BWD * 0.75, TOPY + BHT - 30, cx + BWD * 0.75, TOPY + BHT + 40], fill=(0, 0, 0, 255))
+        f.alpha_composite(_fade(sh_layer.filter(ImageFilter.GaussianBlur(18)), 0.45))
+        # clubs behind the bag rim
+        per_bag = [[] for _ in centers]
+        for i, p in vis:
+            per_bag[i % len(centers)].append((i, p))
+        for b, cx in enumerate(centers):
+            items = per_bag[b]
+            m = max(1, len(items))
+            spread = min(0.62, 0.16 + 0.028 * m)
+            for j, (i, p) in enumerate(items):
+                if p == 0:
+                    continue
+                c = clubs[i]
+                ang = (-spread + 2 * spread * (j + 0.5) / m) + 0.04 * c["jit"]
+                L = int(380 * c["len_j"] * (1.0 if c["kind"] == "wood" else 0.86 if c["kind"] == "iron" else 0.8))
+                lay = _club_layer(c["kind"], L, c["cover"])
+                rise = (1 - ease_out_(p)) * 260 if p > 0 else 0
+                fly = -p if p < 0 else 0
+                lay = lay.rotate(-math.degrees(ang) + fly * 70 * (1 if c["jit"] > 0 else -1), resample=Image.BICUBIC, expand=True)
+                gx = cx + math.sin(ang) * (L + 45) * 0.5 + fly * 500 * (1 if c["jit"] > 0 else -1)
+                gy = TOPY + 30 - math.cos(ang) * (L + 45) * 0.5 + rise - fly * 700
+                if fly:
+                    lay = _fade(lay, max(0.0, 1 - fly))
+                _paste(f, lay, int(gx - lay.width / 2), int(gy - lay.height / 2))
+            body = _bag_body(BWD, BHT)
+            _paste(f, body, int(cx - body.width / 2), TOPY - 20)
+            # rim + shoulder strap
+            dd = ImageDraw.Draw(f)
+            dd.ellipse([cx - BWD / 2, TOPY - 16, cx + BWD / 2, TOPY + 36], outline=(16, 40, 24, 255), width=10)
+            dd.arc([cx + BWD * 0.25, TOPY + 60, cx + BWD * 0.85, TOPY + BHT * 0.75], 270, 90, fill=(12, 30, 18, 255), width=14)
+        # counter + label
+        if cur >= 0:
+            shown = sum(1 for _, p in vis if p > 0.5 or (p < 0 and p > -0.5))
+            s = stages[cur]
+            txt = f"{shown} CLUBS" if not s.get("label") else f"{shown} CLUBS · {s['label']}"
+            _tag(f, txt, W / 2, 1855, size=50, fg=(12, 30, 18), bg=(222, 255, 90))
+        return f
+    return bg
+
+
+def ease_out_(p):
+    return 1 - (1 - p) ** 3

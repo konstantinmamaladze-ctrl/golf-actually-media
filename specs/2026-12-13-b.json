@@ -14,30 +14,86 @@
    "top": "A 64-YEAR-OLD HIT IT",
    "punch": "515 YARDS.",
    "sub": "Golf records that sound fake.",
-   "bg": {"kind": "course", "ball": "flight"}
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
   },
   {
    "type": "fact",
    "chip": "LAS VEGAS, 1974",
-   "headline": ["Past the", "*GREEN*."],
+   "headline": [
+    "Past the",
+    "*GREEN*."
+   ],
    "lines": [
     "At the nineteen seventy-four U.S. National Seniors Open in Las Vegas, Mike Austin stood on the fifth tee.",
     "A four hundred fifty yard par four.",
     "His drive ran sixty-five yards past the flag. Guinness listed it as the longest drive in competition."
    ],
-   "visual": {
-    "kind": "stat",
-    "value": "515 yd",
-    "label": "on a 450-yard par 4",
-    "cue": 1,
-    "note": {"text": "Austin was 64 years old.", "cue": 2, "delay": 0.3}
-   },
-   "bg": {"kind": "course", "tod": "morning", "seed": 2}
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 450,
+     "par": 4,
+     "green_r": 16,
+     "bunkers": [
+      [
+       -22,
+       430,
+       9,
+       6
+      ]
+     ],
+     "label": "Winterwood, 5th hole · 450-yd par 4 · 1974"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       2,
+       435
+      ],
+      "height": 48,
+      "cue": 1,
+      "delay": 0.1,
+      "dur": 2.6
+     },
+     {
+      "from": [
+       2,
+       435
+      ],
+      "to": [
+       3,
+       515
+      ],
+      "type": "roll",
+      "hops": 2,
+      "hop_height": 6,
+      "cue": 2,
+      "delay": 0.2,
+      "dur": 2.2
+     }
+    ],
+    "counter": {
+     "unit": "yd",
+     "final": 515
+    },
+    "result": "65 yd past the flag"
+   }
   },
   {
    "type": "fact",
    "chip": "THE GEAR",
-   "headline": ["With a", "*WOODEN* driver."],
+   "headline": [
+    "With a",
+    "*WOODEN* driver."
+   ],
    "lines": [
     "No titanium. He used a persimmon wood driver with a steel shaft,",
     "and a balata-covered ball.",
@@ -46,49 +102,240 @@
    "visual": {
     "kind": "list",
     "items": [
-     {"text": "*Persimmon* wood driver", "cue": 0, "delay": 1.2},
-     {"text": "*Balata*-covered ball", "cue": 1, "delay": 0.2},
-     {"text": "About *27 mph* tailwind", "cue": 2, "delay": 0.8}
+     {
+      "text": "*Persimmon* wood driver",
+      "cue": 0,
+      "delay": 1.2
+     },
+     {
+      "text": "*Balata*-covered ball",
+      "cue": 1,
+      "delay": 0.2
+     },
+     {
+      "text": "About *27 mph* tailwind",
+      "cue": 2,
+      "delay": 0.8
+     }
     ]
    },
-   "bg": {"kind": "course", "tod": "day"}
+   "bg": {
+    "kind": "course",
+    "tod": "day"
+   }
   },
   {
    "type": "fact",
    "chip": "PGA TOUR RECORD",
-   "headline": ["The pros?", "*SHORTER*."],
+   "headline": [
+    "The pros?",
+    "*SHORTER*."
+   ],
    "lines": [
     "The official PGA Tour ShotLink record is shorter.",
     "Davis Love the Third hit four hundred seventy-six yards at Kapalua in two thousand four.",
     "Max Homa beat it by a single yard in twenty twenty-four."
    ],
-   "visual": {
-    "kind": "bars",
-    "items": [
-     {"label": "Mike Austin, 1974", "value": "515 yd", "frac": 1.0, "color": "accent", "cue": 0, "delay": 0.3},
-     {"label": "Davis Love III, 2004", "value": "476 yd", "frac": 0.92, "color": "alt", "cue": 1, "delay": 0.8},
-     {"label": "Max Homa, 2024", "value": "477 yd", "frac": 0.93, "color": "alt", "cue": 2, "delay": 0.5}
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 525,
+     "par": 4,
+     "green_r": 16,
+     "label": "Kapalua, 7th hole · 525-yd par 4 · 2024"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -3,
+       330
+      ],
+      "height": 42,
+      "cue": 1,
+      "delay": 0.3,
+      "dur": 2.6
+     },
+     {
+      "from": [
+       -3,
+       330
+      ],
+      "to": [
+       -4,
+       477
+      ],
+      "type": "roll",
+      "hops": 2,
+      "hop_height": 5,
+      "cue": 1,
+      "delay": 2.9,
+      "dur": 2.4
+     }
+    ],
+    "counter": {
+     "unit": "yd",
+     "final": 477
+    },
+    "result": "477 yd: Max Homa, 2024",
+    "labels": [
+     {
+      "at": [
+       -4,
+       476
+      ],
+      "text": "Old record: 476 yd",
+      "dx": -230,
+      "dy": 0,
+      "cue": 1,
+      "delay": 0.6,
+      "size": 34
+     }
     ]
-   },
-   "bg": {"kind": "course", "tod": "sunset", "seed": 3}
+   }
   },
   {
    "type": "fact",
    "chip": "THE ASTERISK",
-   "headline": ["Then the", "*CART PATH*."],
+   "headline": [
+    "Then the",
+    "*CART PATH*."
+   ],
    "lines": [
     "Unofficially, Carl Cooper went way farther at the nineteen ninety-two Texas Open.",
     "His drive hit a downhill cart path and rolled behind the twelfth green.",
     "His caddie measured seven hundred eighty-seven yards. He still made double bogey."
    ],
-   "visual": {
-    "kind": "stat",
-    "value": "787 yd",
-    "label": "per his caddie, 1992",
-    "cue": 2,
-    "note": {"text": "Never officially measured.", "cue": 2, "delay": 1.5}
-   },
-   "bg": {"kind": "hole", "ball": "in"}
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 456,
+     "par": 4,
+     "label": "Oak Hills, 3rd hole · 456-yd par 4 · 1992",
+     "path": [
+      [
+       34,
+       250
+      ],
+      [
+       40,
+       330
+      ],
+      [
+       52,
+       450
+      ],
+      [
+       66,
+       560
+      ],
+      [
+       72,
+       680
+      ],
+      [
+       70,
+       787
+      ]
+     ],
+     "other_greens": [
+      [
+       30,
+       470,
+       14
+      ],
+      [
+       90,
+       770,
+       14
+      ]
+     ]
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       34,
+       250
+      ],
+      "height": 30,
+      "curve": 10,
+      "cue": 0,
+      "delay": 1.2,
+      "dur": 2.2
+     },
+     {
+      "from": [
+       34,
+       250
+      ],
+      "to": [
+       70,
+       787
+      ],
+      "via": [
+       [
+        40,
+        330
+       ],
+       [
+        52,
+        450
+       ],
+       [
+        66,
+        560
+       ],
+       [
+        72,
+        680
+       ]
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 0.3,
+      "dur": 3.4
+     }
+    ],
+    "counter": {
+     "unit": "yd",
+     "final": 787
+    },
+    "result": "~787 yd, per his caddie",
+    "labels": [
+     {
+      "at": [
+       52,
+       450
+      ],
+      "text": "Cart path",
+      "dx": 130,
+      "dy": 0,
+      "cue": 1,
+      "delay": 1.2
+     },
+     {
+      "at": [
+       90,
+       770
+      ],
+      "text": "12th green",
+      "dx": 120,
+      "dy": 10,
+      "cue": 2,
+      "delay": 0.2,
+      "size": 32
+     }
+    ]
+   }
   },
   {
    "type": "end",
@@ -96,20 +343,42 @@
     "What's the longest drive you've ever hit? Comment your yardage.",
     "And send this to the friend who swears they drive it three hundred."
    ],
-   "headline": ["Your longest", "drive?"],
+   "headline": [
+    "Your longest",
+    "drive?"
+   ],
    "chip": "Comment your YARDAGE",
-   "notes": ["Send this to the friend who", "*swears they hit it 300.*"]
+   "notes": [
+    "Send this to the friend who",
+    "*swears they hit it 300.*"
+   ]
   }
  ],
  "thumbnail": {
-  "bg": {"kind": "course", "tod": "morning", "seed": 2},
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 2
+  },
   "t": 3.0,
   "y": 300,
   "lines": [
-   {"text": "515 YARDS", "color": "white", "size": 160},
-   {"text": "AT AGE 64?!", "color": "accent", "size": 150}
+   {
+    "text": "515 YARDS",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "AT AGE 64?!",
+    "color": "accent",
+    "size": 150
+   }
   ],
-  "ball": {"x": 540, "y": 1200, "r": 200},
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
   "chip": "The longest drive in competition",
   "chip_y": 1520
  }
