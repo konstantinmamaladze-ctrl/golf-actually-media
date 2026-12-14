@@ -1,0 +1,324 @@
+{
+ "filename": "A 447-yard hole-in-one",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 14,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "A hole-in-one on a four hundred forty-seven yard hole.",
+    "And that's not even the weirdest ace in golf."
+   ],
+   "top": "A HOLE-IN-ONE ON A",
+   "punch": "447-YD HOLE.",
+   "sub": "Golf aces that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "OMAHA, 1965",
+   "headline": [
+    "The longest",
+    "*STRAIGHT* ace."
+   ],
+   "lines": [
+    "October nineteen sixty-five, Omaha. Bob Mitera, a twenty-one-year-old college golfer, steps onto the tenth tee at Miracle Hill.",
+    "A four hundred forty-seven yard par four, straight downwind, with gusts near fifty miles an hour.",
+    "His drive sails over a fifty-foot drop-off, lands short, and rolls all the way into the cup.",
+    "Guinness lists it as the longest straight hole-in-one ever."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 447,
+     "par": 4,
+     "green_r": 15,
+     "bunkers": [
+      [
+       -20,
+       440,
+       8,
+       5
+      ]
+     ],
+     "label": "Miracle Hill, 10th hole · 447-yd par 4 · 1965"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1,
+       365
+      ],
+      "height": 46,
+      "cue": 2,
+      "delay": 0.1,
+      "dur": 2.6
+     },
+     {
+      "from": [
+       1,
+       365
+      ],
+      "to": [
+       0,
+       447
+      ],
+      "type": "roll",
+      "hops": 2,
+      "hop_height": 5,
+      "cue": 2,
+      "delay": 2.7,
+      "dur": 2.4
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "yd",
+     "final": 447
+    },
+    "result": "HOLE-IN-ONE · 447 YD",
+    "labels": [
+     {
+      "at": [
+       0,
+       270
+      ],
+      "text": "50-ft drop-off",
+      "dx": -170,
+      "dy": 0,
+      "cue": 2,
+      "delay": 0.6,
+      "size": 34
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "PHOENIX, 2001",
+   "headline": [
+    "An ace",
+    "*OFF A PUTTER*."
+   ],
+   "lines": [
+    "Two thousand one Phoenix Open. Andrew Magee pulls driver on the seventeenth, a three hundred thirty-two yard par four.",
+    "The ball lands short, bounces onto the green, and smacks into Tom Byrum's putter. He was reading a putt in the group ahead.",
+    "It ricochets into the hole. Still the only par-four ace in PGA Tour history."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 332,
+     "par": 4,
+     "green_r": 14,
+     "bunkers": [
+      [
+       -16,
+       312,
+       8,
+       5
+      ],
+      [
+       15,
+       302,
+       8,
+       5
+      ]
+     ],
+     "label": "TPC Scottsdale, 17th hole · 332-yd par 4 · 2001"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -2,
+       302
+      ],
+      "height": 38,
+      "cue": 1,
+      "delay": 0.0,
+      "dur": 2.3
+     },
+     {
+      "from": [
+       -2,
+       302
+      ],
+      "to": [
+       3,
+       328
+      ],
+      "type": "roll",
+      "hops": 2,
+      "hop_height": 4,
+      "cue": 1,
+      "delay": 2.3,
+      "dur": 1.6
+     },
+     {
+      "from": [
+       3,
+       328
+      ],
+      "to": [
+       0,
+       332
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 0.1,
+      "dur": 0.9
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "yd",
+     "final": 332
+    },
+    "result": "PAR-4 ACE!",
+    "labels": [
+     {
+      "at": [
+       3,
+       328
+      ],
+      "text": "Byrum's putter",
+      "dx": 190,
+      "dy": 0,
+      "cue": 1,
+      "delay": 3.6,
+      "size": 34
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "SARASOTA, 2014",
+   "headline": [
+    "An ace at",
+    "*AGE 103*."
+   ],
+   "lines": [
+    "And in twenty fourteen, Gus Andreone made an ace at the age of one hundred three.",
+    "The fourteenth hole at Palm Aire in Sarasota. A hundred thirteen yards. With a driver.",
+    "It was his eighth hole-in-one. His first came in nineteen thirty-nine."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "hole": {
+     "length": 113,
+     "par": 3,
+     "green_r": 11,
+     "fairway_width": 26,
+     "bunkers": [
+      [
+       -13,
+       110,
+       6,
+       4
+      ]
+     ],
+     "label": "Palm Aire, Lakes Course, 14th hole · 113 yd · 2014"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1,
+       105
+      ],
+      "height": 24,
+      "cue": 1,
+      "delay": 0.4,
+      "dur": 2.2
+     },
+     {
+      "from": [
+       1,
+       105
+      ],
+      "to": [
+       0,
+       113
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 2,
+      "cue": 1,
+      "delay": 2.6,
+      "dur": 1.2
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "yd",
+     "final": 113
+    },
+    "result": "ACE No. 8 · AGE 103"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Have you ever made a hole-in-one? Comment yes or not yet.",
+    "And send this to the friend who's still waiting for their first."
+   ],
+   "headline": [
+    "Ever made",
+    "an ace?"
+   ],
+   "chip": "Comment YES or NOT YET",
+   "notes": [
+    "Send this to the friend",
+    "*still waiting for their first.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "447-YARD",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "HOLE-IN-ONE?!",
+    "color": "accent",
+    "size": 130
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf aces that sound fake",
+  "chip_y": 1520
+ }
+}

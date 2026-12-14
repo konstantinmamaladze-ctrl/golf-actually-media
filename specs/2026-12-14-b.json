@@ -1,0 +1,204 @@
+{
+ "filename": "Your drive is decided in half a millisecond",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 15,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Your whole drive is decided in half a millisecond.",
+    "Here's what happens inside that instant."
+   ],
+   "top": "YOUR DRIVE IS DECIDED IN",
+   "punch": "0.0005 SEC.",
+   "sub": "Golf gear science that sounds fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "IMPACT",
+   "headline": [
+    "Blink and",
+    "*MISS IT*."
+   ],
+   "lines": [
+    "Club and ball touch for about five hundred microseconds. That's half a millisecond.",
+    "In that instant, the ball squashes against the face, stores the club's energy like a spring, and snaps off."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "0.0005 s",
+    "label": "club and ball in contact\nabout 500 microseconds",
+    "cue": 0,
+    "delay": 1.0,
+    "note": {
+     "text": "The ball stores energy like a spring.",
+     "cue": 1,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "ball": "rest"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE FORCE",
+   "headline": [
+    "Like 12",
+    "*FRIDGES*."
+   ],
+   "lines": [
+    "That collision can top three thousand pounds of force.",
+    "The U.S.G.A. compares it to twelve full-size refrigerators, or about thirty times a hammer hitting a nail."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "3,000+ lb",
+    "label": "of force at impact",
+    "cue": 0,
+    "delay": 0.8,
+    "note": {
+     "text": "About 12 full-size refrigerators.",
+     "cue": 1,
+     "delay": 0.8
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "SPIN",
+   "headline": [
+    "Thousands",
+    "of *RPM*."
+   ],
+   "lines": [
+    "Then it spins. Tour drives average about twenty-seven hundred r-p-m.",
+    "A tour pitching wedge? Over nine thousand three hundred."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Driver",
+      "value": "2,686 rpm",
+      "frac": 0.29,
+      "color": "alt",
+      "cue": 0,
+      "delay": 1.0
+     },
+     {
+      "label": "Pitching wedge",
+      "value": "9,304 rpm",
+      "frac": 1.0,
+      "color": "accent",
+      "cue": 1,
+      "delay": 0.5
+     }
+    ],
+    "note": {
+     "text": "PGA Tour averages, Trackman 2022.",
+     "cue": 1,
+     "delay": 2.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE LIMIT",
+   "headline": [
+    "Too springy",
+    "is *ILLEGAL*."
+   ],
+   "lines": [
+    "And a driver can be too bouncy. The U.S.G.A. caps the face's spring-like effect, a limit unchanged since nineteen ninety-eight.",
+    "Since two thousand four, testers check it with a pendulum that taps the face and times the contact.",
+    "Before the twenty nineteen Safeway Open, five tour players reportedly failed that test."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Spring-effect cap *since 1998*",
+      "cue": 0,
+      "delay": 2.5
+     },
+     {
+      "text": "Pendulum test *since 2004*",
+      "cue": 1,
+      "delay": 0.8
+     },
+     {
+      "text": "2019: *5 pros* reportedly failed",
+      "cue": 2,
+      "delay": 1.5
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What's your driver's spin rate? Comment your number, or a guess.",
+    "And send this to the friend who blames the driver for every slice."
+   ],
+   "headline": [
+    "Your spin",
+    "rate?"
+   ],
+   "chip": "Comment your NUMBER",
+   "notes": [
+    "Send this to the friend who",
+    "*blames the driver for every slice.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "day",
+   "seed": 2
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "0.0005 SEC",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "DECIDES IT ALL",
+    "color": "accent",
+    "size": 125
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "What happens at impact",
+  "chip_y": 1520
+ }
+}
