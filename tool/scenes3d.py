@@ -593,6 +593,9 @@ def _replay_base(key):
     for tx, ty in sorted(trees, key=lambda p: -p[1]):
         if path_pts and _seg_dist(np.array([tx]), np.array([ty]), path_pts)[0] < 8:
             continue
+        if any(((tx - w_[0]) / (w_[2] + 6)) ** 2 + ((ty - w_[1]) / (w_[3] + 6)) ** 2 < 1
+               for w_ in spec.get("hole", {}).get("water", [])):
+            continue
         sx, sy = P(tx, ty)
         r = max(3, 7.5 * P.scale(ty))
         kk = min(1, max(0.0, ty) / (h["far"] * 2.5)) ** 1.5
@@ -608,7 +611,7 @@ def _replay_base(key):
         dr.rectangle([x, hz - hgt, x + 6, hz + 2], fill=tuple(int(v * 0.8) for v in tod["trees"]) + (255,))
     # yardage markers every 100 yd along the left edge of the fairway
     step = 100 if h["far"] < 700 else 200
-    for yd in range(step, int(h["green"][1] - 30), step):
+    for yd in (range(step, int(h["green"][1] - 30), step) if spec.get("markers", True) else []):
         sx, sy = P(float(_centerline(h["route"], yd)) - fw / 2 - 6, yd)
         _tag(out, f"{yd}", sx - 30, sy, size=max(20, int(30 * min(1.3, P.scale(yd) / P.scale(0) * 1.6))),
              fg=(255, 255, 255), bg=(20, 40, 25), alpha=0.75)
@@ -671,9 +674,34 @@ def make_replay(spec, dur, cues=None):
             ue = u if s.get("type", "air") == "air" else 1 - (1 - u) ** 2
             n = max(2, int(40 * ue))
             pts = [_shot_pos(s, ue * k / n) for k in range(n + 1)]
+            if s.get("fresh"):          # start a clean slate: earlier tracers are hidden from this shot on
+                trail = []
             trail.append((pts, s.get("type", "air"), u))
             pos, moving, done_i = pts[-1], u < 1, i
         return pos, trail, moving, done_i
+
+    zkeys = []
+    for zk in spec.get("zoom", []):
+        t0 = cues[min(zk.get("cue", 0), len(cues) - 1)] + zk.get("delay", 0)
+        S = float(zk.get("scale", 1.0))
+        if S == 1.0:
+            b = (0.0, 0.0)
+        else:
+            cx_, cy_ = P(*zk["at"])
+            tx_, ty_ = zk.get("screen", [W / 2, 1300])
+            b = (tx_ - cx_ * S, ty_ - cy_ * S)
+            # keep the crop inside the frame (no empty borders)
+            b = (min(0.0, max(W - W * S, b[0])), min(0.0, max(H - H * S, b[1])))
+        zkeys.append((t0, zk.get("dur", 0.8), S, b))
+
+    def zoom_state(t):
+        s_, b_ = 1.0, (0.0, 0.0)
+        for t0, zd, S, b in zkeys:
+            if t < t0:
+                break
+            u = 1 - (1 - min(1.0, (t - t0) / zd)) ** 3
+            s_, b_ = s_ + (S - s_) * u, (b_[0] + (b[0] - b_[0]) * u, b_[1] + (b[1] - b_[1]) * u)
+        return s_, b_
 
     def bg(t):
         f = base.copy()
@@ -710,6 +738,30 @@ def make_replay(spec, dur, cues=None):
         # ball (+ shadow), unless it has dropped in the cup
         last_t_end = times[-1][0] + times[-1][1] if times else 0
         holed = finish == "hole" and t >= last_t_end
+        # splash: a shot with "splash": true ends in water -> ripple rings, ball gone until the next shot starts
+        sunk = False
+        for i, (s, (t0, sd)) in enumerate(zip(shots, times)):
+            if not s.get("splash") or t < t0 + sd:
+                continue
+            k = (t - t0 - sd) / 0.9
+            if k < 1:
+                wx_, wy_ = s["to"]
+                cxs, cys = P(wx_, wy_)
+                sc_ = max(0.6, P.scale(wy_) / max(1e-6, P.scale(0)) * 3)
+                ring = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                rd = ImageDraw.Draw(ring)
+                for j in range(2):
+                    kk = k - j * 0.25
+                    if 0 <= kk < 1:
+                        r = (10 + 60 * kk) * sc_
+                        rd.ellipse([cxs - r, cys - r * 0.35, cxs + r, cys + r * 0.35], outline=(235, 245, 255, int(230 * (1 - kk))), width=5)
+                if k < 0.35:
+                    rd.ellipse([cxs - 9 * sc_, cys - 26 * sc_ * (1 - k), cxs + 9 * sc_, cys], fill=(235, 245, 255, int(200 * (1 - k / 0.35))))
+                f.alpha_composite(ring)
+            if i == done_i and not moving:
+                sunk = True
+        if sunk:
+            pos = None
         if pos is not None and not (holed and t > last_t_end + 0.25):
             bx, by, bz = pos
             sx, sy = P(bx, by, 0)
@@ -721,6 +773,14 @@ def make_replay(spec, dur, cues=None):
                 sh = soft_blob((int(R * 2.2), int(R * 0.7)), (0, 0, 0), 110, 2)
                 _paste(f, sh, int(sx - sh.width / 2), int(sy - sh.height / 2))
                 paste_ball(f, px, py - R * 0.2, R, int(t * 30))
+        # camera zoom: keyframes [{"cue", "delay", "dur", "at": [x, y], "scale": s}] (scale 1 = back to full view)
+        zs, zb = zoom_state(t)
+        if zs != 1.0 or zb != (0.0, 0.0):
+            f = f.transform((W, H), Image.AFFINE, (1 / zs, 0, -zb[0] / zs, 0, 1 / zs, -zb[1] / zs), resample=Image.BILINEAR)
+
+        def Z(px_, py_):
+            return px_ * zs + zb[0], py_ * zs + zb[1]
+        fx, fy = Z(fx, fy)
         # live distance counter
         if counter and pos is not None and (trail or t > 0):
             ox, oy = shots[0]["from"] if shots else (0, 0)
@@ -728,7 +788,7 @@ def make_replay(spec, dur, cues=None):
             final = counter.get("final")
             all_done = done_i == len(shots) - 1 and not moving
             val = final if (all_done and final) else min(dist, final or dist)
-            lx, ly = P(pos[0], pos[1], pos[2])
+            lx, ly = Z(*P(pos[0], pos[1], pos[2]))
             if trail:
                 _tag(f, f"{int(round(val)):,} {counter.get('unit', 'yd')}", lx, ly - 58, size=46,
                      fg=(12, 30, 18), bg=(222, 255, 90))
@@ -746,11 +806,26 @@ def make_replay(spec, dur, cues=None):
         elif spec.get("result") and times and t >= last_t_end + 0.2:
             a = min(1.0, (t - last_t_end - 0.2) / 0.3)
             _tag(f, spec["result"], W / 2, RESULT_Y, size=54, fg=(12, 30, 18), bg=(222, 255, 90), alpha=a)
+        # stroke tally: shots with "stroke": n -> pill above the caption strip showing the latest count
+        tally = spec.get("tally")
+        if tally and done_i >= 0:
+            n = None
+            for s in shots[:done_i + 1]:
+                n = s.get("stroke", n)
+            if n is not None:
+                _tag(f, f"{tally.get('prefix', 'STROKE')} {n}", W / 2, tally.get("y", 1745), size=48,
+                     fg=(255, 255, 255), bg=tuple(tally.get("bg", (150, 30, 30))))
+        # per-shot tag (e.g. "Ball 3") above the ball / splash point while that shot is the latest one
+        if done_i >= 0 and shots[done_i].get("tag"):
+            s = shots[done_i]
+            bx, by, bz = _shot_pos(s, 1.0) if not moving else ball_state(t)[0]
+            lx, ly = Z(*P(bx, by, bz))
+            _tag(f, s["tag"], lx + s.get("tag_dx", 0), ly - 60 + s.get("tag_dy", 0), size=38)
         # world-pinned labels
         for m in spec.get("labels", []):
             at = cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
             if t >= at:
-                lx, ly = P(*m["at"])
+                lx, ly = Z(*P(*m["at"]))
                 _tag(f, m["text"], lx + m.get("dx", 0), ly + m.get("dy", -40), size=m.get("size", 36),
                      alpha=min(1.0, (t - at) / 0.3))
         # caption strip (e.g. "5th hole · 450-yd par 4")

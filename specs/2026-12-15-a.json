@@ -1,0 +1,984 @@
+{
+ "filename": "A pro made a 19 on one hole",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 16,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "A tour pro once made a nineteen on one hole.",
+    "Here are golf's wildest blow-ups."
+   ],
+   "top": "A TOUR PRO MADE A",
+   "punch": "19 ON ONE HOLE.",
+   "sub": "Golf disasters that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AUGUSTA, 2018",
+   "headline": [
+    "Five balls in",
+    "*THE POND*."
+   ],
+   "lines": [
+    "Twenty eighteen Masters. Sergio Garcia, the defending champ, on the par-five fifteenth.",
+    "Three hundred twenty-two yard drive. Two hundred five to the pin. Splash.",
+    "He drops, hits wedge. It spins back into the pond. Again. And again. And again.",
+    "Five balls wet. A thirteen, tying the Masters record."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 527,
+     "par": 5,
+     "green_r": 14,
+     "water": [
+      [
+       0,
+       500,
+       30,
+       9
+      ]
+     ],
+     "bunkers": [
+      [
+       -20,
+       540,
+       7,
+       5
+      ]
+     ],
+     "label": "Augusta National, 15th hole · par 5 · 2018"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -6,
+       322
+      ],
+      "height": 40,
+      "cue": 1,
+      "delay": 0.1,
+      "dur": 1.4,
+      "stroke": 1,
+      "tag": "322-yd drive"
+     },
+     {
+      "from": [
+       -6,
+       322
+      ],
+      "to": [
+       3,
+       500
+      ],
+      "height": 30,
+      "cue": 1,
+      "delay": 2.6,
+      "dur": 1.4,
+      "splash": true,
+      "stroke": 2,
+      "tag": "205 to the pin"
+     },
+     {
+      "from": [
+       6,
+       455
+      ],
+      "to": [
+       1,
+       522
+      ],
+      "height": 14,
+      "cue": 2,
+      "delay": 0.8,
+      "dur": 0.5,
+      "stroke": 4,
+      "tag": "Ball 2",
+      "fresh": true
+     },
+     {
+      "from": [
+       1,
+       522
+      ],
+      "to": [
+       1,
+       502
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 1.3,
+      "dur": 0.35,
+      "splash": true,
+      "tag": "spins back... splash"
+     },
+     {
+      "from": [
+       6,
+       455
+      ],
+      "to": [
+       2,
+       521
+      ],
+      "height": 14,
+      "cue": 2,
+      "delay": 2.0,
+      "dur": 0.5,
+      "stroke": 6,
+      "tag": "Ball 3"
+     },
+     {
+      "from": [
+       2,
+       521
+      ],
+      "to": [
+       2,
+       502
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 2.5,
+      "dur": 0.35,
+      "splash": true,
+      "tag": "spins back... splash"
+     },
+     {
+      "from": [
+       6,
+       455
+      ],
+      "to": [
+       1,
+       520
+      ],
+      "height": 14,
+      "cue": 2,
+      "delay": 3.0,
+      "dur": 0.5,
+      "stroke": 8,
+      "tag": "Ball 4"
+     },
+     {
+      "from": [
+       1,
+       520
+      ],
+      "to": [
+       3,
+       502
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 3.5,
+      "dur": 0.35,
+      "splash": true,
+      "tag": "spins back... splash"
+     },
+     {
+      "from": [
+       6,
+       455
+      ],
+      "to": [
+       2,
+       519
+      ],
+      "height": 14,
+      "cue": 2,
+      "delay": 4.0,
+      "dur": 0.5,
+      "stroke": 10,
+      "tag": "Ball 5"
+     },
+     {
+      "from": [
+       2,
+       519
+      ],
+      "to": [
+       4,
+       502
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 4.5,
+      "dur": 0.35,
+      "splash": true,
+      "tag": "spins back... splash"
+     },
+     {
+      "from": [
+       6,
+       455
+      ],
+      "to": [
+       -2,
+       524
+      ],
+      "height": 14,
+      "cue": 3,
+      "delay": 0.9,
+      "dur": 0.7,
+      "stroke": 12
+     },
+     {
+      "from": [
+       -2,
+       524
+      ],
+      "to": [
+       0,
+       527
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 1.8,
+      "dur": 0.7,
+      "stroke": 13
+     }
+    ],
+    "finish": "hole",
+    "tally": {
+     "prefix": "STROKE"
+    },
+    "result": "13 · TIES MASTERS RECORD",
+    "zoom": [
+     {
+      "cue": 2,
+      "delay": 0.0,
+      "at": [
+       3,
+       500
+      ],
+      "scale": 3.4,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1250
+      ]
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "SAN ANTONIO, 2011",
+   "headline": [
+    "A 16 on",
+    "*A PAR 4*."
+   ],
+   "lines": [
+    "Twenty eleven. Kevin Na, the par-four ninth.",
+    "Into the woods. Unplayable. Back to the tee, and right back in.",
+    "One shot ricochets off a tree and hits him.",
+    "A sixteen. The worst par four in PGA Tour history."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 460,
+     "par": 4,
+     "green_r": 14,
+     "bunkers": [
+      [
+       18,
+       445,
+       7,
+       5
+      ]
+     ],
+     "label": "TPC San Antonio, 9th hole · par 4 · 2011"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       62,
+       255
+      ],
+      "height": 36,
+      "cue": 0,
+      "delay": 1.5,
+      "dur": 1.4,
+      "curve": 22,
+      "tag": "Into the woods"
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       64,
+       262
+      ],
+      "height": 36,
+      "cue": 1,
+      "delay": 1.6,
+      "dur": 1.3,
+      "curve": 24,
+      "tag": "Re-tee... same woods"
+     },
+     {
+      "from": [
+       64,
+       262
+      ],
+      "to": [
+       60,
+       266
+      ],
+      "height": 3,
+      "cue": 2,
+      "delay": 0.3,
+      "dur": 0.4,
+      "tag": "Off a tree..."
+     },
+     {
+      "from": [
+       60,
+       266
+      ],
+      "to": [
+       63,
+       263
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 0.7,
+      "dur": 0.35,
+      "tag": "...and off him!"
+     },
+     {
+      "from": [
+       63,
+       263
+      ],
+      "to": [
+       67,
+       271
+      ],
+      "height": 3,
+      "cue": 2,
+      "delay": 1.4,
+      "dur": 0.35
+     },
+     {
+      "from": [
+       67,
+       271
+      ],
+      "to": [
+       58,
+       279
+      ],
+      "height": 3,
+      "cue": 2,
+      "delay": 1.9,
+      "dur": 0.35
+     },
+     {
+      "from": [
+       58,
+       279
+      ],
+      "to": [
+       14,
+       330
+      ],
+      "height": 10,
+      "cue": 3,
+      "delay": 0.2,
+      "dur": 0.7,
+      "tag": "Finally out"
+     },
+     {
+      "from": [
+       14,
+       330
+      ],
+      "to": [
+       2,
+       454
+      ],
+      "height": 24,
+      "cue": 3,
+      "delay": 1.0,
+      "dur": 0.9
+     },
+     {
+      "from": [
+       2,
+       454
+      ],
+      "to": [
+       0,
+       460
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 2.0,
+      "dur": 0.6
+     }
+    ],
+    "finish": "hole",
+    "result": "16 ON A PAR 4",
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 3.0,
+      "at": [
+       63,
+       266
+      ],
+      "scale": 2.4,
+      "dur": 0.6
+     },
+     {
+      "cue": 3,
+      "delay": 0.0,
+      "scale": 1.0,
+      "dur": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BAY HILL, 1998",
+   "headline": [
+    "Six balls in",
+    "*THE LAKE*."
+   ],
+   "lines": [
+    "Nineteen ninety-eight. John Daly, Bay Hill's par-five sixth.",
+    "Driver. Splash. Three-wood. Splash. Six balls in the lake.",
+    "He's finally across with shot thirteen.",
+    "Bunker, blast, two putts. Eighteen."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 543,
+     "par": 5,
+     "green": [
+      -70,
+      536
+     ],
+     "green_r": 14,
+     "route": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       250
+      ],
+      [
+       -70,
+       536
+      ]
+     ],
+     "water": [
+      [
+       -78,
+       320,
+       52,
+       95
+      ]
+     ],
+     "bunkers": [
+      [
+       -50,
+       551,
+       8,
+       5
+      ]
+     ],
+     "label": "Bay Hill, 6th hole · 543-yd par 5 · 1998"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -60,
+       290
+      ],
+      "height": 40,
+      "cue": 1,
+      "delay": -0.3,
+      "dur": 1.0,
+      "splash": true,
+      "stroke": 1,
+      "tag": "Driver"
+     },
+     {
+      "from": [
+       0,
+       40
+      ],
+      "to": [
+       -80,
+       330
+      ],
+      "height": 36,
+      "cue": 1,
+      "delay": 1.0,
+      "dur": 0.6,
+      "splash": true,
+      "stroke": 3,
+      "tag": "3-wood"
+     },
+     {
+      "from": [
+       0,
+       40
+      ],
+      "to": [
+       -98,
+       350
+      ],
+      "height": 36,
+      "cue": 1,
+      "delay": 1.55,
+      "dur": 0.6,
+      "splash": true,
+      "stroke": 5,
+      "tag": "3-wood"
+     },
+     {
+      "from": [
+       0,
+       40
+      ],
+      "to": [
+       -70,
+       365
+      ],
+      "height": 36,
+      "cue": 1,
+      "delay": 2.1,
+      "dur": 0.6,
+      "splash": true,
+      "stroke": 7,
+      "tag": "3-wood"
+     },
+     {
+      "from": [
+       0,
+       40
+      ],
+      "to": [
+       -104,
+       318
+      ],
+      "height": 36,
+      "cue": 1,
+      "delay": 2.6500000000000004,
+      "dur": 0.6,
+      "splash": true,
+      "stroke": 9,
+      "tag": "3-wood"
+     },
+     {
+      "from": [
+       0,
+       40
+      ],
+      "to": [
+       -86,
+       378
+      ],
+      "height": 36,
+      "cue": 1,
+      "delay": 3.2,
+      "dur": 0.6,
+      "splash": true,
+      "stroke": 11,
+      "tag": "3-wood"
+     },
+     {
+      "from": [
+       0,
+       40
+      ],
+      "to": [
+       -58,
+       438
+      ],
+      "height": 40,
+      "cue": 2,
+      "delay": 0.5,
+      "dur": 1.0,
+      "stroke": 13,
+      "tag": "Across!"
+     },
+     {
+      "from": [
+       -58,
+       442
+      ],
+      "to": [
+       -50,
+       551
+      ],
+      "height": 26,
+      "cue": 2,
+      "delay": 1.6,
+      "dur": 0.7,
+      "stroke": 15,
+      "tag": "Bunker"
+     },
+     {
+      "from": [
+       -50,
+       551
+      ],
+      "to": [
+       -64,
+       532
+      ],
+      "height": 8,
+      "cue": 3,
+      "delay": 0.2,
+      "dur": 0.4,
+      "stroke": 16
+     },
+     {
+      "from": [
+       -64,
+       532
+      ],
+      "to": [
+       -68,
+       534
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 0.7,
+      "dur": 0.3,
+      "stroke": 17
+     },
+     {
+      "from": [
+       -68,
+       534
+      ],
+      "to": [
+       -70,
+       536
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 1.05,
+      "dur": 0.35,
+      "stroke": 18
+     }
+    ],
+    "finish": "hole",
+    "tally": {
+     "prefix": "STROKE"
+    },
+    "result": "18 ON ONE HOLE",
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 0.8,
+      "at": [
+       -75,
+       330
+      ],
+      "scale": 1.8,
+      "dur": 0.6
+     },
+     {
+      "cue": 2,
+      "delay": 0.4,
+      "scale": 1.0,
+      "dur": 0.6
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "SIOUX FALLS, 2025",
+   "headline": [
+    "Then he made",
+    "*A 19*."
+   ],
+   "lines": [
+    "In twenty twenty-five, on the senior tour, he topped it.",
+    "Seven balls into the water.",
+    "Up and down for a nineteen. A new record."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 496,
+     "par": 5,
+     "green_r": 13,
+     "water": [
+      [
+       0,
+       455,
+       40,
+       12
+      ]
+     ],
+     "label": "Minnehaha CC, 12th hole · par 5 · 2025"
+    },
+    "shots": [
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       -8,
+       452
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 1.6,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 1
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       6,
+       456
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 1.9300000000000002,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 2
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       -14,
+       448
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 2.2600000000000002,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 3
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       10,
+       450
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 2.59,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 4
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       -2,
+       458
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 2.92,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 5
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       14,
+       455
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 3.25,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 6
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       -10,
+       460
+      ],
+      "height": 26,
+      "cue": 0,
+      "delay": 3.58,
+      "dur": 0.4,
+      "splash": true,
+      "stroke": 7
+     },
+     {
+      "from": [
+       2,
+       300
+      ],
+      "to": [
+       22,
+       500
+      ],
+      "height": 26,
+      "cue": 2,
+      "delay": 0.0,
+      "dur": 0.7,
+      "tag": "Over!"
+     },
+     {
+      "from": [
+       22,
+       500
+      ],
+      "to": [
+       3,
+       492
+      ],
+      "height": 5,
+      "cue": 2,
+      "delay": 0.8,
+      "dur": 0.4
+     },
+     {
+      "from": [
+       3,
+       492
+      ],
+      "to": [
+       0,
+       496
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 1.3,
+      "dur": 0.5
+     }
+    ],
+    "finish": "hole",
+    "result": "19 · SENIOR TOUR RECORD",
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 1.2,
+      "at": [
+       0,
+       440
+      ],
+      "scale": 2.0,
+      "dur": 0.6
+     }
+    ],
+    "tally": {
+     "prefix": "BALLS IN THE WATER:",
+     "bg": [
+      30,
+      70,
+      140
+     ]
+    },
+    "markers": false
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What's your worst score on one hole? Comment your number.",
+    "And send this to the friend who always finds the water."
+   ],
+   "headline": [
+    "Your worst",
+    "score ever?"
+   ],
+   "chip": "Comment your number",
+   "notes": [
+    "Send this to the friend",
+    "*who always finds the water.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "sunset",
+   "seed": 2
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "A 19 ON",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "ONE HOLE?!",
+    "color": "accent",
+    "size": 150
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf disasters that sound fake",
+  "chip_y": 1520
+ }
+}

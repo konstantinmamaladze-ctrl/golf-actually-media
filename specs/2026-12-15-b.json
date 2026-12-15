@@ -1,0 +1,215 @@
+{
+ "filename": "The home of golf closes every Sunday",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 17,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "The most famous golf course on Earth closes every Sunday.",
+    "And that's not even the strangest thing about it."
+   ],
+   "top": "THE HOME OF GOLF CLOSES",
+   "punch": "EVERY SUNDAY.",
+   "sub": "St Andrews facts that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "SUNDAYS",
+   "headline": [
+    "No golf.",
+    "*JUST DOGS*."
+   ],
+   "lines": [
+    "The Old Course at St Andrews shuts for golf every Sunday.",
+    "It turns into a park instead. People walk dogs and have picnics on it.",
+    "Old Tom Morris was said to preach: even if the golfers don't need a rest, the course does."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "CLOSED",
+    "label": "to golf every Sunday\nit becomes a park",
+    "cue": 0,
+    "delay": 1.2,
+    "note": {
+     "text": "Old Tom Morris: the course needs a rest",
+     "cue": 2,
+     "delay": 1.5
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "DOUBLE GREENS",
+   "headline": [
+    "Two holes,",
+    "*ONE GREEN*."
+   ],
+   "lines": [
+    "Only four holes there have their own green. The first, ninth, seventeenth and eighteenth.",
+    "The other fourteen share seven giant double greens.",
+    "The one for seven and eleven is a hundred twelve yards wide."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Holes with their own green",
+      "value": "4",
+      "frac": 0.29,
+      "color": "alt",
+      "cue": 0,
+      "delay": 1.0
+     },
+     {
+      "label": "Holes sharing a green",
+      "value": "14",
+      "frac": 1.0,
+      "color": "accent",
+      "cue": 1,
+      "delay": 0.3
+     }
+    ],
+    "note": {
+     "text": "7th/11th green: 112 yards wide",
+     "cue": 2,
+     "delay": 0.8
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 1
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BACKWARDS",
+   "headline": [
+    "It runs",
+    "*IN REVERSE*."
+   ],
+   "lines": [
+    "The course can even be played backwards.",
+    "It was played clockwise until the eighteen hundreds. Now it's anticlockwise, and still reversed on special occasions.",
+    "That's why so many bunkers are hidden from the tee."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "*Clockwise* until the 1800s",
+      "cue": 1,
+      "delay": 0.3
+     },
+     {
+      "text": "*Anticlockwise* today",
+      "cue": 1,
+      "delay": 2.6
+     },
+     {
+      "text": "Reversed on *special days*",
+      "cue": 1,
+      "delay": 4.2
+     },
+     {
+      "text": "Bunkers *hidden* from tees",
+      "cue": 2,
+      "delay": 0.5
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BUNKERS",
+   "headline": [
+    "Welcome to",
+    "*HELL*."
+   ],
+   "lines": [
+    "And there are more than a hundred and ten bunkers, many with names.",
+    "Hell Bunker covers about three hundred square yards and is up to ten feet deep.",
+    "Three in the thirteenth fairway are called the Coffins."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "110+",
+    "label": "bunkers, many with names",
+    "cue": 0,
+    "delay": 1.2,
+    "note": {
+     "text": "Hell Bunker: up to 10 ft deep",
+     "cue": 1,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 1
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you play the Old Course backwards? Comment yes or no.",
+    "And send this to the friend who lives in the bunkers."
+   ],
+   "headline": [
+    "Would you play",
+    "it backwards?"
+   ],
+   "chip": "Comment YES or NO",
+   "notes": [
+    "Send this to the friend",
+    "*who lives in the bunkers.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 2
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "CLOSED",
+    "color": "white",
+    "size": 180
+   },
+   {
+    "text": "EVERY SUNDAY?!",
+    "color": "accent",
+    "size": 125
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "The home of golf, explained",
+  "chip_y": 1520
+ }
+}

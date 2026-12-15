@@ -76,5 +76,16 @@ sits behind the tee, slightly to the side, so ball flights show as arcs with a t
 
 `type` is `air` (default; `height` = apex in yards, `curve` = sideways bend in yards) or `roll`
 (ground roll along `via` points, optional `hops`). For a hole-in-one, end the last shot at the `green`
-centre and set `"finish": "hole"`. Check the `--stills` contact sheet: the last frame of each scene
+centre and set `"finish": "hole"`.
+
+Blow-up holes (balls in the water, woods, many strokes):
+
+- shot `"splash": true` — the shot ends in water: ripple rings, the ball disappears until the next shot
+- shot `"stroke": n` + bg `"tally": {"prefix": "STROKE", "bg": [r, g, b]}` — a pill above the caption strip
+  showing the latest stroke count (only put sourced counts or simple arithmetic from them)
+- shot `"tag": "3-wood"` — a small label above the ball while that shot is the latest one
+- shot `"fresh": true` — hide earlier tracers from this shot on (keeps a zoomed close-up readable)
+- bg `"zoom": [{"cue": 2, "delay": 0, "at": [x, y], "scale": 3, "dur": 0.7, "screen": [540, 1250]}, {"cue": 3, "scale": 1}]`
+  — camera push-in on a world point (e.g. the pond in front of a green); `scale` 1 zooms back out
+- bg `"markers": false` — hide the 100-yd marker pills (they get large when zoomed) Check the `--stills` contact sheet: the last frame of each scene
 shows the full tracer and labels.
