@@ -87,5 +87,10 @@ Blow-up holes (balls in the water, woods, many strokes):
 - shot `"fresh": true` — hide earlier tracers from this shot on (keeps a zoomed close-up readable)
 - bg `"zoom": [{"cue": 2, "delay": 0, "at": [x, y], "scale": 3, "dur": 0.7, "screen": [540, 1250]}, {"cue": 3, "scale": 1}]`
   — camera push-in on a world point (e.g. the pond in front of a green); `scale` 1 zooms back out
+- hole `"island": true` — island green: the green (with a thin bulkhead edge) is drawn on top of the `water`
+  (e.g. TPC Sawgrass 17th); add a `path` polyline as the walkway
+- bg `"flag": [x, y]` — pin position when it isn't the green centre (front pin etc.); a holed ball must end here
+- counter `"mult": 3, "unit": "ft"` — show the counter in feet (world units are yards);
+  counter `"from_shot": n` — only show the counter from shot n on (e.g. hide it on missed attempts)
 - bg `"markers": false` — hide the 100-yd marker pills (they get large when zoomed) Check the `--stills` contact sheet: the last frame of each scene
 shows the full tracer and labels.

@@ -1,0 +1,524 @@
+{
+ "filename": "This hole eats 100,000 balls a year",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 18,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "One golf hole swallows more than a hundred thousand balls a year.",
+    "And it's only a hundred thirty-seven yards long."
+   ],
+   "top": "THIS HOLE EATS",
+   "punch": "100,000 BALLS.",
+   "sub": "Every single year.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "TPC SAWGRASS",
+   "headline": [
+    "An island",
+    "*BY ACCIDENT*."
+   ],
+   "lines": [
+    "The seventeenth at TPC Sawgrass. Home of The Players. A green surrounded by water.",
+    "Divers pull more than a hundred thousand balls out of that lake every year.",
+    "And the island was an accident. Pete Dye dug so much sand there for his other greens, the ground around the green vanished. His wife Alice said: fill it with water."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "100,000+",
+    "label": "balls pulled out of the lake\nevery year",
+    "cue": 1,
+    "delay": 0.4,
+    "note": {
+     "text": "The island: Alice Dye's idea",
+     "cue": 2,
+     "delay": 3.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE PLAYERS, 2007",
+   "headline": [
+    "93 balls",
+    "*IN ONE WEEK*."
+   ],
+   "lines": [
+    "In twenty oh seven, the wind blew. Fifty balls went in the water in round one alone.",
+    "Ninety-three that week. Both still records."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Round 1",
+      "value": "50",
+      "frac": 0.54,
+      "color": "alt",
+      "cue": 0,
+      "delay": 2.0
+     },
+     {
+      "label": "Whole week",
+      "value": "93",
+      "frac": 1.0,
+      "color": "accent",
+      "cue": 1,
+      "delay": 0.3
+     }
+    ],
+    "note": {
+     "text": "Balls in the water, 2007 Players",
+     "cue": 1,
+     "delay": 1.5
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 1
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE PLAYERS, 2005",
+   "headline": [
+    "A 12 on",
+    "*A PAR 3*."
+   ],
+   "lines": [
+    "Twenty oh five, round three. Bob Tway's tee shot one-hops into the water.",
+    "From the drop zone, a wedge spins back in. Then another. He hits it harder. It bounces over.",
+    "The next one stays. Then he three-putts. A twelve, the worst score in the hole's tournament history."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 137,
+     "par": 3,
+     "green": [
+      0,
+      137
+     ],
+     "green_r": 13,
+     "fairway_width": 30,
+     "island": true,
+     "water": [
+      [
+       0,
+       128,
+       46,
+       40
+      ]
+     ],
+     "path": [
+      [
+       46,
+       70
+      ],
+      [
+       30,
+       110
+      ],
+      [
+       12,
+       132
+      ]
+     ],
+     "bunkers": [
+      [
+       11,
+       128,
+       3,
+       2
+      ]
+     ],
+     "label": "TPC Sawgrass, 17th hole \u00b7 137-yd par 3 \u00b7 2005"
+    },
+    "flag": [
+     -5,
+     131
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -3,
+       140
+      ],
+      "height": 30,
+      "cue": 0,
+      "delay": 2.5,
+      "dur": 1.5,
+      "stroke": 1,
+      "tag": "Tee shot"
+     },
+     {
+      "from": [
+       -3,
+       140
+      ],
+      "to": [
+       -5,
+       157
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 4,
+      "cue": 0,
+      "delay": 4.0,
+      "dur": 0.6,
+      "splash": true
+     },
+     {
+      "from": [
+       -28,
+       78
+      ],
+      "to": [
+       -2,
+       137
+      ],
+      "height": 22,
+      "cue": 1,
+      "delay": 0.4,
+      "dur": 1.0,
+      "stroke": 3,
+      "tag": "Drop zone",
+      "fresh": true
+     },
+     {
+      "from": [
+       -2,
+       137
+      ],
+      "to": [
+       -4,
+       116
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 1.4,
+      "dur": 0.5,
+      "splash": true,
+      "tag": "Spins back"
+     },
+     {
+      "from": [
+       -28,
+       78
+      ],
+      "to": [
+       0,
+       138
+      ],
+      "height": 22,
+      "cue": 1,
+      "delay": 2.3,
+      "dur": 0.9,
+      "stroke": 5,
+      "fresh": true
+     },
+     {
+      "from": [
+       0,
+       138
+      ],
+      "to": [
+       -1,
+       115
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 3.2,
+      "dur": 0.5,
+      "splash": true,
+      "tag": "Again"
+     },
+     {
+      "from": [
+       -28,
+       78
+      ],
+      "to": [
+       2,
+       145
+      ],
+      "height": 22,
+      "cue": 1,
+      "delay": 4.0,
+      "dur": 0.9,
+      "stroke": 7,
+      "fresh": true,
+      "tag": "Harder"
+     },
+     {
+      "from": [
+       2,
+       145
+      ],
+      "to": [
+       4,
+       160
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 4,
+      "cue": 1,
+      "delay": 4.9,
+      "dur": 0.5,
+      "splash": true
+     },
+     {
+      "from": [
+       -28,
+       78
+      ],
+      "to": [
+       5,
+       142
+      ],
+      "height": 22,
+      "cue": 2,
+      "delay": 0.0,
+      "dur": 0.9,
+      "stroke": 9,
+      "fresh": true,
+      "tag": "Stays!"
+     },
+     {
+      "from": [
+       5,
+       142
+      ],
+      "to": [
+       -2,
+       133
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 1.3,
+      "dur": 0.8,
+      "stroke": 10
+     },
+     {
+      "from": [
+       -2,
+       133
+      ],
+      "to": [
+       -4,
+       132
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 2.3,
+      "dur": 0.5,
+      "stroke": 11
+     },
+     {
+      "from": [
+       -4,
+       132
+      ],
+      "to": [
+       -5,
+       131
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 3.0,
+      "dur": 0.4,
+      "stroke": 12
+     }
+    ],
+    "finish": "hole",
+    "tally": {
+     "prefix": "STROKE"
+    },
+    "result": "12 ON A PAR 3",
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 4.0,
+      "at": [
+       0,
+       132
+      ],
+      "scale": 2.2,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1250
+      ]
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE PLAYERS, 1999",
+   "headline": [
+    "Water, then",
+    "*HOLED IT*."
+   ],
+   "lines": [
+    "And in ninety-nine, Fred Couples found the water too.",
+    "So he went back to the tee. His third shot flew straight into the hole. On the fly. A par."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "hole": {
+     "length": 137,
+     "par": 3,
+     "green": [
+      0,
+      137
+     ],
+     "green_r": 13,
+     "fairway_width": 30,
+     "island": true,
+     "water": [
+      [
+       0,
+       128,
+       46,
+       40
+      ]
+     ],
+     "path": [
+      [
+       46,
+       70
+      ],
+      [
+       30,
+       110
+      ],
+      [
+       12,
+       132
+      ]
+     ],
+     "bunkers": [
+      [
+       11,
+       128,
+       3,
+       2
+      ]
+     ],
+     "label": "TPC Sawgrass, 17th hole \u00b7 137-yd par 3 \u00b7 1999"
+    },
+    "flag": [
+     2,
+     138
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -8,
+       112
+      ],
+      "height": 30,
+      "cue": 0,
+      "delay": 1.0,
+      "dur": 1.5,
+      "splash": true,
+      "stroke": 1
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       2,
+       138
+      ],
+      "height": 32,
+      "cue": 1,
+      "delay": 1.0,
+      "dur": 2.0,
+      "stroke": 3,
+      "tag": "From the tee"
+     }
+    ],
+    "finish": "hole",
+    "tally": {
+     "prefix": "STROKE"
+    },
+    "result": "HOLED ON THE FLY \u00b7 PAR",
+    "markers": false
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you hit the green first try? Comment yes or splash.",
+    "And send this to the friend who always finds the water."
+   ],
+   "headline": [
+    "Green or",
+    "splash?"
+   ],
+   "chip": "Comment YES or SPLASH",
+   "notes": [
+    "Send this to the friend",
+    "*who always finds the water.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "day",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "100,000 BALLS",
+    "color": "white",
+    "size": 140
+   },
+   {
+    "text": "IN ONE LAKE?!",
+    "color": "accent",
+    "size": 140
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf facts that sound fake",
+  "chip_y": 1520
+ }
+}

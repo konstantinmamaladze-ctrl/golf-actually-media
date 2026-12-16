@@ -1,0 +1,359 @@
+{
+ "filename": "A 401-foot putt went in",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 17,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Someone holed a putt from four hundred and one feet.",
+    "And that's not even the strangest long putt in golf."
+   ],
+   "top": "SOMEONE HOLED A",
+   "punch": "401-FT PUTT.",
+   "sub": "Golf putts that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ST ANDREWS, 2022",
+   "headline": [
+    "An eagle",
+    "*FROM 160+ FT*."
+   ],
+   "lines": [
+    "The hundred-and-fiftieth Open, round one. Ian Poulter, the par-four ninth on the Old Course.",
+    "His drive finishes just off the green. More than a hundred and sixty feet from the hole.",
+    "He putts it anyway. It goes in. Eagle."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 350,
+     "par": 4,
+     "green_r": 17,
+     "fairway_width": 60,
+     "bunkers": [
+      [
+       -26,
+       318,
+       6,
+       4
+      ],
+      [
+       14,
+       312,
+       5,
+       4
+      ]
+     ],
+     "label": "Old Course, St Andrews, 9th hole \u00b7 par 4 \u00b7 2022"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       20,
+       290
+      ],
+      "height": 40,
+      "cue": 0,
+      "delay": 2.2,
+      "dur": 1.8,
+      "curve": 6,
+      "tag": "Drive"
+     },
+     {
+      "from": [
+       20,
+       290
+      ],
+      "to": [
+       22,
+       300
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": 4.0,
+      "dur": 0.8
+     },
+     {
+      "from": [
+       22,
+       300
+      ],
+      "to": [
+       0,
+       350
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": -0.3,
+      "dur": 2.0,
+      "tag": "160+ ft putt"
+     }
+    ],
+    "finish": "hole",
+    "result": "EAGLE FROM 160+ FT",
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 0.4,
+      "at": [
+       10,
+       325
+      ],
+      "scale": 2.2,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1250
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 1.8,
+      "scale": 1.0,
+      "dur": 0.6
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ST ANDREWS, 2001",
+   "headline": [
+    "An ace",
+    "*WITH A PUTTER*."
+   ],
+   "lines": [
+    "In two thousand one, Fergus Muir, aged sixty-six, stood on the tee of the Eden Course's par-three fifth. A hundred and forty-four yards.",
+    "He putted from the tee, with an eighty-year-old hickory putter, to a front pin.",
+    "Three hundred seventy-five feet. Hole-in-one. Guinness made it the world record."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 144,
+     "par": 3,
+     "green": [
+      0,
+      136
+     ],
+     "green_r": 14,
+     "fairway_width": 30,
+     "bunkers": [
+      [
+       -15,
+       124,
+       5,
+       3
+      ]
+     ],
+     "label": "Eden Course, St Andrews, 5th hole \u00b7 144-yd par 3 \u00b7 2001"
+    },
+    "flag": [
+     0,
+     125
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       125
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 0.6,
+      "dur": 5.5
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "ft",
+     "mult": 3,
+     "final": 375
+    },
+    "result": "ACE WITH A PUTTER \u00b7 375 FT",
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "KOHLER, 2023",
+   "headline": [
+    "Putt No. 238",
+    "*WENT IN*."
+   ],
+   "lines": [
+    "That record fell to a three-hundred-ninety-five-footer in Australia. Then, in twenty twenty-three, Jay Stocki took on a giant putting course in Kohler, Wisconsin.",
+    "His group hit one thousand nine hundred forty-four putts over two days.",
+    "Stocki missed two hundred thirty-seven in a row. Number two hundred thirty-eight dropped.",
+    "Four hundred one feet, two inches. Guinness certified."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "hole": {
+     "length": 134,
+     "par": 3,
+     "green_r": 12,
+     "fairway_width": 170,
+     "other_greens": [
+      [
+       0,
+       70,
+       80
+      ]
+     ],
+     "label": "The Baths putting course, Kohler, Wis. \u00b7 2023"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       6,
+       128
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 0.4,
+      "dur": 2.4,
+      "stroke": 1,
+      "tag": "Miss"
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -5,
+       138
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 0.0,
+      "dur": 1.6,
+      "stroke": 2,
+      "tag": "Miss",
+      "fresh": true
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       3,
+       131
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 1.7,
+      "dur": 1.3,
+      "stroke": 3,
+      "tag": "Miss",
+      "fresh": true
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       134
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 3.3,
+      "dur": 3.4,
+      "stroke": 238,
+      "fresh": true
+     }
+    ],
+    "finish": "hole",
+    "tally": {
+     "prefix": "PUTT",
+     "bg": [
+      30,
+      70,
+      140
+     ]
+    },
+    "counter": {
+     "unit": "ft",
+     "mult": 3,
+     "final": 401,
+     "from_shot": 3
+    },
+    "result": "401 FT 2 IN \u00b7 WORLD RECORD",
+    "markers": false
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What's the longest putt you've ever made? Comment it in feet.",
+    "And send this to the friend who three-putts from ten."
+   ],
+   "headline": [
+    "Your longest",
+    "putt ever?"
+   ],
+   "chip": "Comment it in FEET",
+   "notes": [
+    "Send this to the friend",
+    "*who three-putts from ten.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 2
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "A 401-FOOT",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "PUTT?!",
+    "color": "accent",
+    "size": 170
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf putts that sound fake",
+  "chip_y": 1520
+ }
+}

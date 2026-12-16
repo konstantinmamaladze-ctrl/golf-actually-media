@@ -567,6 +567,11 @@ def _replay_base(key):
     for wtr in spec.get("hole", {}).get("water", []):
         m = ((wx - wtr[0]) / wtr[2]) ** 2 + ((wy - wtr[1]) / wtr[3]) ** 2
         g = np.where((m < 1)[..., None], np.array([40, 110, 180.0]) * (0.85 + 0.3 * noise)[..., None], g)
+    # island green: redraw the green (with fringe and a thin bulkhead edge) on top of the water
+    if spec.get("hole", {}).get("island"):
+        g = np.where((gd_ < h["green_r"] + 4.5)[..., None], np.array([150, 120, 80.0]), g)
+        g = np.where((gd_ < h["green_r"] + 3)[..., None], c_fair * 1.18, g)
+        g = np.where((gd_ < h["green_r"])[..., None], c_green * (0.97 + 0.06 * noise)[..., None], g)
     # cart path polyline
     if spec.get("hole", {}).get("path"):
         pd_ = _seg_dist(wx, wy, spec["hole"]["path"])
@@ -782,9 +787,10 @@ def make_replay(spec, dur, cues=None):
             return px_ * zs + zb[0], py_ * zs + zb[1]
         fx, fy = Z(fx, fy)
         # live distance counter
-        if counter and pos is not None and (trail or t > 0):
-            ox, oy = shots[0]["from"] if shots else (0, 0)
-            dist = math.hypot(pos[0] - ox, pos[1] - oy)
+        c0 = counter.get("from_shot", 0) if counter else 0      # only count from this shot on (e.g. the holed one)
+        if counter and pos is not None and (trail or t > 0) and done_i >= c0:
+            ox, oy = shots[c0]["from"] if shots else (0, 0)
+            dist = math.hypot(pos[0] - ox, pos[1] - oy) * counter.get("mult", 1.0)   # mult 3 -> feet
             final = counter.get("final")
             all_done = done_i == len(shots) - 1 and not moving
             val = final if (all_done and final) else min(dist, final or dist)
