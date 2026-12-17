@@ -1,0 +1,233 @@
+{
+ "filename": "Your 7-iron used to be a mashie-niblick",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 19,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Your seven-iron used to be called a mashie-niblick.",
+    "Golf clubs had names, not numbers."
+   ],
+   "top": "YOUR 7-IRON WAS A",
+   "punch": "MASHIE-NIBLICK.",
+   "sub": "Golf history that sounds fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE WOODS",
+   "headline": [
+    "Brassie,",
+    "*SPOON*, baffy."
+   ],
+   "lines": [
+    "The driver was the play club.",
+    "The brassie was roughly a two-wood, named for the brass plate on its sole.",
+    "The spoon was about a three-wood. And the baffy, about a four-wood."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Play club = *driver*",
+      "cue": 0,
+      "delay": 0.4
+     },
+     {
+      "text": "Brassie = *2-wood*",
+      "cue": 1,
+      "delay": 0.2
+     },
+     {
+      "text": "Spoon = *3-wood*",
+      "cue": 2,
+      "delay": 0.2
+     },
+     {
+      "text": "Baffy = *4-wood*",
+      "cue": 2,
+      "delay": 1.6
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE IRONS",
+   "headline": [
+    "Mashie,",
+    "*NIBLICK*."
+   ],
+   "lines": [
+    "The cleek was a low-lofted iron, about a one or two-iron.",
+    "The mashie, roughly a five-iron. Its name is linked to massue, French for club.",
+    "The mashie-niblick, about a seven. And the niblick, about a nine-iron. Niblick meant little nose."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Cleek = *1\u20132 iron*",
+      "cue": 0,
+      "delay": 0.4
+     },
+     {
+      "text": "Mashie = *5-iron*",
+      "cue": 1,
+      "delay": 0.2
+     },
+     {
+      "text": "Mashie-niblick = *7-iron*",
+      "cue": 2,
+      "delay": 0.3
+     },
+     {
+      "text": "Niblick = *9-iron*",
+      "cue": 2,
+      "delay": 2.2
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE SWITCH",
+   "headline": [
+    "Then came",
+    "*NUMBERS*."
+   ],
+   "lines": [
+    "In nineteen twenty-four, the U.S.G.A. approved steel shafts.",
+    "Then in the nineteen-thirties, Spalding brought out standardized, numbered sets of irons.",
+    "The old names slowly faded away. Mashie-niblick became the seven-iron."
+   ],
+   "visual": {
+    "kind": "timeline",
+    "min": 1918,
+    "max": 1942,
+    "cue": 0,
+    "delay": 0.2,
+    "markers": [
+     {
+      "value": 1924,
+      "top": "1924",
+      "label": "Steel shafts OK'd",
+      "sub": "USGA",
+      "cue": 0,
+      "delay": 1.2
+     },
+     {
+      "value": 1935,
+      "top": "1930s",
+      "label": "Numbered sets",
+      "sub": "Spalding",
+      "cue": 1,
+      "delay": 1.4,
+      "color": "alt"
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 1
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "1932 OPEN",
+   "headline": [
+    "The secret",
+    "*SAND WEDGE*."
+   ],
+   "lines": [
+    "Gene Sarazen took flying lessons from Howard Hughes, and noticed how a plane's tail tipped down on takeoff.",
+    "So he used solder to add mass to the soles of niblicks, and built himself a new club.",
+    "He kept it under wraps, afraid it would be banned. Then he won the nineteen thirty-two Open at Prince's by five shots.",
+    "Two weeks later, he won the U.S. Open too."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "58.5\u00b0",
+    "label": "loft of his wedge (USGA lab)",
+    "cue": 1,
+    "delay": 1.5,
+    "note": {
+     "text": "Won the 1932 Open by 5 shots",
+     "cue": 2,
+     "delay": 3.0
+    }
+   },
+   "bg": {
+    "kind": "hole",
+    "ball": "in"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What's the one club you'd never give up? Use its old name if you know it, and comment below.",
+    "And send this to the friend who still calls every club a niblick."
+   ],
+   "headline": [
+    "Your favorite",
+    "club?"
+   ],
+   "chip": "Comment its OLD NAME",
+   "notes": [
+    "Send this to the friend who",
+    "*calls every club a niblick.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "sunset",
+   "seed": 1
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "YOUR 7-IRON",
+    "color": "white",
+    "size": 140
+   },
+   {
+    "text": "WAS A MASHIE-",
+    "color": "accent",
+    "size": 130
+   },
+   {
+    "text": "NIBLICK?!",
+    "color": "accent",
+    "size": 150
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1250,
+   "r": 180
+  },
+  "chip": "Golf clubs used to have names",
+  "chip_y": 1540
+ }
+}

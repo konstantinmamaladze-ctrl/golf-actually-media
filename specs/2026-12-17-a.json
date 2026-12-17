@@ -1,0 +1,358 @@
+{
+ "filename": "A 4-year-old made a hole-in-one",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 18,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "A four-year-old made a hole-in-one. With a three-wood.",
+    "And a hundred-and-two-year-old made her very first."
+   ],
+   "top": "A 4-YEAR-OLD MADE A",
+   "punch": "HOLE-IN-ONE.",
+   "sub": "Hole-in-one ages that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ENGLAND, 2003",
+   "headline": [
+    "Age 4.",
+    "*3-WOOD*. Ace."
+   ],
+   "lines": [
+    "In England, four-year-old David Huggins stepped onto the sixth tee at the Suffolk Golf and Water Park.",
+    "A par three, one hundred and five yards. He took his three-wood.",
+    "It bounced a couple of times, and went in. Hole-in-one, at four."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "hole": {
+     "length": 105,
+     "par": 3,
+     "green_r": 12,
+     "fairway_width": 26,
+     "bunkers": [
+      [
+       -13,
+       100,
+       5,
+       3
+      ]
+     ],
+     "label": "Suffolk Golf & Water Park, 6th hole \u00b7 105-yd par 3 \u00b7 2003"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1,
+       84
+      ],
+      "height": 16,
+      "cue": 1,
+      "delay": 2.2,
+      "dur": 1.8,
+      "tag": "3-wood"
+     },
+     {
+      "from": [
+       1,
+       84
+      ],
+      "to": [
+       0,
+       105
+      ],
+      "type": "roll",
+      "hops": 2,
+      "hop_height": 3,
+      "cue": 2,
+      "delay": 0.0,
+      "dur": 1.8
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "yd",
+     "final": 105
+    },
+    "result": "HOLE-IN-ONE AT AGE 4",
+    "lat": 22,
+    "zoom": [
+     {
+      "cue": 2,
+      "delay": -0.2,
+      "at": [
+       0,
+       97
+      ],
+      "scale": 2.3,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1150
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 2.6,
+      "scale": 1.0,
+      "dur": 0.7
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "NEW YORK, 2007",
+   "headline": [
+    "A world record",
+    "*AT AGE 5*."
+   ],
+   "lines": [
+    "July first, two thousand seven. Soona Lee-Tolley, five years and one hundred and three days old.",
+    "The par-three seventh at Manhattan Woods Golf Club, New York. One hundred and twenty-five yards.",
+    "Hole-in-one. Guinness lists her as the youngest female golfer ever to make one."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "hole": {
+     "length": 125,
+     "par": 3,
+     "green_r": 13,
+     "fairway_width": 28,
+     "bunkers": [
+      [
+       14,
+       118,
+       6,
+       4
+      ],
+      [
+       -14,
+       122,
+       5,
+       3
+      ]
+     ],
+     "label": "Manhattan Woods GC, 7th hole \u00b7 125-yd par 3 \u00b7 2007"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -2,
+       112
+      ],
+      "height": 22,
+      "cue": 1,
+      "delay": 3.2,
+      "dur": 2.0
+     },
+     {
+      "from": [
+       -2,
+       112
+      ],
+      "to": [
+       0,
+       125
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 2,
+      "cue": 2,
+      "delay": -0.2,
+      "dur": 1.3
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "yd",
+     "final": 125
+    },
+    "result": "YOUNGEST FEMALE ACE \u00b7 AGE 5",
+    "lat": 22,
+    "zoom": [
+     {
+      "cue": 2,
+      "delay": -0.6,
+      "at": [
+       0,
+       117
+      ],
+      "scale": 2.3,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1150
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 2.6,
+      "scale": 1.0,
+      "dur": 0.7
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "CALIFORNIA, 2007",
+   "headline": [
+    "Her first ace,",
+    "*AT 102*."
+   ],
+   "lines": [
+    "That same year, Elsie McLean, aged one hundred and two, teed up on the fourth at Bidwell Park in Chico, California.",
+    "A one-hundred-yard par three. She hit driver, and thought she had lost the ball.",
+    "It was in the cup. Her first hole-in-one ever. At the time, the oldest ace on record on a regulation course."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "hole": {
+     "length": 100,
+     "par": 3,
+     "green_r": 11,
+     "fairway_width": 24,
+     "bunkers": [
+      [
+       -12,
+       96,
+       5,
+       3
+      ]
+     ],
+     "label": "Bidwell Park, Chico, 4th hole \u00b7 100-yd par 3 \u00b7 2007"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1,
+       86
+      ],
+      "height": 14,
+      "cue": 1,
+      "delay": 1.3,
+      "dur": 1.8,
+      "tag": "Driver"
+     },
+     {
+      "from": [
+       1,
+       86
+      ],
+      "to": [
+       0,
+       100
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 2,
+      "cue": 2,
+      "delay": -0.6,
+      "dur": 1.2
+     }
+    ],
+    "finish": "hole",
+    "counter": {
+     "unit": "yd",
+     "final": 100
+    },
+    "result": "FIRST ACE \u00b7 AGE 102",
+    "lat": 22,
+    "zoom": [
+     {
+      "cue": 2,
+      "delay": -1.0,
+      "at": [
+       0,
+       92
+      ],
+      "scale": 2.3,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1150
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 3.2,
+      "scale": 1.0,
+      "dur": 0.7
+     }
+    ],
+    "markers": false
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "How old were you when you made your first hole-in-one? Or are you still waiting? Comment below.",
+    "And send this to the friend who's been waiting forty years."
+   ],
+   "headline": [
+    "Your first ace:",
+    "what age?"
+   ],
+   "chip": "Comment your AGE",
+   "notes": [
+    "Send this to the friend",
+    "*still waiting for one.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "AGE 4.",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "HOLE-IN-ONE!",
+    "color": "accent",
+    "size": 140
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Hole-in-one ages that sound fake",
+  "chip_y": 1520
+ }
+}
