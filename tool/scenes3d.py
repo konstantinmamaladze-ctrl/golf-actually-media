@@ -514,6 +514,84 @@ def _hole_cfg(spec):
     return h
 
 
+def _big_tree(img, P, x, y, height, crown, color, seed=11):
+    """one large, detailed tree (trunk, forked limbs, leafy crown) standing at (x, y) yards"""
+    rng = random.Random(seed)
+    sx, sy = P(x, y); u = P.scale(y)                       # px per yard
+    sh = soft_blob((crown * 2.3 * u, crown * 0.7 * u), (0, 0, 0), 110, 8)
+    _paste(img, sh, int(sx + crown * 0.3 * u - sh.width / 2), int(sy - sh.height / 2))
+    d = ImageDraw.Draw(img)
+    cy = sy - (height - crown * 0.9) * u
+    def leaves(n, spread, lo, hi, gain):
+        for _ in range(n):
+            a = rng.uniform(0, 2 * math.pi); q = math.sqrt(rng.random()) * spread
+            px, py = sx + math.cos(a) * q * crown * u, cy + math.sin(a) * q * crown * 0.85 * u
+            rr = rng.uniform(lo, hi) * crown * u
+            lit = gain * (1.15 - 0.45 * (py - cy) / (crown * u) - 0.2 * (px - sx) / (crown * u))
+            d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=tuple(max(0, min(255, int(v * lit))) for v in color) + (255,))
+    leaves(60, 0.85, 0.18, 0.32, 0.85)
+    bark, lite = (84, 60, 40, 255), (122, 92, 62, 255)
+    w = max(3, 0.75 * u); fork = sy - height * 0.30 * u
+    d.polygon([(sx - w, sy), (sx + w, sy), (sx + w * 0.7, fork), (sx - w * 0.7, fork)], fill=bark)
+    for dx, top, ww in ((-0.55, 0.72, 0.9), (0.5, 0.75, 0.9), (0.05, 0.85, 0.6)):
+        ex, ey = sx + dx * crown * u, sy - height * top * u
+        d.line([(sx, fork + w * 0.5), (sx + dx * 0.45 * crown * u, (fork + ey) / 2 + w), (ex, ey)], fill=bark, width=int(w * ww) + 2, joint="curve")
+    d.line([(sx - w * 0.45, sy), (sx - w * 0.3, fork)], fill=lite, width=max(1, int(w * 0.3)))
+    leaves(34, 1.0, 0.10, 0.2, 1.25)
+
+
+def _gull(img, x, y, s, t, flying, face=1):
+    """a generic seagull, s = body length in px; (x, y) is the beak tip"""
+    lay = Image.new("RGBA", (int(s * 5), int(s * 5)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay); c = s * 2.5
+    bx = c - 0.95 * s                                      # body centre (bird faces right, beak at c, c)
+    by = c + 0.30 * s
+    if not flying:
+        for lx in (-0.08, 0.1):
+            d.line([(bx + lx * s, by + 0.2 * s), (bx + lx * s, by + 0.55 * s)], fill=(240, 160, 50, 255), width=max(2, int(s * 0.05)))
+    d.polygon([(bx - 0.45 * s, by - 0.05 * s), (bx - 0.85 * s, by - 0.12 * s), (bx - 0.8 * s, by + 0.1 * s)], fill=(60, 64, 72, 255))
+    d.ellipse([bx - 0.55 * s, by - 0.22 * s, bx + 0.5 * s, by + 0.26 * s], fill=(248, 248, 250, 255))
+    d.ellipse([bx + 0.32 * s, by - 0.5 * s, bx + 0.74 * s, by - 0.1 * s], fill=(255, 255, 255, 255))
+    d.polygon([(bx + 0.3 * s, by - 0.3 * s), (bx + 0.2 * s, by + 0.1 * s), (bx + 0.5 * s, by)], fill=(250, 250, 252, 255))
+    d.polygon([(bx + 0.7 * s, by - 0.36 * s), (c, c - 0.02 * s), (bx + 0.68 * s, by - 0.2 * s)], fill=(245, 175, 45, 255))
+    r_ = max(1.5, 0.035 * s); ex, ey = bx + 0.58 * s, by - 0.36 * s
+    d.ellipse([ex - r_, ey - r_, ex + r_, ey + r_], fill=(15, 15, 20, 255))
+    if flying:
+        a = math.sin(t * 15)
+        for side, shade in ((0.18, (176, 184, 196, 255)), (-0.05, (205, 211, 220, 255))):
+            ty = by - (0.95 * a + 0.1) * s
+            mx, my = bx - 0.1 * s + side * s, by - (0.55 * a + 0.25) * s
+            tip = (bx - 0.75 * s + side * s * 2, ty)
+            d.polygon([(bx + 0.22 * s, by - 0.08 * s), (mx + 0.15 * s, my), tip, (mx - 0.4 * s, my + 0.28 * s), (bx - 0.3 * s, by)], fill=shade)
+            d.polygon([tip, (tip[0] * 0.72 + mx * 0.28, tip[1] * 0.72 + my * 0.28), (tip[0] * 0.75 + (mx - 0.4 * s) * 0.25, tip[1] * 0.75 + (my + 0.28 * s) * 0.25)], fill=(40, 42, 50, 255))
+    else:
+        d.ellipse([bx - 0.6 * s, by - 0.2 * s, bx + 0.22 * s, by + 0.12 * s], fill=(184, 192, 204, 255))
+        d.polygon([(bx - 0.45 * s, by - 0.1 * s), (bx - 0.8 * s, by - 0.02 * s), (bx - 0.4 * s, by + 0.08 * s)], fill=(40, 42, 50, 255))
+    if face < 0:
+        lay = lay.transpose(Image.FLIP_LEFT_RIGHT)
+    _paste(img, lay, int(x - lay.width / 2), int(y - lay.height / 2))
+
+
+def _fin(img, x, y, s, face):
+    """shark fin cutting the surface, s = fin height in px"""
+    lay = Image.new("RGBA", (int(s * 5), int(s * 2.4)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay); cx, cy = s * 2.5, s * 1.6
+    d.ellipse([cx - 2.2 * s, cy - 0.28 * s, cx + 1.0 * s, cy + 0.34 * s], fill=(12, 48, 88, 120))
+    d.line([(cx + 0.7 * s, cy), (cx - 2.2 * s, cy - 0.3 * s)], fill=(225, 240, 255, 150), width=max(2, int(s * 0.06)))
+    d.line([(cx + 0.7 * s, cy), (cx - 2.2 * s, cy + 0.36 * s)], fill=(225, 240, 255, 150), width=max(2, int(s * 0.06)))
+    pts = [(cx + 0.62 * s, cy)]
+    for k in range(9):                                     # swept-back leading edge
+        u = k / 8; pts.append((cx + (0.62 - 1.05 * u ** 1.5) * s, cy - math.sin(u * math.pi / 2) * s))
+    for k in range(1, 9):                                  # concave trailing edge
+        u = k / 8; pts.append((cx + (-0.43 + 0.30 * math.sin(u * math.pi / 2)) * s - 0.22 * s * u ** 3, cy - (1 - u) * s))
+    d.polygon(pts, fill=(74, 84, 98, 255))
+    d.line(pts[:10], fill=(128, 140, 156, 255), width=max(2, int(s * 0.07)), joint="curve")
+    d.ellipse([cx - 0.6 * s, cy - 0.07 * s, cx + 0.85 * s, cy + 0.1 * s], fill=(225, 240, 255, 170))
+    if face < 0:
+        lay = lay.transpose(Image.FLIP_LEFT_RIGHT)
+    _paste(img, lay, int(x - lay.width / 2), int(y - cy))
+
+
 @lru_cache(None)
 def _replay_base(key):
     import json as _j
@@ -542,13 +620,14 @@ def _replay_base(key):
     g *= (0.88 + 0.22 * noise)[..., None]
     cx = _centerline(h["route"], wy)
     fw = h["fairway_width"]
-    fair = (np.abs(wx - cx) < fw / 2) & (wy > 25) & (wy < h["green"][1] - h["green_r"] * 0.6)
+    fair = (np.abs(wx - cx) < fw / 2) & (wy > (25 if h.get("tee", True) else -1e9)) & (wy < h["green"][1] - h["green_r"] * 0.6)
     stripes = (np.floor(wy / 14) % 2)[..., None]
     gf = c_fair * (0.95 + 0.08 * stripes) * (0.93 + 0.14 * noise)[..., None]
     g = np.where(fair[..., None], gf, g)
     # tee box
     tee = (np.abs(wx) < 9) & (wy > -9) & (wy < 6)
-    g = np.where(tee[..., None], c_fair * 1.12, g)
+    if h.get("tee", True):
+        g = np.where(tee[..., None], c_fair * 1.12, g)
     # extra greens (e.g. other holes the ball rolled past)
     for eg in spec.get("hole", {}).get("other_greens", []):
         m = np.hypot(wx - eg[0], (wy - eg[1]) * 1.15) < eg[2] if len(eg) > 2 else np.hypot(wx - eg[0], wy - eg[1]) < 14
@@ -610,6 +689,9 @@ def _replay_base(key):
         out.alpha_composite(_fade(shadows, 0.28)); shadows.paste((0, 0, 0, 0), (0, 0, W, H))
         dr.ellipse([sx - r, sy - 2.3 * r, sx + r, sy - 0.2 * r], fill=tc + (255,))
         dr.ellipse([sx - r * 0.55, sy - 2.15 * r, sx + r * 0.3, sy - 1.3 * r], fill=tuple(min(255, int(v * 1.35)) for v in tc) + (255,))
+    # hero trees a ball can get stuck in: [x, y, height_yd, crown_radius_yd]
+    for k_, bt in enumerate(sorted(spec.get("hole", {}).get("big_trees", []), key=lambda b: -b[1])):
+        _big_tree(out, P, *bt, color=tod["trees"], seed=k_ + 11)
     # horizon tree line
     for x in range(0, W, 6):
         hgt = 14 + 10 * math.sin(x / 37) + 6 * math.sin(x / 11)
@@ -632,7 +714,7 @@ def _shot_pos(s, u):
         y = y0 + (y1 - y0) * u
         hgt = s.get("height", max(8, 0.09 * math.hypot(x1 - x0, y1 - y0)))
         # slightly asymmetric flight: apex at ~55 %
-        z = hgt * math.sin(math.pi * u ** 0.85)
+        z = hgt * math.sin(math.pi * u ** 0.85) + s.get("z0", 0) + (s.get("z1", 0) - s.get("z0", 0)) * u
         return x, y, z
     # ground roll (optionally along 'via' points, e.g. a cart path), with optional small hops
     pts = [tuple(s["from"])] + [tuple(p) for p in s.get("via", [])] + [tuple(s["to"])]
@@ -722,7 +804,13 @@ def make_replay(spec, dur, cues=None):
         pos, trail, moving, done_i = ball_state(t)
         if pos is None:
             # ball waiting on the tee
-            pos = (*shots[0]["from"], 0.0) if shots else None
+            pos = (*shots[0]["from"], shots[0].get("z0", 0.0)) if shots else None
+        # shark fins patrolling an ellipse in the water: [cx, cy, rx, ry, phase, rad_per_s, size_px]
+        for fn_ in spec.get("fins", []):
+            a = fn_[4] + fn_[5] * t
+            x_, y_ = P(fn_[0] + fn_[2] * math.cos(a), fn_[1] + fn_[3] * math.sin(a))
+            x2, _y = P(fn_[0] + fn_[2] * math.cos(a + 0.05 * fn_[5]), fn_[1] + fn_[3] * math.sin(a + 0.05 * fn_[5]))
+            _fin(f, x_, y_ + 2 * math.sin(t * 3 + fn_[4]), fn_[6], 1 if x2 >= x_ else -1)
         # tracer(s)
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         gdr = ImageDraw.Draw(glow)
@@ -763,7 +851,7 @@ def make_replay(spec, dur, cues=None):
                 if k < 0.35:
                     rd.ellipse([cxs - 9 * sc_, cys - 26 * sc_ * (1 - k), cxs + 9 * sc_, cys], fill=(235, 245, 255, int(200 * (1 - k / 0.35))))
                 f.alpha_composite(ring)
-            if i == done_i and not moving:
+            if i == done_i and not moving and not s.get("floats"):   # "floats": ball stays visible in the shallows
                 sunk = True
         if sunk:
             pos = None
@@ -778,6 +866,22 @@ def make_replay(spec, dur, cues=None):
                 sh = soft_blob((int(R * 2.2), int(R * 0.7)), (0, 0, 0), 110, 2)
                 _paste(f, sh, int(sx - sh.width / 2), int(sy - sh.height / 2))
                 paste_ball(f, px, py - R * 0.2, R, int(t * 30))
+        # gulls: [{"size": px, "keys": [{"cue", "delay", "at": [x, y, z]}, ...]}]; the beak follows the keys
+        for bd in spec.get("birds", []):
+            ks = [(cues[min(k["cue"], len(cues) - 1)] + k.get("delay", 0), k["at"]) for k in bd["keys"]]
+            if not ks[0][0] <= t <= ks[-1][0]:
+                continue
+            for (ta, pa), (tb, pb) in zip(ks[:-1], ks[1:]):
+                if ta <= t <= tb:
+                    u = (t - ta) / max(1e-6, tb - ta)
+                    q = [a_ + (b_ - a_) * u for a_, b_ in zip(pa, pb)]
+                    x_, y_ = P(*q); xb, _y = P(*pb); xa, _y = P(*pa)
+                    fly = max(pa[2], pb[2]) > 0.3
+                    if abs(xb - xa) > 1:
+                        bd["_face"] = 1 if xb > xa else -1
+                    walk = 0 if fly or pa == pb else 2 * abs(math.sin(t * 14))
+                    _gull(f, x_, y_ - walk, bd.get("size", 40), t, fly, bd.get("_face", bd.get("face", 1)))
+                    break
         # camera zoom: keyframes [{"cue", "delay", "dur", "at": [x, y], "scale": s}] (scale 1 = back to full view)
         zs, zb = zoom_state(t)
         if zs != 1.0 or zb != (0.0, 0.0):

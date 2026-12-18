@@ -92,5 +92,12 @@ Blow-up holes (balls in the water, woods, many strokes):
 - bg `"flag": [x, y]` — pin position when it isn't the green centre (front pin etc.); a holed ball must end here
 - counter `"mult": 3, "unit": "ft"` — show the counter in feet (world units are yards);
   counter `"from_shot": n` — only show the counter from shot n on (e.g. hide it on missed attempts)
+- hole `"big_trees": [[x, y, height, crown_r]]` — a large detailed tree; shots take `"z0"` / `"z1"` (start / end height
+  in yards) so a ball can lodge up in it (`z1`) and be played out again (`z0`)
+- hole `"tee": false` — no tee box (close-up views that start from an approach shot)
+- shot `"splash": true, "floats": true` — splash, but the ball stays visible (half-submerged in the shallows)
+- bg `"birds": [{"size": 40, "keys": [{"cue", "delay", "at": [x, y, z]}]}]` — gull whose beak follows the keys (z > 0 flies);
+  give the ball a matching shot to have it carried off
+- bg `"fins": [[cx, cy, rx, ry, phase, rad_per_s, size_px]]` — shark fins circling in the water
 - bg `"markers": false` — hide the 100-yd marker pills (they get large when zoomed) Check the `--stills` contact sheet: the last frame of each scene
 shows the full tracer and labels.

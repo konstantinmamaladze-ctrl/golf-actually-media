@@ -1,0 +1,678 @@
+{
+ "filename": "He hit a golf shot from up a tree",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 19,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "This golfer's ball got stuck twenty feet up a tree. So he climbed up, and hit it.",
+    "And another pro played one out of a lake, and won eleven million dollars."
+   ],
+   "top": "HE HIT HIS BALL FROM",
+   "punch": "UP A TREE.",
+   "sub": "3 golf escapes that sound fake.",
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 15,
+    "seed": 4,
+    "markers": false,
+    "hole": {
+     "length": 120,
+     "par": 4,
+     "tee": false,
+     "green_r": 13,
+     "fairway_width": 30,
+     "big_trees": [
+      [
+       -19,
+       117,
+       21,
+       9.5
+      ]
+     ],
+     "bunkers": [
+      [
+       15,
+       112,
+       4,
+       3
+      ]
+     ]
+    },
+    "flag": [
+     4,
+     122
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -18,
+       116.5
+      ],
+      "z1": 6.7,
+      "height": 20,
+      "cue": 0,
+      "delay": 0.5,
+      "dur": 1.9
+     },
+     {
+      "from": [
+       -18,
+       116.5
+      ],
+      "to": [
+       -2,
+       118
+      ],
+      "z0": 6.7,
+      "height": 1.5,
+      "cue": 0,
+      "delay": 3.5,
+      "dur": 1.0,
+      "fresh": true
+     },
+     {
+      "from": [
+       -2,
+       118
+      ],
+      "to": [
+       1,
+       120
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": 4.5,
+      "dur": 0.6
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": -5,
+      "at": [
+       -9,
+       119
+      ],
+      "scale": 2.1,
+      "dur": 0.1,
+      "screen": [
+       540,
+       1560
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "FULFORD, ENGLAND, 1981",
+   "headline": [
+    "20 feet up",
+    "*AN ASH TREE*."
+   ],
+   "lines": [
+    "Fulford, England, nineteen eighty-one. On the seventeenth, Bernhard Langer's nine-iron flies into an ash tree. And stays there.",
+    "So he climbs twenty feet up, and knocks it onto the green.",
+    "He missed the par putt. But today, that tree has a plaque on it."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 15,
+    "seed": 4,
+    "markers": false,
+    "hole": {
+     "length": 120,
+     "par": 4,
+     "tee": false,
+     "green_r": 13,
+     "fairway_width": 30,
+     "big_trees": [
+      [
+       -19,
+       117,
+       21,
+       9.5
+      ]
+     ],
+     "bunkers": [
+      [
+       15,
+       112,
+       4,
+       3
+      ]
+     ],
+     "label": "Fulford Golf Club, 17th hole · par 4 · 1981"
+    },
+    "flag": [
+     4,
+     122
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -18,
+       116.5
+      ],
+      "z1": 6.7,
+      "height": 20,
+      "cue": 0,
+      "delay": 4.3,
+      "dur": 2.0,
+      "tag": "9-iron",
+      "tag_dx": 130,
+      "tag_dy": 70
+     },
+     {
+      "from": [
+       -18,
+       116.5
+      ],
+      "to": [
+       -2,
+       118
+      ],
+      "z0": 6.7,
+      "height": 1.5,
+      "cue": 1,
+      "delay": 1.5,
+      "dur": 1.1,
+      "fresh": true
+     },
+     {
+      "from": [
+       -2,
+       118
+      ],
+      "to": [
+       1,
+       120
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 2.6,
+      "dur": 0.6
+     },
+     {
+      "from": [
+       1,
+       120
+      ],
+      "to": [
+       5.2,
+       122.6
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 0.1,
+      "dur": 0.9
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       -19,
+       117
+      ],
+      "text": "Plaque on the tree",
+      "dx": 60,
+      "dy": 70,
+      "cue": 2,
+      "delay": 1.8
+     }
+    ],
+    "result": "PLAYED IT FROM THE TREE",
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 6.0,
+      "at": [
+       -9,
+       119
+      ],
+      "scale": 2.1,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1430
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BAY HILL, 2013",
+   "headline": [
+    "One-handed.",
+    "*BACKWARDS*."
+   ],
+   "lines": [
+    "Bay Hill, twenty thirteen. Sergio Garcia's ball lodges in an oak, fifteen feet up.",
+    "He climbs up too, and swings one-handed, backwards. It comes out onto the fairway!",
+    "Then he jumped down, hit the next one fat, and made double bogey."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "lat": 17,
+    "seed": 6,
+    "markers": false,
+    "hole": {
+     "length": 170,
+     "par": 4,
+     "tee": false,
+     "green": [
+      -14,
+      170
+     ],
+     "green_r": 12,
+     "fairway_width": 26,
+     "route": [
+      [
+       0,
+       0
+      ],
+      [
+       -4,
+       90
+      ],
+      [
+       -14,
+       170
+      ]
+     ],
+     "big_trees": [
+      [
+       17,
+       92,
+       20,
+       8.5
+      ]
+     ],
+     "label": "Bay Hill, 10th hole · par 4 · 2013"
+    },
+    "shots": [
+     {
+      "from": [
+       -4,
+       0
+      ],
+      "to": [
+       16.6,
+       91.5
+      ],
+      "z1": 5,
+      "height": 17,
+      "cue": 0,
+      "delay": 2.2,
+      "dur": 1.7,
+      "curve": -7
+     },
+     {
+      "from": [
+       16.6,
+       91.5
+      ],
+      "to": [
+       1,
+       84
+      ],
+      "z0": 5,
+      "height": 1.5,
+      "cue": 1,
+      "delay": 2.6,
+      "dur": 1.1,
+      "fresh": true,
+      "tag": "One hand"
+     },
+     {
+      "from": [
+       1,
+       84
+      ],
+      "to": [
+       -3,
+       82
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 3.7,
+      "dur": 0.6
+     },
+     {
+      "from": [
+       -3,
+       82
+      ],
+      "to": [
+       -8,
+       112
+      ],
+      "height": 3,
+      "cue": 2,
+      "delay": 1.2,
+      "dur": 0.9,
+      "tag": "Fat"
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       17,
+       92
+      ],
+      "text": "15 ft up",
+      "dx": 0,
+      "dy": 60,
+      "cue": 0,
+      "delay": 3.9
+     }
+    ],
+    "result": "DOUBLE BOGEY",
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 3.6,
+      "at": [
+       8,
+       90
+      ],
+      "scale": 1.8,
+      "dur": 0.8,
+      "screen": [
+       640,
+       1420
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 0.6,
+      "scale": 1.0,
+      "dur": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "TOUR CHAMPIONSHIP, 2011",
+   "headline": [
+    "From a lake to",
+    "*$11.44 MILLION*."
+   ],
+   "lines": [
+    "Twenty eleven, East Lake. A playoff, with eleven million dollars on the line. From a bunker, Bill Haas's ball tumbles down into the lake.",
+    "But half of it is still showing. So he goes in after it, and splashes it out.",
+    "Three feet from the hole. He saves par, wins on the next hole, and takes home eleven point four million."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "lat": 20,
+    "seed": 8,
+    "markers": false,
+    "hole": {
+     "length": 140,
+     "par": 4,
+     "tee": false,
+     "green": [
+      0,
+      140
+     ],
+     "green_r": 13,
+     "fairway_width": 28,
+     "bunkers": [
+      [
+       8,
+       4,
+       7,
+       5
+      ],
+      [
+       17,
+       137,
+       4,
+       3
+      ]
+     ],
+     "water": [
+      [
+       -44,
+       120,
+       26,
+       62
+      ]
+     ],
+     "label": "East Lake, 17th hole · par 4 · 2011 playoff"
+    },
+    "flag": [
+     3,
+     141
+    ],
+    "shots": [
+     {
+      "from": [
+       8,
+       4
+      ],
+      "to": [
+       -9,
+       138
+      ],
+      "height": 24,
+      "cue": 0,
+      "delay": 5.6,
+      "dur": 1.7
+     },
+     {
+      "from": [
+       -9,
+       138
+      ],
+      "to": [
+       -20.5,
+       130
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": 7.3,
+      "dur": 0.9,
+      "splash": true,
+      "floats": true
+     },
+     {
+      "from": [
+       -20.5,
+       130
+      ],
+      "to": [
+       -2,
+       139.3
+      ],
+      "height": 6,
+      "cue": 1,
+      "delay": 2.6,
+      "dur": 1.0,
+      "fresh": true
+     },
+     {
+      "from": [
+       -2,
+       139.3
+      ],
+      "to": [
+       2.1,
+       140.6
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 3.6,
+      "dur": 0.7
+     },
+     {
+      "from": [
+       2.1,
+       140.6
+      ],
+      "to": [
+       3,
+       141
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 1.6,
+      "dur": 0.5
+     }
+    ],
+    "finish": "hole",
+    "result": "PAR SAVED · THEN HE WON",
+    "labels": [
+     {
+      "at": [
+       -20.5,
+       130
+      ],
+      "text": "Half underwater",
+      "dx": 60,
+      "dy": 70,
+      "cue": 1,
+      "delay": 0.2
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 7.0,
+      "at": [
+       -8,
+       136
+      ],
+      "scale": 2.0,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1300
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you climb the tree, or take the penalty? Comment climb or drop.",
+    "And send this to the friend who lives in the trees."
+   ],
+   "headline": [
+    "Climb it or",
+    "drop it?"
+   ],
+   "chip": "Comment CLIMB or DROP",
+   "notes": [
+    "Send this to the friend",
+    "*who lives in the trees.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "replay",
+   "tod": "day",
+   "lat": 15,
+   "seed": 4,
+   "markers": false,
+   "hole": {
+    "length": 120,
+    "par": 4,
+    "tee": false,
+    "green_r": 13,
+    "fairway_width": 30,
+    "big_trees": [
+     [
+      -19,
+      117,
+      21,
+      9.5
+     ]
+    ],
+    "bunkers": [
+     [
+      15,
+      112,
+      4,
+      3
+     ]
+    ]
+   },
+   "flag": [
+    4,
+    122
+   ],
+   "shots": [
+    {
+     "from": [
+      -18,
+      116.5
+     ],
+     "to": [
+      -18,
+      116.4
+     ],
+     "type": "air",
+     "delay": 0,
+     "dur": 0.1,
+     "z0": 6.7,
+     "z1": 6.7,
+     "height": 0.01
+    }
+   ],
+   "zoom": [
+    {
+     "cue": 0,
+     "delay": -5,
+     "at": [
+      -19,
+      117
+     ],
+     "scale": 3.4,
+     "dur": 0.1,
+     "screen": [
+      540,
+      1500
+     ]
+    }
+   ]
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "HE HIT IT FROM",
+    "color": "white",
+    "size": 140
+   },
+   {
+    "text": "UP A TREE?!",
+    "color": "accent",
+    "size": 160
+   }
+  ],
+  "chip": "Golf escapes that sound fake",
+  "chip_y": 1620
+ }
+}

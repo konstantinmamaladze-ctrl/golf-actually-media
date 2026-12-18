@@ -1,0 +1,625 @@
+{
+ "filename": "This golf course had real sharks",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 20,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "For almost twenty years, one golf course had real sharks in its water hazard.",
+    "Six bull sharks. In the lake."
+   ],
+   "top": "THIS GOLF COURSE HAD",
+   "punch": "REAL SHARKS.",
+   "sub": "In the water hazard.",
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 26,
+    "markers": false,
+    "hole": {
+     "length": 169,
+     "par": 3,
+     "green_r": 13,
+     "fairway_width": 26,
+     "green": [
+      -8,
+      169
+     ],
+     "water": [
+      [
+       34,
+       112,
+       27,
+       78
+      ]
+     ]
+    },
+    "fins": [
+     [
+      34,
+      70,
+      14,
+      14,
+      0.4,
+      0.7,
+      62
+     ],
+     [
+      30,
+      118,
+      12,
+      12,
+      2.5,
+      -0.6,
+      44
+     ],
+     [
+      29,
+      56,
+      6,
+      9,
+      4.2,
+      0.8,
+      80
+     ]
+    ],
+    "shots": []
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "QUEENSLAND, AUSTRALIA",
+   "headline": [
+    "6 bull sharks",
+    "*IN THE LAKE*."
+   ],
+   "lines": [
+    "Carbrook Golf Club, Australia. In the nineties, floods let six young bull sharks swim from a river into the lake by the fourteenth.",
+    "The water dropped, and they were trapped. They grew up to three meters long. That's ten feet.",
+    "The club put a shark on its logo, and turned away the golf ball divers. The last shark was seen in twenty fifteen."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 26,
+    "markers": false,
+    "hole": {
+     "length": 169,
+     "par": 3,
+     "green": [
+      -8,
+      169
+     ],
+     "green_r": 13,
+     "fairway_width": 26,
+     "water": [
+      [
+       34,
+       112,
+       27,
+       78
+      ]
+     ],
+     "label": "Carbrook Golf Club · lake beside the 14th hole"
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       27,
+       84
+      ],
+      "height": 26,
+      "curve": -4,
+      "cue": 2,
+      "delay": 0.9,
+      "dur": 1.6,
+      "splash": true
+     }
+    ],
+    "fins": [
+     [
+      34,
+      70,
+      14,
+      14,
+      0.4,
+      0.7,
+      62
+     ],
+     [
+      30,
+      118,
+      12,
+      12,
+      2.5,
+      -0.6,
+      44
+     ],
+     [
+      29,
+      56,
+      6,
+      9,
+      4.2,
+      0.8,
+      80
+     ],
+     [
+      40,
+      90,
+      9,
+      12,
+      1.2,
+      0.6,
+      54
+     ],
+     [
+      26,
+      140,
+      9,
+      9,
+      3.3,
+      0.6,
+      36
+     ],
+     [
+      34,
+      100,
+      12,
+      9,
+      5.4,
+      -0.7,
+      48
+     ]
+    ],
+    "labels": [
+     {
+      "at": [
+       34,
+       112
+      ],
+      "text": "Up to 3 m (10 ft) long",
+      "dx": 60,
+      "dy": 460,
+      "size": 40,
+      "cue": 1,
+      "delay": 2.2
+     }
+    ],
+    "result": "BALL GONE. NOBODY'S DIVING."
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE PLAYERS, 1998",
+   "headline": [
+    "A seagull",
+    "*STOLE HIS BALL*."
+   ],
+   "lines": [
+    "The Players, nineteen ninety-eight. The famous island green. Brad Fabel finds the putting surface. Safe!",
+    "Then a seagull walks up, grabs the ball after a few tries, flies off, and drops it in the water.",
+    "No penalty. He got to put a ball back on the same spot. And then he three-putted."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "markers": false,
+    "lat": 30,
+    "hole": {
+     "length": 137,
+     "par": 3,
+     "green": [
+      0,
+      137
+     ],
+     "green_r": 13,
+     "fairway_width": 30,
+     "island": true,
+     "water": [
+      [
+       0,
+       128,
+       46,
+       40
+      ]
+     ],
+     "path": [
+      [
+       46,
+       70
+      ],
+      [
+       30,
+       110
+      ],
+      [
+       12,
+       132
+      ]
+     ],
+     "bunkers": [
+      [
+       11,
+       128,
+       3,
+       2
+      ]
+     ],
+     "label": "TPC Sawgrass, 17th hole · 137-yd par 3 · 1998"
+    },
+    "flag": [
+     6,
+     141
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -1,
+       134
+      ],
+      "height": 30,
+      "cue": 0,
+      "delay": 3.4,
+      "dur": 1.7
+     },
+     {
+      "from": [
+       -1,
+       134
+      ],
+      "to": [
+       -18,
+       116
+      ],
+      "height": 2,
+      "z1": 7,
+      "cue": 1,
+      "delay": 2.6,
+      "dur": 1.5,
+      "fresh": true
+     },
+     {
+      "from": [
+       -18,
+       116
+      ],
+      "to": [
+       -18,
+       115
+      ],
+      "height": 0,
+      "z0": 7,
+      "cue": 1,
+      "delay": 4.1,
+      "dur": 0.6,
+      "splash": true
+     },
+     {
+      "from": [
+       -1,
+       134
+      ],
+      "to": [
+       -1.05,
+       134
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 0.5,
+      "dur": 0.1,
+      "fresh": true,
+      "tag": "Same spot"
+     },
+     {
+      "from": [
+       -1,
+       134
+      ],
+      "to": [
+       4,
+       138.5
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 2.6,
+      "dur": 0.7,
+      "tag": "1"
+     },
+     {
+      "from": [
+       4,
+       138.5
+      ],
+      "to": [
+       6.6,
+       142.2
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 3.4,
+      "dur": 0.5,
+      "tag": "2"
+     },
+     {
+      "from": [
+       6.6,
+       142.2
+      ],
+      "to": [
+       6,
+       141
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 4.0,
+      "dur": 0.4,
+      "tag": "3"
+     }
+    ],
+    "birds": [
+     {
+      "size": 30,
+      "face": 1,
+      "keys": [
+       {
+        "cue": 0,
+        "delay": 4.6,
+        "at": [
+         -11,
+         133,
+         0
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 0.2,
+        "at": [
+         -11,
+         133,
+         0
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 1.1,
+        "at": [
+         -1.6,
+         134,
+         0.2
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 1.4,
+        "at": [
+         -1.0,
+         134,
+         0.0
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 1.7,
+        "at": [
+         -1.6,
+         134,
+         0.25
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 2.0,
+        "at": [
+         -1.0,
+         134,
+         0
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 2.6,
+        "at": [
+         -1.0,
+         134,
+         0
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 2.95,
+        "at": [
+         -5,
+         129.8,
+         3.4
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 4.1,
+        "at": [
+         -18,
+         116,
+         7
+        ]
+       },
+       {
+        "cue": 1,
+        "delay": 6.5,
+        "at": [
+         -60,
+         110,
+         22
+        ]
+       }
+      ]
+     }
+    ],
+    "finish": "hole",
+    "result": "THREE-PUTT BOGEY",
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 4.8,
+      "at": [
+       -3,
+       132
+      ],
+      "scale": 2.4,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1280
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "KONKOLA, ZAMBIA, 1983",
+   "headline": [
+    "The hippo",
+    "*FOOTPRINT RULE*."
+   ],
+   "lines": [
+    "And at Konkola Golf Club in Zambia, the nineteen eighties scorecard had a rule for a ball in a hippo footprint. You could lift it, and drop.",
+    "The same card said: beware of crocodiles. On ten of the eighteen holes."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Ball in a *hippo footprint?*",
+      "cue": 0,
+      "delay": 4.6
+     },
+     {
+      "text": "Lift it and *drop*",
+      "cue": 0,
+      "delay": 7.0
+     },
+     {
+      "text": "*Crocodile* warning",
+      "mark": "!",
+      "color": "red",
+      "cue": 1,
+      "delay": 0.9
+     },
+     {
+      "text": "On *10 of 18* holes",
+      "mark": "!",
+      "color": "red",
+      "cue": 1,
+      "delay": 2.6
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 2
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Shark, seagull, or crocodile. Which one scares you off the course? Comment below.",
+    "And send this to the friend who always goes looking in the water."
+   ],
+   "headline": [
+    "Shark, gull",
+    "or croc?"
+   ],
+   "chip": "Comment SHARK, GULL or CROC",
+   "notes": [
+    "Send this to the friend",
+    "*who always looks in the water.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "replay",
+   "tod": "day",
+   "lat": 26,
+   "markers": false,
+   "hole": {
+    "length": 169,
+    "par": 3,
+    "green_r": 13,
+    "fairway_width": 26,
+    "green": [
+     -8,
+     169
+    ],
+    "water": [
+     [
+      2,
+      75,
+      60,
+      86
+     ]
+    ],
+    "tee": false
+   },
+   "fins": [
+    [
+     2,
+     8,
+     1,
+     1,
+     0,
+     0,
+     330
+    ],
+    [
+     28,
+     70,
+     1,
+     1,
+     0,
+     0,
+     110
+    ],
+    [
+     -14,
+     85,
+     1,
+     1,
+     0,
+     0,
+     90
+    ]
+   ],
+   "shots": []
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "REAL SHARKS",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "ON A GOLF COURSE?!",
+    "color": "accent",
+    "size": 130
+   }
+  ],
+  "chip": "Golf facts that sound fake",
+  "chip_y": 1620
+ }
+}
