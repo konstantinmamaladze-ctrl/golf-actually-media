@@ -101,3 +101,19 @@ Blow-up holes (balls in the water, woods, many strokes):
 - bg `"fins": [[cx, cy, rx, ry, phase, rad_per_s, size_px]]` — shark fins circling in the water
 - bg `"markers": false` — hide the 100-yd marker pills (they get large when zoomed) Check the `--stills` contact sheet: the last frame of each scene
 shows the full tracer and labels.
+
+More `replay` options: hole `"trees": false` (open links land), hole `"border": y` (dashed country border across the hole),
+hole `"mines": [[x, y], ...]` (warning signs), shot `"blast": true` (explosion where it lands), shot
+`"until": {"cue", "delay"}` (forget that ball and tracer from then on), bg `"raft": {"r", "show_yd", "keys": [{"cue", "delay",
+"at": [x, y]}]}` (floating green that moves; put `water` under it) and bg `"boat": {"size", "keys": [...]}`.
+
+## `putt` backdrop: short putts at true scale
+
+Inches, origin = centre of the cup; cup, ball, putter and distance share one scale (`ppi` = pixels per inch). See
+`specs/2026-12-19-a.json`. `shots` use `pts` (path), `cue`, `delay`, `dur`, `ease`; `"club": true` shows the putter,
+`"holed": true` drops the ball, `{"whiff": true, "heading": deg}` swings over the ball without moving it. `measure` draws a
+distance bracket, `labels` take `"hold"` (seconds) and `"red": true`, `"tally": true` shows each shot's `"stroke"`.
+
+## `cliff` backdrop: a tee on top of a mountain
+
+Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `labels` in screen pixels (`px`). See `specs/2026-12-19-b.json`.

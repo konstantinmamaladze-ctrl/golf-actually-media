@@ -405,6 +405,10 @@ def make_bg(spec, dur, idx, cues=None):
         return make_replay(spec, dur, cues)
     if kind == "bag":
         return make_bag(spec, dur, cues)
+    if kind == "putt":
+        return make_putt(spec, dur, cues)
+    if kind == "cliff":
+        return make_cliff(spec, dur, cues)
     if kind == "moon":
         return make_moon(dur, ball=spec.get("ball", True))
     if kind == "hole":
@@ -651,6 +655,12 @@ def _replay_base(key):
         g = np.where((gd_ < h["green_r"] + 4.5)[..., None], np.array([150, 120, 80.0]), g)
         g = np.where((gd_ < h["green_r"] + 3)[..., None], c_fair * 1.18, g)
         g = np.where((gd_ < h["green_r"])[..., None], c_green * (0.97 + 0.06 * noise)[..., None], g)
+    # a country border painted across the hole at y = border (dashed line), ground beyond it slightly cooler
+    if spec.get("hole", {}).get("border") is not None:
+        by_ = float(spec["hole"]["border"])
+        g = np.where((wy > by_)[..., None], g * np.array([0.82, 0.96, 1.25]), g)
+        lw = float(spec["hole"].get("border_w", 0.9))
+        g = np.where(((np.abs(wy - by_) < lw) & (np.floor(wx / 4) % 2 == 0))[..., None], np.array([255, 225, 70.0]), g)
     # cart path polyline
     if spec.get("hole", {}).get("path"):
         pd_ = _seg_dist(wx, wy, spec["hole"]["path"])
@@ -668,7 +678,7 @@ def _replay_base(key):
     rng = random.Random(spec.get("seed", 3))
     trees = []
     yy = -20.0
-    while yy < h["far"] * 1.5:
+    while yy < h["far"] * 1.5 and spec.get("hole", {}).get("trees", True):      # "trees": false = open links land
         for side in (-1, 1):
             off = fw / 2 + rng.uniform(22, 60)
             trees.append((float(_centerline(h["route"], yy)) + side * off + rng.uniform(-8, 8), yy + rng.uniform(-10, 10)))
@@ -692,6 +702,14 @@ def _replay_base(key):
     # hero trees a ball can get stuck in: [x, y, height_yd, crown_radius_yd]
     for k_, bt in enumerate(sorted(spec.get("hole", {}).get("big_trees", []), key=lambda b: -b[1])):
         _big_tree(out, P, *bt, color=tod["trees"], seed=k_ + 11)
+    # minefield warning signs: [[x, y], ...]
+    for mx, my in sorted(spec.get("hole", {}).get("mines", []), key=lambda m: -m[1]):
+        sx, sy = P(mx, my); q = max(13, 3.4 * P.scale(my))
+        dr.line([(sx, sy), (sx, sy - 1.5 * q)], fill=(120, 110, 95, 255), width=max(3, int(q * 0.14)))
+        dr.polygon([(sx - q, sy - 1.2 * q), (sx + q, sy - 1.2 * q), (sx, sy - 2.9 * q)], fill=(214, 40, 36, 255))
+        dr.polygon([(sx - 0.62 * q, sy - 1.42 * q), (sx + 0.62 * q, sy - 1.42 * q), (sx, sy - 2.46 * q)], fill=(255, 250, 235, 255))
+        dr.line([(sx, sy - 2.1 * q), (sx, sy - 1.75 * q)], fill=(20, 20, 20, 255), width=max(2, int(q * 0.16)))
+        dr.ellipse([sx - 0.09 * q, sy - 1.62 * q, sx + 0.09 * q, sy - 1.46 * q], fill=(20, 20, 20, 255))
     # horizon tree line
     for x in range(0, W, 6):
         hgt = 14 + 10 * math.sin(x / 37) + 6 * math.sin(x / 11)
@@ -757,6 +775,9 @@ def make_replay(spec, dur, cues=None):
         for i, (s, (t0, sd)) in enumerate(zip(shots, times)):
             if t < t0:
                 break
+            un = s.get("until")                     # {"cue", "delay"}: forget this shot (ball + tracer) from then on
+            if un and t >= cues[min(un.get("cue", 0), len(cues) - 1)] + un.get("delay", 0):
+                continue
             u = min(1.0, (t - t0) / sd)
             ue = u if s.get("type", "air") == "air" else 1 - (1 - u) ** 2
             n = max(2, int(40 * ue))
@@ -790,9 +811,38 @@ def make_replay(spec, dur, cues=None):
             s_, b_ = s_ + (S - s_) * u, (b_[0] + (b[0] - b_[0]) * u, b_[1] + (b[1] - b_[1]) * u)
         return s_, b_
 
+    raft, boat = spec.get("raft"), spec.get("boat")
+
+    def keyed(keys, t):
+        ks = [(cues[min(k["cue"], len(cues) - 1)] + k.get("delay", 0), k["at"]) for k in keys]
+        if t <= ks[0][0]:
+            return list(ks[0][1])
+        for (ta, pa), (tb, pb) in zip(ks[:-1], ks[1:]):
+            if t <= tb:
+                u = (t - ta) / max(1e-6, tb - ta); u = u * u * (3 - 2 * u)
+                return [a + (b - a) * u for a, b in zip(pa, pb)]
+        return list(ks[-1][1])
+
     def bg(t):
         f = base.copy()
         d = ImageDraw.Draw(f)
+        flag = list(spec.get("flag", [gx, gy]))
+        if raft:                                   # floating green that is winched to a new distance
+            rx_, ry_ = keyed(raft["keys"], t); r_ = raft.get("r", 14)
+            flag = [rx_ + raft.get("pin", [0, 0])[0], ry_ + raft.get("pin", [0, 0])[1]]
+            def disc(r, col, dy=0):
+                d.polygon([(a, b + dy) for a, b in (P(rx_ + r * math.cos(q * math.pi / 24), ry_ + r * 0.85 * math.sin(q * math.pi / 24))
+                                                     for q in range(48))], fill=col + (255,))
+            disc(r_ + 5.5, (30, 86, 146)); disc(r_ + 4, (120, 94, 62), 7); disc(r_ + 4, (170, 138, 92)); disc(r_ + 2.6, (66, 140, 66)); disc(r_, (104, 206, 106))
+            for bx_, by_ in raft.get("bunkers", []):
+                d.polygon([P(rx_ + bx_ + 3 * math.cos(q * math.pi / 12), ry_ + by_ + 2 * math.sin(q * math.pi / 12)) for q in range(24)], fill=(232, 212, 166, 255))
+        if boat:
+            x_, y_ = keyed(boat["keys"], t); x_, y_ = P(x_, y_); q = boat.get("size", 34); y_ += 2 * math.sin(t * 4)
+            d.polygon([(x_ - 1.5 * q, y_ - 0.5 * q), (x_ + 1.7 * q, y_ - 0.5 * q), (x_ + 1.1 * q, y_ + 0.1 * q), (x_ - 1.2 * q, y_ + 0.1 * q)], fill=(150, 84, 44, 255))
+            d.line([(x_ - 1.5 * q, y_ - 0.5 * q), (x_ + 1.7 * q, y_ - 0.5 * q)], fill=(250, 240, 220, 255), width=4)
+            for px_ in (-0.9, 0.8):
+                d.line([(x_ + px_ * q, y_ - 0.5 * q), (x_ + px_ * q, y_ - 1.3 * q)], fill=(240, 240, 235, 255), width=3)
+            d.polygon([(x_ - 1.15 * q, y_ - 1.3 * q), (x_ + 1.05 * q, y_ - 1.3 * q), (x_ + 0.85 * q, y_ - 1.55 * q), (x_ - 0.95 * q, y_ - 1.55 * q)], fill=(250, 250, 245, 255))
         # flag
         fx, fy = P(flag[0], flag[1])
         sc = P.scale(flag[1])
@@ -853,6 +903,9 @@ def make_replay(spec, dur, cues=None):
                 f.alpha_composite(ring)
             if i == done_i and not moving and not s.get("floats"):   # "floats": ball stays visible in the shallows
                 sunk = True
+        for s, (t0, sd) in zip(shots, times):
+            if s.get("blast") and t >= t0 + sd and shots[done_i] is s:
+                sunk = True
         if sunk:
             pos = None
         if pos is not None and not (holed and t > last_t_end + 0.25):
@@ -866,6 +919,23 @@ def make_replay(spec, dur, cues=None):
                 sh = soft_blob((int(R * 2.2), int(R * 0.7)), (0, 0, 0), 110, 2)
                 _paste(f, sh, int(sx - sh.width / 2), int(sy - sh.height / 2))
                 paste_ball(f, px, py - R * 0.2, R, int(t * 30))
+        # blast: a shot with "blast": true sets something off where it lands (flash, fireball, smoke)
+        for s, (t0, sd) in zip(shots, times):
+            k = (t - t0 - sd) / 1.3
+            if s.get("blast") and 0 <= k < 1:
+                cxs, cys = P(*s["to"]); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+                q = s.get("blast_px", 70); rg = random.Random(7)
+                for _ in range(26):
+                    a, v = rg.uniform(math.pi * 1.05, math.pi * 1.95), rg.uniform(0.4, 1.7)
+                    e = 1 - (1 - k) ** 2.5
+                    x_, y_ = cxs + math.cos(a) * v * q * e, cys + math.sin(a) * v * 1.5 * q * e
+                    r_ = q * rg.uniform(0.18, 0.42) * (0.5 + k)
+                    hot = k < rg.uniform(0.2, 0.5)
+                    ld.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=((255, rg.randint(130, 220), 50) if hot else (74, 68, 62)) + (int(235 * (1 - k) ** 0.7),))
+                f.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3)))
+                sunk = True
+            if s.get("blast") and k >= 0 and done_i >= 0 and shots[done_i] is s:
+                pos = None
         # gulls: [{"size": px, "keys": [{"cue", "delay", "at": [x, y, z]}, ...]}]; the beak follows the keys
         for bd in spec.get("birds", []):
             ks = [(cues[min(k["cue"], len(cues) - 1)] + k.get("delay", 0), k["at"]) for k in bd["keys"]]
@@ -931,6 +1001,9 @@ def make_replay(spec, dur, cues=None):
             bx, by, bz = _shot_pos(s, 1.0) if not moving else ball_state(t)[0]
             lx, ly = Z(*P(bx, by, bz))
             _tag(f, s["tag"], lx + s.get("tag_dx", 0), ly - 60 + s.get("tag_dy", 0), size=38)
+        if raft and raft.get("show_yd"):
+            lx, ly = Z(*P(*flag))
+            _tag(f, f"{int(round(keyed(raft['keys'], t)[1]))} yd", lx + 190, ly - 40, size=44, fg=(12, 30, 18), bg=(222, 255, 90))
         # world-pinned labels
         for m in spec.get("labels", []):
             at = cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
@@ -1086,3 +1159,246 @@ def make_bag(spec, dur, cues=None):
 
 def ease_out_(p):
     return 1 - (1 - p) ** 3
+
+
+# ---------------------------------------------------------------- putt: true-scale close-up of a (short) putt
+# World coords are inches, origin = centre of the 4.25-inch cup, x right, y away from the viewer. Everything (cup, 1.68-inch
+# ball, putter head, distance) is drawn at the same scale, so "one inch" really looks like one inch.
+PUTT_SQ = 0.55                # vertical squash of the ground plane
+
+
+@lru_cache(None)
+def _putt_base(seed=6, tod="day"):
+    c = {"day": ((58, 136, 68), (104, 204, 106)), "sunset": ((66, 116, 56), (128, 190, 92)), "morning": ((62, 136, 80), (116, 208, 122))}[tod]
+    a = vgrad(H, W, [(0, tuple(v * 0.55 for v in c[0])), (0.35, c[0]), (1, c[1])])
+    yy, xx = np.mgrid[0:H, 0:W]
+    a *= (1 + 0.05 * (np.floor((xx * 0.9 + yy * 0.6) / 210) % 2))[..., None]
+    a *= (0.88 + 0.24 * fbm(H, W, seed, octaves=7, base=12))[..., None]
+    a += np.random.default_rng(seed).normal(0, 6, (H, W, 1))
+    return _np2img(np.dstack([a, np.full((H, W), 255.0)]))
+
+
+def _path_at(pts, u):
+    segs = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts[:-1], pts[1:])]
+    dist = sum(segs) * u
+    for (a, b), L in zip(zip(pts[:-1], pts[1:]), segs):
+        if dist <= L:
+            k = dist / L if L else 1
+            return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
+        dist -= L
+    return tuple(pts[-1])
+
+
+def _putter(img, G, ppi, x, y, z, ang, alpha):
+    """putter head (box) whose face is at (x, y), swinging along heading `ang`; shaft fades out above the head"""
+    if alpha <= 0.02:
+        return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    dx, dy = math.cos(ang), math.sin(ang); nx, ny = -dy, dx
+    def C(a, n, h):                                        # a = along swing, n = along the blade, h = height
+        return G(x + dx * a + nx * n, y + dy * a + ny * n, z + h)
+    sh = soft_blob((4.6 * ppi, 1.6 * ppi), (0, 0, 0), 95, max(3, int(0.15 * ppi)))
+    gx_, gy_ = G(x - dx * 0.5, y - dy * 0.5, 0)
+    _paste(img, _fade(sh, alpha * max(0.3, 1 - z / 5)), int(gx_ - sh.width / 2), int(gy_ - sh.height / 2))
+    hgt, wd, hl = 1.0, 1.1, 2.3
+    faces = [([(0, -hl), (0, hl)], (150, 156, 166)), ([(-wd, -hl), (-wd, hl)], (120, 126, 136)), ([(-wd, -hl), (0, -hl)], (96, 102, 112)), ([(-wd, hl), (0, hl)], (96, 102, 112))]
+    faces.sort(key=lambda q: -sum(y + dy * a + ny * n for a, n in q[0]))
+    for (p, q), colr in faces:
+        d.polygon([C(*p, 0), C(*q, 0), C(*q, hgt), C(*p, hgt)], fill=colr + (255,))
+    d.polygon([C(0, -hl, hgt), C(0, hl, hgt), C(-wd, hl, hgt), C(-wd, -hl, hgt)], fill=(206, 212, 220, 255))
+    d.line([C(-0.15, 0, hgt), C(-wd + 0.15, 0, hgt)], fill=(255, 80, 70, 255), width=max(3, int(0.12 * ppi)))
+    top = min(14.0, 470 / (ppi * 0.83)); n0 = 1.3 if ny < 0 else -1.3
+    for k in range(24):
+        h0, h1 = hgt + (top - hgt) * k / 24, hgt + (top - hgt) * (k + 1) / 24
+        a_ = int(255 * min(1, 1.6 * (1 - k / 24)))
+        d.line([C(-wd / 2, n0 * (1 + h0 * 0.12), h0), C(-wd / 2, n0 * (1 + h1 * 0.12), h1)], fill=(214, 220, 228, a_), width=max(5, int(0.42 * ppi)))
+    img.alpha_composite(_fade(lay, alpha))
+
+
+def make_putt(spec, dur, cues=None):
+    cues = cues or [0.0]
+    base = _putt_base(spec.get("seed", 6), spec.get("tod", "day"))
+    ppi = float(spec.get("ppi", 45)); ox, oy = spec.get("cup", [400, 1250])
+    def G(x, y, z=0.0):
+        return ox + x * ppi, oy - y * ppi * PUTT_SQ - z * ppi * 0.83
+    at = lambda m: cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
+    shots = spec.get("shots", []); R = 0.84 * ppi
+
+    def bg(t):
+        f = base.copy(); d = ImageDraw.Draw(f)
+        rx, ry = 2.125 * ppi, 2.125 * ppi * PUTT_SQ
+        e = max(3, ppi * 0.1)
+        d.ellipse([ox - rx - e, oy - ry - e, ox + rx + e, oy + ry + e], fill=(38, 74, 40, 255))
+        d.ellipse([ox - rx, oy - ry, ox + rx, oy + ry], fill=(236, 236, 230, 255))
+        d.ellipse([ox - rx * 0.96, oy - ry * 0.68, ox + rx * 0.96, oy + ry * 0.99], fill=(17, 20, 17, 255))
+        pos, cur, u = (shots[0]["pts"][0] if shots else None), None, 0.0
+        for s in shots:
+            if t < at(s):
+                break
+            cur = s; u = min(1.0, (t - at(s)) / s.get("dur", 1.2)); pos = None if s.get("whiff") else s["pts"][0]
+        rest = None
+        for s in shots:                                         # last resting place before `cur`
+            if s is cur:
+                break
+            if not s.get("whiff"):
+                rest = s["pts"][-1]
+        gone, rr = False, 1.0
+        if cur is not None and cur.get("whiff"):
+            pos = rest
+        elif cur is not None:
+            ue = 1 - (1 - u) ** cur.get("ease", 2.0)
+            pos = _path_at(cur["pts"], ue)
+            tr = [_path_at(cur["pts"], ue * k / 60) for k in range(61)]
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).line([G(*p) for p in tr], fill=(255, 255, 255, 130), width=max(5, int(ppi * 0.16)), joint="curve")
+            f.alpha_composite(lay)
+            if cur.get("holed") and u >= 1:
+                k = (t - at(cur) - cur.get("dur", 1.2)) / 0.22
+                gone = k >= 1; rr = 1 - 0.45 * max(0, min(1, k))
+        if spec.get("measure"):
+            m = spec["measure"]
+            if at(m) <= t < at(m) + m.get("hold", 99):
+                a_, b_ = G(*m["from"]), G(*m["to"]); b_ = (b_[0], a_[1]); off = m.get("dy", 1.6 * R)
+                d.line([(a_[0], a_[1] + off), (b_[0], b_[1] + off)], fill=(222, 255, 90, 255), width=7)
+                for q in (a_, b_):
+                    d.line([(q[0], q[1] + off - 22), (q[0], q[1] + off + 22)], fill=(222, 255, 90, 255), width=7)
+                _tag(f, m["text"], (a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2 + off + 30 + 0.75 * m.get("size", 50), size=m.get("size", 50), fg=(12, 30, 18), bg=(222, 255, 90))
+        bx = by = None
+        if pos is not None and not gone:
+            bx, by = G(*pos)
+            sh = soft_blob((R * 2.1, R * 0.8), (0, 0, 0), 120, max(2, int(R * 0.12)))
+            over_cup = math.hypot(*pos) < 1.9
+            if not over_cup:
+                _paste(f, sh, int(bx + R * 0.3 - sh.width / 2), int(by - sh.height / 2))
+            drop = (1 - rr) * R * 1.6
+            paste_ball(f, bx, by - R * 0.8 + drop, max(4, R * rr), int((pos[0] + pos[1]) * 2.2))
+        # putter: for every shot with "club": true (contact at the shot's start) and for whiffs
+        for s in shots:
+            if not (s.get("club") or s.get("whiff")):
+                continue
+            t0 = at(s); i = shots.index(s)
+            if s.get("whiff"):
+                p0 = [q for q in shots[:i] if not q.get("whiff")][-1]["pts"][-1]; ang = math.radians(s["heading"]); sd = s.get("dur", 0.7)
+                v = (t - t0) / sd
+                if -1.2 < v < 2.2:
+                    k = max(0.0, min(1.0, v)); along = -4.6 + 9.2 * k
+                    hop = 3.0 * max(0.0, 1 - ((along + 0.1) / 2.6) ** 2)
+                    _putter(f, G, ppi, p0[0] + math.cos(ang) * along, p0[1] + math.sin(ang) * along, hop, ang, min(1, (v + 1.2) * 4, max(0, (2.2 - v) * 2)))
+            else:
+                a_, b_ = s["pts"][0], s["pts"][1]; ang = math.atan2(b_[1] - a_[1], b_[0] - a_[0]); v = t - t0
+                bk = s.get("back", 3.0)
+                if -0.9 < v < 0.8:
+                    if v < -0.25: along = -bk * min(1.0, (v + 0.9) / 0.6)
+                    elif v < 0: along = -bk * (1 - ((v + 0.25) / 0.25) ** 1.5)
+                    else: along = bk * 0.6 * (1 - (1 - min(1, v / 0.3)) ** 2)
+                    _putter(f, G, ppi, a_[0] + math.cos(ang) * (along - 0.9), a_[1] + math.sin(ang) * (along - 0.9), 0.15 + abs(along) * 0.08, ang, min(1, (v + 0.9) * 5, max(0, (0.8 - v) * 3)))
+        for m in spec.get("labels", []):
+            if at(m) <= t < at(m) + m.get("hold", 99):
+                lx, ly = G(*m["at"])
+                _tag(f, m["text"], lx + m.get("dx", 0), ly + m.get("dy", 0), size=m.get("size", 42), alpha=min(1.0, (t - at(m)) / 0.2),
+                     **({"fg": (255, 255, 255), "bg": (190, 34, 34)} if m.get("red") else {}))
+        if spec.get("tally"):
+            n = None
+            for s in shots:
+                if t >= at(s) + (s.get("dur", 0.7) * 0.5 if s.get("whiff") else 0):
+                    n = s.get("stroke", n)
+            if n:
+                _tag(f, f"STROKE {n}", W / 2, 1745, size=48, bg=(150, 30, 30))
+        r = spec.get("result")
+        if r:
+            t1 = at(r)
+            if t >= t1:
+                _tag(f, r["text"], W / 2, RESULT_Y, size=54, fg=(12, 30, 18), bg=(222, 255, 90), alpha=min(1.0, (t - t1) / 0.3))
+        if spec.get("label"):
+            _tag(f, spec["label"], W / 2, 1850, size=38, bg=(10, 28, 16))
+        return f
+    return bg
+
+
+# ---------------------------------------------------------------- cliff: side view of a tee on top of a mountain (true 1:1 scale)
+_AFRICA = [(0.30, 0.02), (0.48, 0.00), (0.56, 0.07), (0.70, 0.08), (0.80, 0.11), (0.86, 0.27), (0.93, 0.37), (1.06, 0.36), (0.98, 0.50),
+           (0.86, 0.62), (0.87, 0.74), (0.77, 0.82), (0.74, 0.91), (0.62, 1.00), (0.54, 0.99), (0.50, 0.85), (0.46, 0.72), (0.49, 0.60),
+           (0.42, 0.49), (0.40, 0.42), (0.22, 0.43), (0.10, 0.38), (0.02, 0.28), (0.05, 0.17), (0.17, 0.07)]
+
+
+def _heli(img, x, y, s, t):
+    d = ImageDraw.Draw(img)
+    d.polygon([(x + 0.4 * s, y - 0.22 * s), (x + 1.9 * s, y - 0.3 * s), (x + 1.9 * s, y - 0.16 * s), (x + 0.4 * s, y + 0.12 * s)], fill=(196, 58, 44, 255))
+    d.polygon([(x + 1.75 * s, y - 0.2 * s), (x + 2.05 * s, y - 0.75 * s), (x + 2.12 * s, y - 0.7 * s), (x + 1.95 * s, y - 0.15 * s)], fill=(150, 40, 32, 255))
+    d.ellipse([x - 0.85 * s, y - 0.45 * s, x + 0.75 * s, y + 0.42 * s], fill=(220, 72, 54, 255))
+    d.pieslice([x - 0.82 * s, y - 0.42 * s, x + 0.3 * s, y + 0.36 * s], 150, 275, fill=(168, 214, 240, 255))
+    d.line([(x, y - 0.4 * s), (x, y - 0.68 * s)], fill=(60, 60, 66, 255), width=6)
+    w = s * (1.5 + 0.35 * math.sin(t * 47)); d.line([(x - w, y - 0.68 * s), (x + w, y - 0.68 * s)], fill=(40, 42, 50, 255), width=5)
+    d.line([(x - 0.75 * s, y + 0.62 * s), (x + 0.65 * s, y + 0.62 * s)], fill=(60, 60, 66, 255), width=6)
+    for q in (-0.35, 0.3):
+        d.line([(x + q * s, y + 0.38 * s), (x + q * s, y + 0.62 * s)], fill=(60, 60, 66, 255), width=5)
+
+
+@lru_cache(None)
+def _cliff_base():
+    img = np.zeros((H, W, 3))
+    img[:] = vgrad(H, W, [(0, (44, 98, 176)), (0.45, (136, 184, 224)), (0.72, (244, 220, 178)), (1, (244, 220, 178))])
+    g0 = 1470
+    img[g0:] = vgrad(H - g0, W, [(0, (150, 146, 84)), (0.25, (126, 138, 66)), (1, (92, 116, 50))]) * (0.86 + 0.28 * fbm(H - g0, W, 9, octaves=6, base=9))[..., None]
+    out = _np2img(np.dstack([img, np.full((H, W), 255.0)])); d = ImageDraw.Draw(out)
+    d.polygon([(0, g0)] + [(x, g0 - 46 - 30 * math.sin(x / 170) - 12 * math.sin(x / 43)) for x in range(0, W + 1, 12)] + [(W, g0)], fill=(128, 140, 136, 255))
+    rg = random.Random(4)
+    for _ in range(70):                                     # bushveld
+        y = g0 + 8 + 330 * rg.random() ** 1.6; x = rg.uniform(340, W); r = 5 + 24 * (y - g0) / 400
+        if ((x - 800) / 270) ** 2 + ((y - 1650) / 105) ** 2 < 1: continue
+        d.line([(x, y), (x, y - r * 1.1)], fill=(84, 66, 44, 255), width=max(2, int(r * 0.2)))
+        d.ellipse([x - r * 1.5, y - r * 1.9, x + r * 1.5, y - r * 0.9], fill=(66, 92, 44, 255))
+    # sandstone mountain
+    edge = [(0, 905), (285, 905), (300, 930), (292, 1010), (318, 1080), (306, 1180), (340, 1260), (345, 1360), (410, 1450), (470, 1560), (560, 1690), (0, 1920)]
+    mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).polygon(edge, fill=255)
+    n = fbm(H, W, 21, octaves=6, base=5); yy, xx = np.mgrid[0:H, 0:W]
+    rock = np.array([196, 124, 82.0])[None, None] * (0.62 + 0.5 * n)[..., None] * (1 + 0.10 * np.sin(yy / 21 + 5 * n))[..., None] * (1 + 0.07 * np.sin(xx / 13 + 9 * n))[..., None]
+    out.paste(_np2img(np.dstack([rock, np.full((H, W), 255.0)])), (0, 0), mask)
+    d = ImageDraw.Draw(out)
+    d.polygon([(0, 892), (290, 892), (298, 914), (0, 922)], fill=(86, 150, 70, 255))
+    # green shaped like Africa, ringed with sand
+    for grow, col in ((1.22, (232, 208, 156)), (1.0, (104, 204, 100))):
+        pts = [(800 + (px - 0.53) * 360 * grow, 1650 + (py - 0.5) * 200 * grow) for px, py in _AFRICA]
+        d.polygon(pts, fill=col + (255,))
+        if grow > 1: d.line(pts + pts[:1], fill=col + (255,), width=26, joint="curve")
+    return out
+
+
+def make_cliff(spec, dur, cues=None):
+    """{"kind": "cliff", "heli": {...}, "shot": {"cue", "delay", "dur"}, "drop_ft": 1300, "labels": [{"px": [x, y], ...}]}"""
+    cues = cues or [0.0]; base = _cliff_base()
+    at = lambda m: cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
+    s = spec.get("shot"); tee, end = (262, 888), (812, 1655)
+    def path(u):
+        v = 340
+        return tee[0] + (end[0] - tee[0]) * (1 - (1 - u) ** 1.5), tee[1] - v * u + (end[1] - tee[1] + v) * u * u
+    def bg(t):
+        f = base.copy(); d = ImageDraw.Draw(f)
+        d.line([(816, 1652), (816, 1570)], fill=(250, 250, 250, 255), width=4)
+        d.polygon([(816, 1570), (856, 1583 + 3 * math.sin(t * 6)), (816, 1597)], fill=(255, 60, 60, 255))
+        hl = spec.get("heli")
+        if hl:
+            k = min(1, max(0, (t - at(hl)) / hl.get("dur", 2.2))); k = 1 - (1 - k) ** 2
+            _heli(f, 1200 - 1080 * k, 1010 - 158 * math.sin(k * math.pi / 2) + 4 * math.sin(t * 5) * (1 - k), 54, t)
+        if s:
+            t0, sd = at(s), s.get("dur", 4.0); u = min(1, max(0, (t - t0) / sd))
+            if u > 0:
+                pts = [path(u * k / 50) for k in range(51)]
+                gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).line(pts, fill=(255, 214, 60, 160), width=18, joint="curve")
+                f.alpha_composite(gl.filter(ImageFilter.GaussianBlur(6))); d = ImageDraw.Draw(f)
+                d.line(pts, fill=(255, 230, 120, 255), width=6, joint="curve")
+            x, y = path(u)
+            paste_ball(f, x, y - 8, 15, int(t * 30) if 0 < u < 1 else 0)
+            if u > 0 and spec.get("drop_ft"):
+                v = int(round(max(0, (y - tee[1]) / (end[1] - tee[1])) * spec["drop_ft"], -1))
+                _tag(f, f"{'~' if u >= 1 else ''}{v:,} ft down", min(x + 40, 860), y - 70, size=46, fg=(12, 30, 18), bg=(222, 255, 90))
+        for m in spec.get("labels", []):
+            if at(m) <= t < at(m) + m.get("hold", 99):
+                _tag(f, m["text"], *m["px"], size=m.get("size", 38), alpha=min(1.0, (t - at(m)) / 0.25))
+        r = spec.get("result")
+        if r and t >= at(r):
+            _tag(f, r["text"], W / 2, r.get("y", 1765), size=52, fg=(12, 30, 18), bg=(222, 255, 90), alpha=min(1.0, (t - at(r)) / 0.3))
+        if spec.get("label"):
+            _tag(f, spec["label"], W / 2, 1850, size=38, bg=(10, 28, 16))
+        return f
+    return bg

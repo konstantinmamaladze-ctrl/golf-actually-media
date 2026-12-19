@@ -1,0 +1,751 @@
+{
+ "filename": "He missed a 1-inch putt and lost The Open by 1",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 21,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "This golfer missed a one-inch putt. And lost The Open by one shot.",
+    "Three tiny putts. Three lost majors."
+   ],
+   "top": "HE MISSED A",
+   "punch": "1-INCH PUTT.",
+   "sub": "3 tiny putts. 3 lost majors.",
+   "bg": {
+    "kind": "putt",
+    "tod": "day",
+    "seed": 6,
+    "ppi": 62,
+    "cup": [
+     400,
+     1520
+    ],
+    "shots": [
+     {
+      "pts": [
+       [
+        14.154,
+        -7.151
+       ],
+       [
+        3.654,
+        -1.551
+       ]
+      ],
+      "cue": 0,
+      "delay": -0.1,
+      "dur": 0.9
+     },
+     {
+      "whiff": true,
+      "heading": 157,
+      "cue": 0,
+      "delay": 1.7,
+      "dur": 0.7
+     }
+    ],
+    "measure": {
+     "from": [
+      2.881,
+      -1.223
+     ],
+     "to": [
+      1.956,
+      -0.83
+     ],
+     "text": "1 inch",
+     "cue": 0,
+     "delay": 0.8,
+     "dy": 105
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE OPEN, 1983",
+   "headline": [
+    "One inch",
+    "*FROM THE HOLE*."
+   ],
+   "lines": [
+    "Royal Birkdale, nineteen eighty-three. On the fourteenth, Hale Irwin's birdie putt stops one inch from the hole.",
+    "He casually goes to tap it in. And the putter bounces right over the ball.",
+    "A complete miss. It still counts as a stroke. And he lost The Open by exactly one."
+   ],
+   "bg": {
+    "kind": "putt",
+    "tod": "day",
+    "seed": 6,
+    "ppi": 62,
+    "cup": [
+     380,
+     1290
+    ],
+    "label": "Royal Birkdale, 14th hole · par 3 · 1983 Open",
+    "shots": [
+     {
+      "pts": [
+       [
+        14.154,
+        -7.151
+       ],
+       [
+        6.654,
+        -2.851
+       ],
+       [
+        3.654,
+        -1.551
+       ]
+      ],
+      "cue": 0,
+      "delay": 1.3,
+      "dur": 4.4,
+      "ease": 2.4,
+      "stroke": 2
+     },
+     {
+      "whiff": true,
+      "heading": 157,
+      "cue": 1,
+      "delay": 2.3,
+      "dur": 0.75,
+      "stroke": 3
+     },
+     {
+      "pts": [
+       [
+        3.654,
+        -1.551
+       ],
+       [
+        0.276,
+        -0.117
+       ]
+      ],
+      "cue": 2,
+      "delay": 2.6,
+      "dur": 0.35,
+      "ease": 1.3,
+      "club": true,
+      "holed": true,
+      "stroke": 4,
+      "back": 2
+     }
+    ],
+    "measure": {
+     "from": [
+      2.881,
+      -1.223
+     ],
+     "to": [
+      1.956,
+      -0.83
+     ],
+     "text": "1 inch",
+     "cue": 0,
+     "delay": 6.1,
+     "hold": 2.6,
+     "dy": 105
+    },
+    "labels": [
+     {
+      "at": [
+       3.654,
+       -1.551
+      ],
+      "text": "WHIFF!",
+      "dx": 60,
+      "dy": -190,
+      "cue": 1,
+      "delay": 2.75,
+      "hold": 2.2,
+      "size": 64,
+      "red": true
+     }
+    ],
+    "tally": true,
+    "result": {
+     "text": "LOST THE OPEN BY 1",
+     "cue": 2,
+     "delay": 3.6
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "KRAFT NABISCO, 2012",
+   "headline": [
+    "One foot",
+    "*FOR A MAJOR*."
+   ],
+   "lines": [
+    "Twenty twelve. I.K. Kim has a one-foot putt, to win her first major.",
+    "It catches the lip, rides all the way around, and comes back out.",
+    "In the playoff, Sun Young Yoo holes an eighteen-footer to win. But five years later, Kim got her major: the Women's British Open."
+   ],
+   "bg": {
+    "kind": "putt",
+    "tod": "morning",
+    "seed": 7,
+    "ppi": 46,
+    "cup": [
+     330,
+     1270
+    ],
+    "label": "Mission Hills, 18th hole · par 5 · 2012",
+    "shots": [
+     {
+      "pts": [
+       [
+        11.046,
+        -4.689
+       ],
+       [
+        11.046,
+        -4.689
+       ]
+      ],
+      "cue": 0,
+      "delay": -1,
+      "dur": 0.1
+     },
+     {
+      "pts": [
+       [
+        11.046,
+        -4.689
+       ],
+       [
+        4.954,
+        -1.125
+       ],
+       [
+        1.062,
+        1.635
+       ],
+       [
+        0.824,
+        1.767
+       ],
+       [
+        0.57,
+        1.865
+       ],
+       [
+        0.305,
+        1.926
+       ],
+       [
+        0.034,
+        1.95
+       ],
+       [
+        -0.238,
+        1.935
+       ],
+       [
+        -0.505,
+        1.884
+       ],
+       [
+        -0.762,
+        1.795
+       ],
+       [
+        -1.004,
+        1.671
+       ],
+       [
+        -1.227,
+        1.515
+       ],
+       [
+        -1.426,
+        1.33
+       ],
+       [
+        -1.597,
+        1.118
+       ],
+       [
+        -1.737,
+        0.885
+       ],
+       [
+        -1.844,
+        0.635
+       ],
+       [
+        -1.914,
+        0.372
+       ],
+       [
+        -1.947,
+        0.102
+       ],
+       [
+        -1.943,
+        -0.17
+       ],
+       [
+        -1.9,
+        -0.439
+       ],
+       [
+        -1.82,
+        -0.699
+       ],
+       [
+        -1.706,
+        -0.945
+       ],
+       [
+        -1.557,
+        -1.174
+       ],
+       [
+        -1.379,
+        -1.379
+       ],
+       [
+        -1.174,
+        -1.557
+       ],
+       [
+        -0.945,
+        -1.706
+       ],
+       [
+        -0.699,
+        -1.82
+       ],
+       [
+        -0.439,
+        -1.9
+       ],
+       [
+        -0.17,
+        -1.943
+       ],
+       [
+        0.102,
+        -1.947
+       ],
+       [
+        0.372,
+        -1.914
+       ],
+       [
+        0.635,
+        -1.844
+       ],
+       [
+        0.885,
+        -1.737
+       ],
+       [
+        1.851,
+        -1.478
+       ],
+       [
+        2.817,
+        -1.219
+       ],
+       [
+        3.783,
+        -0.961
+       ],
+       [
+        4.942,
+        -0.65
+       ]
+      ],
+      "cue": 1,
+      "delay": 0.3,
+      "dur": 2.3,
+      "ease": 1.5,
+      "club": true
+     },
+     {
+      "pts": [
+       [
+        19,
+        -10.5
+       ],
+       [
+        9,
+        -4.2
+       ],
+       [
+        0.2,
+        -0.1
+       ]
+      ],
+      "cue": 2,
+      "delay": 0.9,
+      "dur": 1.9,
+      "ease": 1.6,
+      "holed": true
+     }
+    ],
+    "measure": {
+     "from": [
+      11.046,
+      -4.689
+     ],
+     "to": [
+      1.956,
+      -0.83
+     ],
+     "text": "1 foot to win",
+     "cue": 0,
+     "delay": 1.6,
+     "hold": 4.0,
+     "dy": 80
+    },
+    "labels": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "text": "LIPPED OUT",
+      "dx": 60,
+      "dy": -170,
+      "cue": 1,
+      "delay": 2.4,
+      "hold": 2.0,
+      "size": 60,
+      "red": true
+     },
+     {
+      "at": [
+       8,
+       -3.5
+      ],
+      "text": "Yoo · 18-foot putt",
+      "dx": 60,
+      "dy": -130,
+      "cue": 2,
+      "delay": 0.9,
+      "hold": 4.2,
+      "size": 46
+     }
+    ],
+    "result": {
+     "text": "YOO WINS THE PLAYOFF",
+     "cue": 2,
+     "delay": 3.0
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE OPEN, 1970",
+   "headline": [
+    "One par",
+    "*TO WIN IT ALL*."
+   ],
+   "lines": [
+    "Nineteen seventy, St Andrews. Doug Sanders needs a par on the last hole to win The Open.",
+    "From inside a hundred yards, he plays it safe, way past the pin."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "seed": 5,
+    "markers": false,
+    "lat": 34,
+    "hole": {
+     "length": 355,
+     "par": 4,
+     "green": [
+      0,
+      352
+     ],
+     "green_r": 19,
+     "fairway_width": 100,
+     "trees": false,
+     "label": "St Andrews Old Course, 18th hole · par 4 · 1970"
+    },
+    "flag": [
+     -3,
+     346
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       6,
+       245
+      ],
+      "height": 30,
+      "cue": 0,
+      "delay": 1.2,
+      "dur": 2.0
+     },
+     {
+      "from": [
+       6,
+       245
+      ],
+      "to": [
+       5,
+       270
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": 3.2,
+      "dur": 0.8
+     },
+     {
+      "from": [
+       5,
+       270
+      ],
+      "to": [
+       2,
+       352
+      ],
+      "height": 17,
+      "cue": 1,
+      "delay": 0.4,
+      "dur": 1.6
+     },
+     {
+      "from": [
+       2,
+       352
+      ],
+      "to": [
+       1,
+       357
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 2.0,
+      "dur": 0.6
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       1,
+       357
+      ],
+      "text": "Way past the pin",
+      "dx": 265,
+      "dy": -30,
+      "cue": 1,
+      "delay": 2.4
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 0.0,
+      "at": [
+       0,
+       338
+      ],
+      "scale": 2.3,
+      "dur": 0.9,
+      "screen": [
+       560,
+       1300
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE OPEN, 1970",
+   "headline": [
+    "30 inches.",
+    "*MISSED RIGHT*."
+   ],
+   "lines": [
+    "His first putt stops short. That leaves about thirty inches for the title.",
+    "He pushes it. Right of the hole.",
+    "Jack Nicklaus won the playoff by one. And Sanders? He said, sometimes it doesn't cross my mind for a full five minutes."
+   ],
+   "bg": {
+    "kind": "putt",
+    "tod": "sunset",
+    "seed": 9,
+    "ppi": 23.5,
+    "cup": [
+     250,
+     1230
+    ],
+    "label": "St Andrews Old Course, 18th hole · par 4 · 1970",
+    "shots": [
+     {
+      "pts": [
+       [
+        41.614999999999995,
+        -20.722
+       ],
+       [
+        27.615,
+        -11.722
+       ]
+      ],
+      "cue": 0,
+      "delay": 0.1,
+      "dur": 1.3
+     },
+     {
+      "pts": [
+       [
+        27.615,
+        -11.722
+       ],
+       [
+        16.764,
+        -6.573
+       ],
+       [
+        8.067,
+        -1.469
+       ],
+       [
+        1.407,
+        3.314
+       ],
+       [
+        -3.491,
+        7.131
+       ]
+      ],
+      "cue": 1,
+      "delay": 0.1,
+      "dur": 1.6,
+      "ease": 1.5,
+      "club": true
+     }
+    ],
+    "measure": {
+     "from": [
+      27.615,
+      -11.722
+     ],
+     "to": [
+      1.956,
+      -0.83
+     ],
+     "text": "30 inches to win",
+     "cue": 0,
+     "delay": 1.5,
+     "hold": 3.0,
+     "dy": 70
+    },
+    "labels": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "text": "MISSED RIGHT",
+      "dx": 110,
+      "dy": -200,
+      "cue": 1,
+      "delay": 1.4,
+      "hold": 2.4,
+      "size": 56,
+      "red": true
+     }
+    ],
+    "result": {
+     "text": "LOST THE PLAYOFF BY 1",
+     "cue": 2,
+     "delay": 0.6
+    }
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What's the shortest putt you've ever missed? Comment the distance.",
+    "And send this to the friend who never gives you a gimme."
+   ],
+   "headline": [
+    "Shortest putt",
+    "you've missed?"
+   ],
+   "chip": "Comment the DISTANCE",
+   "notes": [
+    "Send this to the friend",
+    "*who never gives you a gimme.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "putt",
+   "tod": "day",
+   "seed": 6,
+   "ppi": 62,
+   "cup": [
+    360,
+    1270
+   ],
+   "shots": [
+    {
+     "pts": [
+      [
+       3.654,
+       -1.551
+      ],
+      [
+       3.654,
+       -1.551
+      ]
+     ],
+     "cue": 0,
+     "delay": -9,
+     "dur": 0.1
+    }
+   ],
+   "measure": {
+    "from": [
+     2.881,
+     -1.223
+    ],
+    "to": [
+     1.956,
+     -0.83
+    ],
+    "text": "1 INCH",
+    "cue": 0,
+    "delay": -5,
+    "dy": 115,
+    "size": 80
+   }
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "HE MISSED",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "THIS PUTT?!",
+    "color": "accent",
+    "size": 160
+   }
+  ],
+  "chip": "And lost The Open by 1",
+  "chip_y": 1640
+ }
+}
