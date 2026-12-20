@@ -1,0 +1,1026 @@
+{
+ "filename": "Bomb goes off mid-swing - 1-stroke penalty",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 23,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "In nineteen forty, if a bomb went off during your golf swing, you could hit another ball. For a one stroke penalty.",
+    "And that's a real rule."
+   ],
+   "top": "BOMB DURING YOUR SWING?",
+   "punch": "1-STROKE PENALTY.",
+   "sub": "A real golf club rule from 1940.",
+   "punch_at": 5.2,
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "lat": 26,
+    "seed": 5,
+    "markers": false,
+    "far": 215,
+    "hole": {
+     "length": 190,
+     "par": 4,
+     "tee": false,
+     "green": [
+      -6,
+      190
+     ],
+     "green_r": 13,
+     "fairway_width": 40,
+     "bunkers": [
+      [
+       -24,
+       176,
+       5,
+       4
+      ],
+      [
+       14,
+       182,
+       4,
+       3
+      ]
+     ],
+     "craters": [
+      [
+       -16,
+       60,
+       5
+      ],
+      [
+       20,
+       110,
+       6
+      ]
+     ]
+    },
+    "bombs": [
+     {
+      "at": [
+       14,
+       92
+      ],
+      "cue": 0,
+      "delay": 0.35,
+      "px": 80,
+      "crater": 5
+     },
+     {
+      "at": [
+       -9,
+       34
+      ],
+      "cue": 0,
+      "delay": 2.2,
+      "px": 110,
+      "crater": 5
+     },
+     {
+      "at": [
+       16,
+       66
+      ],
+      "cue": 0,
+      "delay": 4.4,
+      "px": 80,
+      "crater": 5
+     },
+     {
+      "at": [
+       -20,
+       104
+      ],
+      "cue": 1,
+      "delay": 0.5,
+      "px": 75,
+      "crater": 5
+     }
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       22
+      ],
+      "to": [
+       34,
+       150
+      ],
+      "height": 24,
+      "curve": 8,
+      "cue": 0,
+      "delay": 2.3,
+      "dur": 2.2,
+      "blast": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "LONDON, 1940",
+   "headline": [
+    "Bombs falling?",
+    "*TAKE COVER*."
+   ],
+   "lines": [
+    "London. Bombs are falling, so Richmond Golf Club writes seven temporary rules.",
+    "You may take cover, without penalty.",
+    "And red flags mark the unexploded bombs. At a reasonably, but not guaranteed, safe distance."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "lat": 26,
+    "seed": 5,
+    "markers": false,
+    "far": 215,
+    "hole": {
+     "length": 190,
+     "par": 4,
+     "tee": false,
+     "green": [
+      -6,
+      190
+     ],
+     "green_r": 13,
+     "fairway_width": 40,
+     "bunkers": [
+      [
+       -24,
+       176,
+       5,
+       4
+      ],
+      [
+       14,
+       182,
+       4,
+       3
+      ]
+     ],
+     "craters": [
+      [
+       -24,
+       74,
+       5
+      ]
+     ],
+     "label": "Richmond Golf Club, London · 1940"
+    },
+    "people": [
+     {
+      "at": [
+       3,
+       34
+      ],
+      "k": 0,
+      "size": 5,
+      "run": {
+       "cue": 1,
+       "delay": 0.1,
+       "to": [
+        21,
+        40
+       ],
+       "dur": 1.9
+      }
+     },
+     {
+      "at": [
+       8,
+       38
+      ],
+      "k": 1,
+      "size": 5,
+      "run": {
+       "cue": 1,
+       "delay": 0.25,
+       "to": [
+        27,
+        44
+       ],
+       "dur": 1.9
+      }
+     },
+     {
+      "at": [
+       -3,
+       37
+      ],
+      "k": 4,
+      "size": 5,
+      "run": {
+       "cue": 1,
+       "delay": 0.4,
+       "to": [
+        19,
+        43
+       ],
+       "dur": 1.9
+      }
+     }
+    ],
+    "bombs": [
+     {
+      "at": [
+       -16,
+       100
+      ],
+      "cue": 0,
+      "delay": 0.9,
+      "px": 75,
+      "crater": 5
+     },
+     {
+      "at": [
+       20,
+       120
+      ],
+      "cue": 0,
+      "delay": 3.6,
+      "px": 70,
+      "crater": 5
+     },
+     {
+      "at": [
+       -13,
+       46
+      ],
+      "cue": 1,
+      "delay": 0.1,
+      "px": 110,
+      "crater": 5
+     }
+    ],
+    "red_flags": [
+     [
+      -6,
+      66
+     ],
+     [
+      6,
+      66
+     ],
+     [
+      -9,
+      82
+     ],
+     [
+      9,
+      82
+     ]
+    ],
+    "labels": [
+     {
+      "at": [
+       0,
+       74
+      ],
+      "text": "Unexploded bomb",
+      "dx": 0,
+      "dy": 60,
+      "cue": 2,
+      "delay": 0.3,
+      "size": 42
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 2,
+      "delay": -0.2,
+      "at": [
+       0,
+       70
+      ],
+      "scale": 1.7,
+      "dur": 1.0,
+      "screen": [
+       540,
+       1330
+      ]
+     }
+    ],
+    "shots": []
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE REAL RULES",
+   "headline": [
+    "Ball moved by",
+    "*ENEMY ACTION*?"
+   ],
+   "lines": [
+    "Ball moved by enemy action? Put it back, no penalty.",
+    "Ball in a bomb crater? Lift it and drop it. Also free.",
+    "But a bomb explodes right as you hit it?",
+    "You may play another ball. Penalty, one stroke."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "lat": 26,
+    "seed": 5,
+    "markers": false,
+    "far": 215,
+    "hole": {
+     "length": 190,
+     "par": 4,
+     "tee": false,
+     "green": [
+      -6,
+      190
+     ],
+     "green_r": 13,
+     "fairway_width": 40,
+     "bunkers": [
+      [
+       -24,
+       176,
+       5,
+       4
+      ],
+      [
+       14,
+       182,
+       4,
+       3
+      ]
+     ],
+     "label": "Richmond Golf Club, London · 1940"
+    },
+    "bombs": [
+     {
+      "at": [
+       -5,
+       46
+      ],
+      "cue": 0,
+      "delay": 1.3,
+      "px": 85,
+      "crater": 4.5
+     },
+     {
+      "at": [
+       6,
+       27
+      ],
+      "cue": 2,
+      "delay": 1.3,
+      "px": 110,
+      "crater": 4
+     }
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       48
+      ],
+      "to": [
+       17,
+       66
+      ],
+      "height": 10,
+      "cue": 0,
+      "delay": 1.35,
+      "dur": 0.9,
+      "tag": "Moved by enemy action",
+      "tag_dx": -120
+     },
+     {
+      "from": [
+       17,
+       66
+      ],
+      "to": [
+       0,
+       48
+      ],
+      "height": 3,
+      "cue": 0,
+      "delay": 3.2,
+      "dur": 0.7,
+      "fresh": true,
+      "tag": "Put it back: free"
+     },
+     {
+      "from": [
+       0,
+       48
+      ],
+      "to": [
+       -5,
+       46
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 0.1,
+      "dur": 0.5,
+      "fresh": true,
+      "tag": "In a crater"
+     },
+     {
+      "from": [
+       -5,
+       46
+      ],
+      "to": [
+       -5,
+       34
+      ],
+      "height": 3,
+      "cue": 1,
+      "delay": 1.5,
+      "dur": 0.8,
+      "fresh": true,
+      "tag": "Lift and drop: free",
+      "tag_dx": 60
+     },
+     {
+      "from": [
+       0,
+       24
+      ],
+      "to": [
+       36,
+       120
+      ],
+      "height": 20,
+      "curve": 9,
+      "cue": 2,
+      "delay": 1.35,
+      "dur": 1.5,
+      "fresh": true
+     },
+     {
+      "from": [
+       0,
+       24
+      ],
+      "to": [
+       -4,
+       186
+      ],
+      "height": 30,
+      "cue": 3,
+      "delay": 0.1,
+      "dur": 1.6,
+      "fresh": true,
+      "tag": "Second ball",
+      "tag_dx": 40
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": -5,
+      "at": [
+       2,
+       48
+      ],
+      "scale": 1.6,
+      "dur": 0.1,
+      "screen": [
+       520,
+       1360
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": -0.2,
+      "scale": 1.0,
+      "dur": 0.8
+     }
+    ],
+    "result": "PENALTY: ONE STROKE"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AUGUSTA NATIONAL",
+   "headline": [
+    "Augusta",
+    "became *A FARM*."
+   ],
+   "lines": [
+    "In America, the Masters stopped for three years. And Augusta National filled up with cattle and turkeys.",
+    "They were meant to make money, and keep the grass short. Instead, the cows ate the azaleas, and the bark off the trees.",
+    "Forty-two German prisoners of war helped repair the course."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 26,
+    "seed": 9,
+    "markers": false,
+    "far": 215,
+    "hole": {
+     "length": 190,
+     "par": 4,
+     "tee": false,
+     "green": [
+      6,
+      190
+     ],
+     "green_r": 14,
+     "fairway_width": 52,
+     "bunkers": [
+      [
+       -14,
+       182,
+       6,
+       4
+      ]
+     ],
+     "big_trees": [
+      [
+       -22,
+       84,
+       22,
+       9
+      ],
+      [
+       31,
+       104,
+       24,
+       10
+      ]
+     ],
+     "label": "Augusta National · 1940s"
+    },
+    "animals": [
+     {
+      "at": [
+       -13,
+       28
+      ],
+      "ph": 0,
+      "face": 1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       10,
+       36
+      ],
+      "ph": 1,
+      "face": -1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       -4,
+       52
+      ],
+      "ph": 2,
+      "face": 1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       17,
+       62
+      ],
+      "ph": 0.5,
+      "face": -1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       -31,
+       80
+      ],
+      "ph": 1.4,
+      "face": 1,
+      "size": 6.6,
+      "graze": false
+     },
+     {
+      "at": [
+       3,
+       84
+      ],
+      "ph": 2.6,
+      "face": -1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       -9,
+       108
+      ],
+      "ph": 0.2,
+      "face": 1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       24,
+       99
+      ],
+      "ph": 1.9,
+      "face": 1,
+      "size": 6.6,
+      "graze": false
+     },
+     {
+      "at": [
+       17,
+       132
+      ],
+      "ph": 2.2,
+      "face": -1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       5,
+       146
+      ],
+      "ph": 0.8,
+      "face": -1,
+      "size": 6.6
+     },
+     {
+      "at": [
+       2,
+       27
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 0.0,
+      "face": -1,
+      "walk": -0.25
+     },
+     {
+      "at": [
+       5,
+       30
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 1.3,
+      "face": 1,
+      "walk": 0.25
+     },
+     {
+      "at": [
+       -2,
+       32
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 2.6,
+      "face": -1,
+      "walk": -0.25
+     },
+     {
+      "at": [
+       -20,
+       46
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 3.9000000000000004,
+      "face": 1,
+      "walk": 0.25
+     },
+     {
+      "at": [
+       20,
+       46
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 5.2,
+      "face": -1,
+      "walk": -0.25
+     },
+     {
+      "at": [
+       -12,
+       90
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 6.5,
+      "face": 1,
+      "walk": 0.25
+     },
+     {
+      "at": [
+       9,
+       98
+      ],
+      "kind": "turkey",
+      "size": 3.2,
+      "ph": 7.800000000000001,
+      "face": -1,
+      "walk": -0.25
+     }
+    ],
+    "shots": [],
+    "no_tee_ball": true,
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": -5,
+      "at": [
+       0,
+       60
+      ],
+      "scale": 1.35,
+      "dur": 0.1,
+      "screen": [
+       540,
+       1330
+      ]
+     },
+     {
+      "cue": 1,
+      "delay": 3.4,
+      "at": [
+       -26,
+       84
+      ],
+      "scale": 2.3,
+      "dur": 1.2,
+      "screen": [
+       430,
+       1330
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 0,
+      "at": [
+       0,
+       60
+      ],
+      "scale": 1.0001,
+      "dur": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "RUBBER RATIONING, 1941",
+   "headline": [
+    "Golf balls",
+    "*SOLD OUT*."
+   ],
+   "lines": [
+    "And when rubber rationing was announced, golfers panicked.",
+    "The next morning, one New York store sold twenty-four thousand balls. Its entire stock."
+   ],
+   "bg": {
+    "kind": "course",
+    "tod": "morning"
+   },
+   "visual": {
+    "kind": "stat",
+    "value": "24,000",
+    "label": "golf balls, gone\nat one New York store",
+    "cue": 1,
+    "delay": 1.6
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE BALL SHORTAGE",
+   "headline": [
+    "Then they",
+    "*DRAINED A LAKE*."
+   ],
+   "lines": [
+    "Later, in Atlanta, a drained lake gave up sixteen thousand old balls.",
+    "To be reprocessed, and played again."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "lat": 30,
+    "seed": 7,
+    "markers": false,
+    "far": 215,
+    "no_tee_ball": true,
+    "hole": {
+     "length": 190,
+     "par": 4,
+     "tee": false,
+     "green": [
+      -16,
+      192
+     ],
+     "green_r": 13,
+     "fairway_width": 34,
+     "route": [
+      [
+       -30,
+       0
+      ],
+      [
+       -30,
+       90
+      ],
+      [
+       -16,
+       190
+      ]
+     ],
+     "label": "Black Rock Course, Atlanta · WWII"
+    },
+    "drain": {
+     "at": [
+      4,
+      78,
+      30,
+      44
+     ],
+     "cue": 0,
+     "delay": 1.5,
+     "dur": 3.0,
+     "balls": 900,
+     "ball_yd": 0.8
+    },
+    "shots": [
+     {
+      "from": [
+       -18,
+       12
+      ],
+      "to": [
+       0,
+       70
+      ],
+      "height": 16,
+      "cue": 0,
+      "delay": 0.0,
+      "dur": 1.3,
+      "splash": true,
+      "until": {
+       "cue": 0,
+       "delay": 2.6
+      }
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       4,
+       78
+      ],
+      "text": "16,000 balls",
+      "dx": 0,
+      "dy": 40,
+      "cue": 0,
+      "delay": 3.8,
+      "size": 64
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 0,
+      "delay": 1.0,
+      "at": [
+       4,
+       78
+      ],
+      "scale": 1.35,
+      "dur": 2.5,
+      "screen": [
+       540,
+       1250
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you finish your round with bombs falling? Comment play on, or take cover.",
+    "And send this to the friend who never skips a tee time."
+   ],
+   "headline": [
+    "Play on or",
+    "take cover?"
+   ],
+   "chip": "Comment PLAY or COVER",
+   "notes": [
+    "Send this to the friend",
+    "*who never skips a tee time.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "replay",
+   "tod": "morning",
+   "lat": 26,
+   "seed": 5,
+   "markers": false,
+   "far": 215,
+   "hole": {
+    "length": 190,
+    "par": 4,
+    "tee": false,
+    "green": [
+     -6,
+     190
+    ],
+    "green_r": 13,
+    "fairway_width": 40,
+    "bunkers": [
+     [
+      -24,
+      176,
+      5,
+      4
+     ],
+     [
+      14,
+      182,
+      4,
+      3
+     ]
+    ],
+    "craters": [
+     [
+      16,
+      60,
+      5
+     ],
+     [
+      -18,
+      96,
+      6
+     ]
+    ]
+   },
+   "red_flags": [
+    [
+     11,
+     50
+    ],
+    [
+     21,
+     50
+    ]
+   ],
+   "bombs": [
+    {
+     "at": [
+      -7,
+      40
+     ],
+     "cue": 0,
+     "delay": 2.62,
+     "px": 190,
+     "crater": 5
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      0,
+      22
+     ],
+     "to": [
+      26,
+      120
+     ],
+     "height": 24,
+     "curve": 6,
+     "cue": 0,
+     "delay": 0,
+     "dur": 3.4
+    }
+   ]
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "BOMB MID-SWING?",
+    "color": "white",
+    "size": 140
+   },
+   {
+    "text": "+1 STROKE",
+    "color": "accent",
+    "size": 200
+   }
+  ],
+  "chip": "Real golf rules from 1940",
+  "chip_y": 1640
+ }
+}

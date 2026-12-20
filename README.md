@@ -107,6 +107,13 @@ hole `"mines": [[x, y], ...]` (warning signs), shot `"blast": true` (explosion w
 `"until": {"cue", "delay"}` (forget that ball and tracer from then on), bg `"raft": {"r", "show_yd", "keys": [{"cue", "delay",
 "at": [x, y]}]}` (floating green that moves; put `water` under it) and bg `"boat": {"size", "keys": [...]}`.
 
+Props for `replay` (2026-12-20): hole `"craters": [[x, y, r]]`, bg `"bombs": [{"at", "cue", "delay", "px", "crater"}]` (fall, explode, leave a
+crater), `"red_flags": [[x, y]]`, `"animals": [{"at", "kind": "cow"|"turkey", "size", "face", "walk", "graze"}]`, `"carts": [[x, y, length]]`,
+`"people": [{"at", "k", "size", "sit", "cup", "run": {"cue", "delay", "to", "dur"}}]` (faceless spectators), `"drain": {"at": [x, y, rx, ry], "cue",
+"delay", "dur", "balls"}` (lake empties and uncovers balls), shot `"caught": true` (ball vanishes into something), `"no_tee_ball": true`, label `"hold"`
+(seconds), and `"insets": [{"kind": "pocket"|"cup"|"boot", "cue", "delay", "drop", "hold", "px": [screen x, y], "r", "at": [x, y]}]` (round close-up of
+the ball dropping into the object). See `specs/2026-12-20-a.json` and `-b.json`.
+
 ## `putt` backdrop: short putts at true scale
 
 Inches, origin = centre of the cup; cup, ball, putter and distance share one scale (`ppi` = pixels per inch). See

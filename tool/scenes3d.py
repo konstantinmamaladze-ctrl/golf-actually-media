@@ -596,6 +596,161 @@ def _fin(img, x, y, s, face):
     _paste(img, lay, int(x - lay.width / 2), int(y - cy))
 
 
+# ---- small props for replay scenes: spectators, golf carts, grazing animals, bomb craters, close-up insets
+_SHIRTS = [(226, 92, 70), (70, 120, 200), (240, 200, 80), (245, 245, 240), (120, 80, 160), (60, 160, 130)]
+
+
+def _person(d, x, y, s, k=0, sit=False, cup=False):
+    """a faceless spectator, s = standing height in px, feet at (x, y)"""
+    shirt = _SHIRTS[k % len(_SHIRTS)]; skin = [(236, 190, 150), (150, 102, 70), (205, 150, 110)][k % 3]
+    d.ellipse([x - 0.28 * s, y - 0.06 * s, x + 0.34 * s, y + 0.06 * s], fill=(20, 60, 25, 255))
+    if sit:                                                # folding chair
+        for lx in (-0.22, 0.24):
+            d.line([(x + lx * s, y), (x - lx * 0.6 * s, y - 0.34 * s)], fill=(50, 54, 62, 255), width=max(2, int(s * 0.04)))
+        d.rounded_rectangle([x - 0.26 * s, y - 0.74 * s, x + 0.26 * s, y - 0.26 * s], radius=int(s * 0.06), fill=(40, 70, 130, 255))
+        d.rectangle([x - 0.17 * s, y - 0.34 * s, x - 0.02 * s, y - 0.02 * s], fill=skin + (255,))
+        d.rectangle([x + 0.04 * s, y - 0.34 * s, x + 0.18 * s, y - 0.02 * s], fill=skin + (255,))
+        ty, hy = y - 0.72 * s, y - 0.86 * s
+        d.rounded_rectangle([x - 0.18 * s, ty, x + 0.18 * s, y - 0.3 * s], radius=int(s * 0.07), fill=shirt + (255,))
+    else:
+        d.rectangle([x - 0.11 * s, y - 0.24 * s, x - 0.02 * s, y], fill=skin + (255,))
+        d.rectangle([x + 0.03 * s, y - 0.24 * s, x + 0.12 * s, y], fill=skin + (255,))
+        d.rectangle([x - 0.14 * s, y - 0.50 * s, x + 0.15 * s, y - 0.22 * s], fill=(196, 178, 140, 255))
+        ty, hy = y - 0.82 * s, y - 0.93 * s
+        d.rounded_rectangle([x - 0.17 * s, ty, x + 0.18 * s, y - 0.46 * s], radius=int(s * 0.07), fill=shirt + (255,))
+    if cup:
+        d.line([(x - 0.15 * s, ty + 0.1 * s), (x - 0.32 * s, ty + 0.14 * s)], fill=skin + (255,), width=max(2, int(s * 0.07)))
+        d.polygon([(x - 0.40 * s, ty - 0.04 * s), (x - 0.25 * s, ty - 0.04 * s), (x - 0.28 * s, ty + 0.16 * s), (x - 0.37 * s, ty + 0.16 * s)], fill=(226, 60, 80, 255))
+    r = 0.095 * s
+    d.ellipse([x - r, hy - r, x + r, hy + r], fill=skin + (255,))
+    d.pieslice([x - 1.15 * r, hy - 1.3 * r, x + 1.15 * r, hy + 0.9 * r], 180, 360, fill=shirt + (255,))
+
+
+def _cart(d, x, y, s):
+    """golf cart, s = length in px, wheels on (x, y); the boot sits on the rear shelf (left)"""
+    d.ellipse([x - 0.55 * s, y - 0.05 * s, x + 0.58 * s, y + 0.07 * s], fill=(20, 60, 25, 255))
+    d.polygon([(x - 0.5 * s, y - 0.34 * s), (x + 0.3 * s, y - 0.34 * s), (x + 0.5 * s, y - 0.24 * s), (x + 0.5 * s, y - 0.08 * s), (x - 0.5 * s, y - 0.08 * s)], fill=(244, 244, 238, 255))
+    d.rectangle([x - 0.16 * s, y - 0.52 * s, x + 0.1 * s, y - 0.32 * s], fill=(70, 60, 52, 255))
+    w = max(2, int(0.03 * s))
+    d.line([(x - 0.2 * s, y - 0.34 * s), (x - 0.2 * s, y - 0.9 * s)], fill=(60, 64, 70, 255), width=w)
+    d.line([(x + 0.34 * s, y - 0.32 * s), (x + 0.22 * s, y - 0.9 * s)], fill=(60, 64, 70, 255), width=w)
+    d.rounded_rectangle([x - 0.34 * s, y - 0.96 * s, x + 0.34 * s, y - 0.88 * s], radius=max(2, int(0.03 * s)), fill=(250, 250, 245, 255))
+    for wx_ in (-0.32, 0.34):
+        for r, c in ((0.12, (28, 28, 30, 255)), (0.055, (190, 194, 200, 255))):
+            d.ellipse([x + (wx_ - r) * s, y - 0.11 * s - r * s + 0.03 * s, x + (wx_ + r) * s, y - 0.08 * s + r * s], fill=c)
+    d.polygon([(x - 0.47 * s, y - 0.50 * s), (x - 0.38 * s, y - 0.50 * s), (x - 0.38 * s, y - 0.42 * s), (x - 0.28 * s, y - 0.39 * s), (x - 0.28 * s, y - 0.34 * s), (x - 0.47 * s, y - 0.34 * s)], fill=(120, 78, 44, 255))
+
+
+def _animal(img, x, y, s, kind, face, t, ph, graze=True):
+    """a grazing cow or a turkey, s = body length in px, feet at (x, y)"""
+    lay = Image.new("RGBA", (int(s * 2.6), int(s * 1.9)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    cx, g = s * 1.2, s * 1.65
+    bob = 0.05 * s * math.sin(t * 3 + ph)
+    d.ellipse([cx - 0.7 * s, g - 0.07 * s, cx + 0.8 * s, g + 0.09 * s], fill=(0, 0, 0, 80))
+    if kind == "turkey":
+        d.pieslice([cx - 0.75 * s, g - 1.35 * s, cx + 0.35 * s, g - 0.15 * s], 120, 330, fill=(120, 66, 36, 255))
+        d.pieslice([cx - 0.62 * s, g - 1.2 * s, cx + 0.22 * s, g - 0.3 * s], 120, 330, fill=(196, 140, 86, 255))
+        d.pieslice([cx - 0.52 * s, g - 1.1 * s, cx + 0.12 * s, g - 0.4 * s], 120, 330, fill=(88, 48, 28, 255))
+        for lx in (-0.05, 0.12):
+            d.line([(cx + lx * s, g - 0.3 * s), (cx + lx * s, g)], fill=(224, 150, 60, 255), width=max(2, int(s * 0.05)))
+        d.ellipse([cx - 0.4 * s, g - 0.75 * s, cx + 0.4 * s, g - 0.2 * s], fill=(74, 42, 26, 255))
+        d.line([(cx + 0.28 * s, g - 0.55 * s), (cx + 0.46 * s, g - 0.95 * s + bob)], fill=(206, 72, 60, 255), width=max(3, int(s * 0.12)))
+        d.ellipse([cx + 0.36 * s, g - 1.1 * s + bob, cx + 0.58 * s, g - 0.88 * s + bob], fill=(150, 170, 200, 255))
+        d.polygon([(cx + 0.56 * s, g - 1.03 * s + bob), (cx + 0.7 * s, g - 0.96 * s + bob), (cx + 0.55 * s, g - 0.93 * s + bob)], fill=(240, 180, 70, 255))
+    else:
+        coat, patch = [((244, 240, 232), (52, 40, 36)), ((150, 84, 48), (240, 232, 220)), ((60, 46, 42), (240, 236, 228))][int(ph) % 3]
+        for lx in (-0.42, -0.28, 0.24, 0.38):
+            d.rectangle([cx + (lx - 0.05) * s, g - 0.42 * s, cx + (lx + 0.05) * s, g], fill=tuple(int(v * 0.85) for v in coat) + (255,))
+        d.line([(cx - 0.54 * s, g - 0.85 * s), (cx - 0.62 * s, g - 0.35 * s + bob)], fill=patch + (255,), width=max(2, int(s * 0.04)))
+        d.rounded_rectangle([cx - 0.56 * s, g - 0.98 * s, cx + 0.5 * s, g - 0.36 * s], radius=int(s * 0.22), fill=coat + (255,))
+        d.ellipse([cx - 0.36 * s, g - 0.96 * s, cx + 0.0 * s, g - 0.6 * s], fill=patch + (255,))
+        d.ellipse([cx + 0.1 * s, g - 0.74 * s, cx + 0.36 * s, g - 0.44 * s], fill=patch + (255,))
+        hx, hy = (cx + 0.82 * s, g - 0.2 * s + bob * 0.6) if graze else (cx + 0.80 * s, g - 1.02 * s + bob)
+        d.line([(cx + 0.4 * s, g - 0.8 * s), (hx - 0.06 * s, hy)], fill=coat + (255,), width=int(s * 0.28))
+        d.ellipse([hx - 0.2 * s, hy - 0.16 * s, hx + 0.16 * s, hy + 0.16 * s], fill=coat + (255,))
+        d.ellipse([hx + 0.0 * s, hy - 0.06 * s, hx + 0.24 * s, hy + 0.15 * s], fill=(236, 172, 160, 255))
+        d.ellipse([hx - 0.06 * s, hy - 0.08 * s, hx - 0.01 * s, hy - 0.03 * s], fill=(10, 10, 10, 255))
+        d.polygon([(hx - 0.16 * s, hy - 0.08 * s), (hx - 0.32 * s, hy - 0.14 * s), (hx - 0.18 * s, hy + 0.02 * s)], fill=patch + (255,))
+    if face < 0:
+        lay = lay.transpose(Image.FLIP_LEFT_RIGHT)
+        cx = lay.width - cx
+    _paste(img, lay, int(x - cx), int(y - g))
+
+
+def _crater(d, P, x, y, r):
+    for k, c in ((1.35, (120, 92, 60)), (1.0, (84, 62, 42)), (0.72, (50, 38, 30))):
+        d.polygon([P(x + r * k * (1 + 0.10 * math.sin(q * 2.1 + x)) * math.cos(q * math.pi / 14),
+                     y + r * k * 0.95 * (1 + 0.08 * math.sin(q * 1.7)) * math.sin(q * math.pi / 14)) for q in range(28)], fill=c + (255,))
+
+
+def _inset(img, v, k, t):
+    """round close-up of where the ball ended up. v: {"kind": pocket | cup | boot, "px": [x, y], "r"}; k = seconds since it opened"""
+    R = v.get("r", 235); a = min(1.0, k / 0.25); r = int(R * (0.6 + 0.4 * (1 - (1 - a) ** 3)))
+    S = R * 2; lay = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    u = S / 100.0
+    def pt(*q):
+        return [(a_ * u, b_ * u) for a_, b_ in q]
+    d.rectangle([0, 0, S, S], fill=(112, 176, 116, 255)); d.rectangle([0, 0, S, 38 * u], fill=(150, 200, 232, 255))
+    drop = v.get("drop", 0.45); q = min(1.0, max(0.0, (k - drop) / 0.4)); e = q * q
+    by0, by1 = -8.0, {"pocket": 62.0, "cup": 64.0, "boot": 44.0}[v["kind"]]
+    bx, by = 50.0 if v["kind"] != "boot" else 37.0, by0 + (by1 - by0) * e
+    if q >= 1:                                             # tiny settle bounce
+        by -= 3.5 * math.exp(-(k - drop - 0.4) * 7) * abs(math.sin((k - drop - 0.4) * 11))
+    def ball(rr=9.5):
+        paste_ball(lay, bx * u, by * u, rr * u, int(min(k, drop + 0.5) * 24))
+    if v["kind"] == "pocket":                              # front pocket of a pair of shorts
+        d.rectangle([0, 0, S, 24 * u], fill=(70, 120, 200, 255))                       # shirt
+        d.rectangle([0, 24 * u, S, S], fill=(198, 178, 136, 255))                      # shorts
+        d.rectangle([0, 24 * u, S, 33 * u], fill=(120, 78, 46, 255))                   # belt
+        for x_ in (12, 80):
+            d.rectangle([x_ * u, 22 * u, (x_ + 6) * u, 35 * u], fill=(176, 156, 116, 255))
+        d.ellipse([24 * u, 46 * u, 76 * u, 66 * u], fill=(60, 48, 34, 255))            # open pocket
+        ball()
+        rim = pt((20, 55), (32, 61.5), (50, 64.5), (68, 61.5), (80, 55))
+        d.polygon(rim + pt((81, 80), (77, 91), (68, 95), (32, 95), (23, 91), (19, 80)), fill=(214, 196, 156, 255))
+        d.line(rim + pt((81, 80), (77, 91), (68, 95), (32, 95), (23, 91), (19, 80), (20, 55)), fill=(146, 124, 84, 255), width=int(1.3 * u), joint="curve")
+        d.line(rim, fill=(120, 98, 62, 255), width=int(1.8 * u), joint="curve")
+        st = [(23.5, 62), (33, 66.5), (50, 69), (67, 66.5), (76.5, 62), (77.5, 80), (74, 88.5), (67, 91.5), (33, 91.5), (26, 88.5), (22.5, 80), (23.5, 62)]
+        for (xa, ya), (xb, yb) in zip(st[:-1], st[1:]):
+            n_ = max(1, int(math.hypot(xb - xa, yb - ya) / 3.2))
+            for i_ in range(n_):
+                q0, q1 = i_ / n_, (i_ + 0.55) / n_
+                d.line(pt((xa + (xb - xa) * q0, ya + (yb - ya) * q0), (xa + (xb - xa) * q1, ya + (yb - ya) * q1)), fill=(250, 238, 206, 255), width=max(2, int(0.8 * u)))
+    elif v["kind"] == "cup":                               # plastic cup with a red drink
+        d.ellipse([28 * u, 86 * u, 76 * u, 95 * u], fill=(70, 130, 78, 255))
+        d.polygon(pt((27, 34), (73, 34), (66, 92), (34, 92)), fill=(236, 244, 250, 255))
+        d.polygon(pt((29.5, 52), (70.5, 52), (65, 90), (35, 90)), fill=(214, 44, 74, 255))
+        d.ellipse([29.5 * u, 48 * u, 70.5 * u, 56 * u], fill=(236, 84, 108, 255))
+        if q > 0: ball(9)
+        if by > 45:
+            m = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+            ImageDraw.Draw(m).polygon(pt((29.5, 56), (70.5, 56), (65, 90), (35, 90)), fill=(214, 44, 74, 120)); lay.alpha_composite(m)
+        s_ = (k - drop - 0.28) / 0.7
+        if 0 < s_ < 1:
+            rg = random.Random(4)
+            for _ in range(16):
+                vx, vy = rg.uniform(-32, 32), rg.uniform(40, 85)
+                x_, y_ = 50 + vx * s_, 50 - vy * s_ + 80 * s_ * s_; w_ = rg.uniform(1, 2.4)
+                d.ellipse([(x_ - w_) * u, (y_ - w_) * u, (x_ + w_) * u, (y_ + w_) * u], fill=(226, 52, 84, 255))
+        d.line(pt((27, 34), (34, 92)), fill=(255, 255, 255, 255), width=int(1.4 * u)); d.line(pt((73, 34), (66, 92)), fill=(200, 214, 224, 255), width=int(1.4 * u))
+        d.ellipse([27 * u, 30.5 * u, 73 * u, 37.5 * u], outline=(255, 255, 255, 255), width=int(1.6 * u))
+    else:                                                  # a boot on the back of a cart
+        d.rectangle([0, 84 * u, S, S], fill=(240, 240, 234, 255)); d.rectangle([0, 84 * u, S, 87 * u], fill=(190, 192, 190, 255))
+        d.ellipse([20 * u, 28 * u, 55 * u, 41 * u], fill=(44, 28, 18, 255))
+        ball(8.5)
+        d.polygon(pt((20, 35), (26, 39.5), (37, 41.5), (49, 39.5), (55, 35), (55, 56), (64, 62), (82, 66), (89, 73), (89, 80), (20, 80)), fill=(138, 90, 50, 255))
+        d.polygon(pt((19, 78), (90, 78), (90, 84), (46, 84), (44, 82), (40, 84), (19, 84)), fill=(50, 38, 30, 255))
+        d.line(pt((20, 35), (26, 39.5), (37, 41.5), (49, 39.5), (55, 35)), fill=(206, 152, 96, 255), width=int(2 * u), joint="curve")
+        for i_ in range(4):
+            d.line(pt((46 + i_ * 3, 46 + i_ * 5), (58 + i_ * 3, 43 + i_ * 5.6)), fill=(240, 226, 196, 255), width=int(1.5 * u))
+    m = Image.new("L", (S, S), 0); ImageDraw.Draw(m).ellipse([3, 3, S - 4, S - 4], fill=255); lay.putalpha(m)
+    ImageDraw.Draw(lay).ellipse([3, 3, S - 4, S - 4], outline=(255, 255, 255, 255), width=10)
+    lay = lay.resize((2 * r, 2 * r), Image.LANCZOS)
+    px, py = v.get("px", [770, 1130]); sh = soft_blob((2.2 * r, 2.2 * r), (0, 0, 0), 120, 18)
+    _paste(img, _fade(sh, a), int(px - sh.width / 2), int(py - sh.height / 2 + 10))
+    _paste(img, _fade(lay, a), int(px - r), int(py - r))
+
+
 @lru_cache(None)
 def _replay_base(key):
     import json as _j
@@ -843,6 +998,54 @@ def make_replay(spec, dur, cues=None):
             for px_ in (-0.9, 0.8):
                 d.line([(x_ + px_ * q, y_ - 0.5 * q), (x_ + px_ * q, y_ - 1.3 * q)], fill=(240, 240, 235, 255), width=3)
             d.polygon([(x_ - 1.15 * q, y_ - 1.3 * q), (x_ + 1.05 * q, y_ - 1.3 * q), (x_ + 0.85 * q, y_ - 1.55 * q), (x_ - 0.95 * q, y_ - 1.55 * q)], fill=(250, 250, 245, 255))
+        # lake being drained: water ellipse shrinks and uncovers the balls on the bottom
+        dn = spec.get("drain")
+        if dn:
+            x0_, y0_, rx0, ry0 = dn["at"]
+            el = lambda k_, c_: d.polygon([P(x0_ + rx0 * k_ * math.cos(q * math.pi / 40), y0_ + ry0 * k_ * math.sin(q * math.pi / 40)) for q in range(80)], fill=c_ + (255,))
+            t0_ = cues[min(dn.get("cue", 0), len(cues) - 1)] + dn.get("delay", 0)
+            k_ = min(1.0, max(0.0, (t - t0_) / dn.get("dur", 3)))
+            el(1.06, (110, 86, 56)); el(1.0, (134, 104, 70)); el(0.8, (118, 90, 60))
+            rg = random.Random(5)
+            for yy_, xx_ in sorted(((rg.uniform(-1, 1), rg.uniform(-1, 1)) for _ in range(dn.get("balls", 500))), reverse=True):
+                if xx_ * xx_ + yy_ * yy_ < 0.86:
+                    bx_, by_ = P(x0_ + xx_ * rx0, y0_ + yy_ * ry0); r_ = max(3.5, dn.get("ball_yd", 0.9) * P.scale(y0_ + yy_ * ry0))
+                    d.ellipse([bx_ - r_, by_ - 0.6 * r_, bx_ + 1.4 * r_, by_ + r_], fill=(84, 64, 44, 255))
+                    d.ellipse([bx_ - r_, by_ - r_, bx_ + r_, by_ + r_], fill=(236, 232, 220, 255))
+                    d.ellipse([bx_ - 0.6 * r_, by_ - 0.75 * r_, bx_ + 0.2 * r_, by_], fill=(255, 255, 255, 255))
+            if k_ < 1:
+                q_ = math.sqrt(1 - k_)
+                el(q_, (44, 112, 176)); el(q_ * 0.82, (52, 124, 190))
+        # bombs: [{"at", "cue", "delay", "px", "crater"}] fall from the sky, explode and leave a crater
+        bombs = [(b_, cues[min(b_.get("cue", 0), len(cues) - 1)] + b_.get("delay", 0)) for b_ in spec.get("bombs", [])]
+        for x_, y_, r_ in spec.get("hole", {}).get("craters", []):
+            _crater(d, P, x_, y_, r_)
+        for b_, tb_ in bombs:
+            if t >= tb_ + 0.1 and b_.get("crater", 4):
+                _crater(d, P, *b_["at"], b_.get("crater", 4))
+        for x_, y_ in sorted(spec.get("red_flags", []), key=lambda m_: -m_[1]):
+            sx_, sy_ = P(x_, y_); q = max(24, 7 * P.scale(y_)); wv_ = math.sin(t * 7 + x_) * 0.08 * q
+            d.line([(sx_, sy_), (sx_, sy_ - 2 * q)], fill=(240, 236, 225, 255), width=max(3, int(q * 0.09)))
+            d.polygon([(sx_, sy_ - 2 * q), (sx_ + q, sy_ - 1.9 * q + wv_), (sx_ + q, sy_ - 1.25 * q + wv_), (sx_, sy_ - 1.3 * q)], fill=(222, 32, 32, 255))
+        # standing / walking props, far to near: animals, golf carts, spectators
+        pr_ = [(a_["at"][1], "a", a_) for a_ in spec.get("animals", [])] + [(c_[1], "c", c_) for c_ in spec.get("carts", [])] + \
+              [(p_["at"][1], "p", p_) for p_ in spec.get("people", [])]
+        for _y, kd_, o_ in sorted(pr_, key=lambda m_: -m_[0]):
+            if kd_ == "a":
+                wk_ = o_.get("walk", 0) * t
+                x_, y_ = P(o_["at"][0] + wk_, o_["at"][1]); ph_ = o_.get("ph", 0)
+                _animal(f, x_, y_, o_.get("size", 2.6) * P.scale(o_["at"][1]), o_.get("kind", "cow"), o_.get("face", 1), t, ph_, o_.get("graze", True))
+            elif kd_ == "c":
+                x_, y_ = P(o_[0], o_[1]); _cart(d, x_, y_, o_[2] * P.scale(o_[1]))
+            else:
+                q_ = list(o_["at"]); rn_ = o_.get("run")        # "run": {"cue", "delay", "to": [x, y], "dur"}
+                if rn_:
+                    k_ = (t - cues[min(rn_.get("cue", 0), len(cues) - 1)] - rn_.get("delay", 0)) / rn_.get("dur", 1.5)
+                    k_ = min(1.0, max(0.0, k_)); q_ = [a_ + (b_ - a_) * k_ for a_, b_ in zip(q_, rn_["to"])]
+                x_, y_ = P(*q_)
+                if rn_ and 0 < k_ < 1:
+                    y_ -= abs(math.sin(t * 16)) * 0.5 * P.scale(q_[1])
+                _person(d, x_, y_, o_.get("size", 3.2) * P.scale(o_["at"][1]), o_.get("k", 0), o_.get("sit", False), o_.get("cup", False))
         # flag
         fx, fy = P(flag[0], flag[1])
         sc = P.scale(flag[1])
@@ -852,7 +1055,7 @@ def make_replay(spec, dur, cues=None):
         d.polygon([(fx, fy - hpx), (fx + hpx * (0.45 + wv * 0.2), fy - hpx * (0.86 + wv * 0.1)), (fx, fy - hpx * 0.72)], fill=(255, 70, 70, 255))
         d.ellipse([fx - 4, fy - 2, fx + 4, fy + 2], fill=(15, 20, 15, 255))
         pos, trail, moving, done_i = ball_state(t)
-        if pos is None:
+        if pos is None and not spec.get("no_tee_ball"):
             # ball waiting on the tee
             pos = (*shots[0]["from"], shots[0].get("z0", 0.0)) if shots else None
         # shark fins patrolling an ellipse in the water: [cx, cy, rx, ry, phase, rad_per_s, size_px]
@@ -904,8 +1107,8 @@ def make_replay(spec, dur, cues=None):
             if i == done_i and not moving and not s.get("floats"):   # "floats": ball stays visible in the shallows
                 sunk = True
         for s, (t0, sd) in zip(shots, times):
-            if s.get("blast") and t >= t0 + sd and shots[done_i] is s:
-                sunk = True
+            if (s.get("blast") or s.get("caught")) and t >= t0 + sd and shots[done_i] is s:
+                sunk = True                          # "caught": the ball vanished into a pocket, cup, boot...
         if sunk:
             pos = None
         if pos is not None and not (holed and t > last_t_end + 0.25):
@@ -920,7 +1123,14 @@ def make_replay(spec, dur, cues=None):
                 _paste(f, sh, int(sx - sh.width / 2), int(sy - sh.height / 2))
                 paste_ball(f, px, py - R * 0.2, R, int(t * 30))
         # blast: a shot with "blast": true sets something off where it lands (flash, fireball, smoke)
-        for s, (t0, sd) in zip(shots, times):
+        for b_, tb_ in bombs:                        # the falling bomb itself
+            k = (t - tb_ + 0.55) / 0.55
+            if 0 <= k < 1:
+                x_, y_ = P(*b_["at"]); y_ -= (1 - k) * 1100; x_ += (1 - k) * 160; d = ImageDraw.Draw(f); q = b_.get("px", 70) * 0.28
+                d.line([(x_ + 26, y_ - 180), (x_, y_)], fill=(255, 255, 255, 90), width=4)
+                d.polygon([(x_ - 0.5 * q, y_ - 2.2 * q), (x_ + 1.1 * q, y_ - 2.2 * q), (x_ + 0.3 * q, y_ - 1.2 * q)], fill=(40, 44, 48, 255))
+                d.ellipse([x_ - 0.5 * q, y_ - 1.8 * q, x_ + 0.6 * q, y_ + 0.4 * q], fill=(52, 58, 62, 255))
+        for s, (t0, sd) in list(zip(shots, times)) + [({"blast": True, "to": b_["at"], "blast_px": b_.get("px", 70), "bomb": True}, (tb_, 0)) for b_, tb_ in bombs]:
             k = (t - t0 - sd) / 1.3
             if s.get("blast") and 0 <= k < 1:
                 cxs, cys = P(*s["to"]); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
@@ -933,7 +1143,7 @@ def make_replay(spec, dur, cues=None):
                     hot = k < rg.uniform(0.2, 0.5)
                     ld.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=((255, rg.randint(130, 220), 50) if hot else (74, 68, 62)) + (int(235 * (1 - k) ** 0.7),))
                 f.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3)))
-                sunk = True
+                sunk = sunk or not s.get("bomb")
             if s.get("blast") and k >= 0 and done_i >= 0 and shots[done_i] is s:
                 pos = None
         # gulls: [{"size": px, "keys": [{"cue", "delay", "at": [x, y, z]}, ...]}]; the beak follows the keys
@@ -1007,10 +1217,19 @@ def make_replay(spec, dur, cues=None):
         # world-pinned labels
         for m in spec.get("labels", []):
             at = cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
-            if t >= at:
+            if at <= t < at + m.get("hold", 99):
                 lx, ly = Z(*P(*m["at"]))
                 _tag(f, m["text"], lx + m.get("dx", 0), ly + m.get("dy", -40), size=m.get("size", 36),
                      alpha=min(1.0, (t - at) / 0.3))
+        # close-up insets: [{"kind": pocket | cup | boot, "cue", "delay", "hold", "px", "at": world point it belongs to}]
+        for v in spec.get("insets", []):
+            k = t - cues[min(v.get("cue", 0), len(cues) - 1)] - v.get("delay", 0)
+            if 0 <= k < v.get("hold", 99):
+                if v.get("at"):
+                    lx, ly = Z(*P(*v["at"])); ox, oy = v.get("px", [770, 1130])
+                    ImageDraw.Draw(f).line([(lx, ly), (ox, oy)], fill=(255, 255, 255, 235), width=6)
+                    ImageDraw.Draw(f).ellipse([lx - 12, ly - 12, lx + 12, ly + 12], outline=(255, 255, 255, 255), width=5)
+                _inset(f, v, k, t)
         # caption strip (e.g. "5th hole · 450-yd par 4")
         if h.get("label"):
             _tag(f, h["label"], W / 2, 1850, size=38, fg=(255, 255, 255), bg=(10, 28, 16))
