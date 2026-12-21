@@ -1,0 +1,977 @@
+{
+ "filename": "This golf hole was 1,250 miles long",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 26,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "This golf hole was twelve hundred and fifty miles long. And somebody finished it.",
+    "Golfers who ran out of golf course."
+   ],
+   "top": "ONE GOLF HOLE:",
+   "punch": "1,250 MILES.",
+   "sub": "They ran out of golf course.",
+   "bg": {
+    "kind": "map",
+    "country": "mongolia",
+    "view": {
+     "center": [
+      103.8,
+      46.8
+     ],
+     "ppd": 31,
+     "screen": [
+      540,
+      1420
+     ]
+    },
+    "around": [
+     42,
+     74,
+     66
+    ],
+    "dry_south": 1520,
+    "peaks": [
+     [
+      88.6,
+      48.6,
+      30
+     ],
+     [
+      90.2,
+      49.3,
+      26
+     ],
+     [
+      90.4,
+      47.2,
+      26
+     ],
+     [
+      92.3,
+      47.4,
+      22
+     ],
+     [
+      93.6,
+      48.9,
+      20
+     ],
+     [
+      96.5,
+      47.6,
+      22
+     ],
+     [
+      98.6,
+      46.9,
+      20
+     ],
+     [
+      100.2,
+      50.6,
+      22
+     ],
+     [
+      107.8,
+      48.9,
+      18
+     ]
+    ],
+    "route": [
+     [
+      87.9,
+      49.0
+     ],
+     [
+      91,
+      47.9
+     ],
+     [
+      94.5,
+      46.6
+     ],
+     [
+      98.5,
+      45.7
+     ],
+     [
+      102.5,
+      45.8
+     ],
+     [
+      105,
+      46.9
+     ],
+     [
+      106.9,
+      47.9
+     ]
+    ],
+    "trek": {
+     "cue": 0,
+     "delay": 0.2,
+     "dur": 5.0,
+     "hops": 14,
+     "hop_px": 70
+    },
+    "stats": [
+     {
+      "text": "{:,} miles",
+      "to": 1250,
+      "with_trek": true,
+      "y": 1770,
+      "hot": true,
+      "size": 64
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ENGLAND, 100+ YEARS AGO",
+   "headline": [
+    "Bet you can't golf",
+    "*TO THE COAST*."
+   ],
+   "lines": [
+    "Over a century ago, T. H. Oyler takes a five-pound bet. Golf from Maidstone to the coast, in under two thousand strokes.",
+    "He plays it cross-country. The ball hits a sheep. Twice.",
+    "Thirty-five miles, three days, seventeen lost balls. And he only needs one thousand eighty-seven."
+   ],
+   "bg": {
+    "kind": "map",
+    "country": "england",
+    "view": {
+     "center": [
+      0.74,
+      51.1
+     ],
+     "ppd": 1100,
+     "screen": [
+      540,
+      1240
+     ]
+    },
+    "around": [
+     30,
+     100,
+     160
+    ],
+    "green": 0.72,
+    "thickness": 26,
+    "route": [
+     [
+      0.51,
+      51.22
+     ],
+     [
+      0.58,
+      51.17
+     ],
+     [
+      0.66,
+      51.15
+     ],
+     [
+      0.72,
+      51.09
+     ],
+     [
+      0.83,
+      51.07
+     ],
+     [
+      0.9,
+      51.01
+     ],
+     [
+      0.965,
+      50.985
+     ]
+    ],
+    "trek": {
+     "cue": 0,
+     "delay": 6.0,
+     "dur": 7.5,
+     "hops": 12,
+     "hop_px": 70
+    },
+    "critters": [
+     {
+      "kind": "sheep",
+      "at": [
+       0.7242,
+       51.0832
+      ],
+      "size": 76,
+      "cue": 1,
+      "delay": 1.65,
+      "dur": 0.45
+     },
+     {
+      "kind": "sheep",
+      "at": [
+       0.8154,
+       51.0667
+      ],
+      "size": 76,
+      "face": -1,
+      "cue": 1,
+      "delay": 2.85,
+      "dur": 0.45
+     },
+     {
+      "kind": "sheep",
+      "at": [
+       0.93,
+       51.17
+      ],
+      "size": 60,
+      "cue": 1,
+      "delay": 99
+     },
+     {
+      "kind": "sheep",
+      "at": [
+       0.99,
+       51.19
+      ],
+      "size": 60,
+      "face": -1,
+      "cue": 1,
+      "delay": 99
+     }
+    ],
+    "places": [
+     {
+      "at": [
+       0.51,
+       51.22
+      ],
+      "text": "Near Maidstone",
+      "dx": -60,
+      "dy": 56,
+      "cue": 0,
+      "delay": 2.6
+     },
+     {
+      "at": [
+       0.965,
+       50.985
+      ],
+      "text": "Littlestone",
+      "dx": 70,
+      "dy": 46,
+      "cue": 0,
+      "delay": 3.2
+     }
+    ],
+    "stats": [
+     {
+      "text": "The bet: under 2,000 strokes",
+      "cue": 0,
+      "delay": 5.2,
+      "y": 1680,
+      "size": 46
+     },
+     {
+      "text": "{:,} strokes",
+      "to": 1087,
+      "cue": 2,
+      "delay": 3.6,
+      "dur": 1.0,
+      "y": 1770,
+      "hot": true,
+      "size": 62
+     }
+    ],
+    "label": "Kent, England · about 35 miles as played"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "MONGOLIA, 2004",
+   "headline": [
+    "18 holes.",
+    "*PAR 11,880*."
+   ],
+   "lines": [
+    "André Tolmay golfs across Mongolia. The whole country is his eighteen-hole course. Par, eleven thousand eight hundred eighty.",
+    "He plays a three iron, sleeps in a tent, and his caddie drives a Jeep.",
+    "Five hundred nine lost balls later, he finishes two hundred ninety over par."
+   ],
+   "bg": {
+    "kind": "map",
+    "country": "mongolia",
+    "view": {
+     "center": [
+      103.8,
+      46.8
+     ],
+     "ppd": 31,
+     "screen": [
+      540,
+      1190
+     ]
+    },
+    "around": [
+     42,
+     74,
+     66
+    ],
+    "dry_south": 1290,
+    "peaks": [
+     [
+      88.6,
+      48.6,
+      30
+     ],
+     [
+      90.2,
+      49.3,
+      26
+     ],
+     [
+      90.4,
+      47.2,
+      26
+     ],
+     [
+      92.3,
+      47.4,
+      22
+     ],
+     [
+      93.6,
+      48.9,
+      20
+     ],
+     [
+      96.5,
+      47.6,
+      22
+     ],
+     [
+      98.6,
+      46.9,
+      20
+     ],
+     [
+      100.2,
+      50.6,
+      22
+     ],
+     [
+      107.8,
+      48.9,
+      18
+     ]
+    ],
+    "route": [
+     [
+      114.53,
+      48.07
+     ],
+     [
+      111,
+      47.3
+     ],
+     [
+      107,
+      47.7
+     ],
+     [
+      102.78,
+      46.26
+     ],
+     [
+      98,
+      46.6
+     ],
+     [
+      94.5,
+      47.6
+     ],
+     [
+      91.64,
+      48.01
+     ]
+    ],
+    "trek": {
+     "cue": 0,
+     "delay": 0.6,
+     "dur": 15.0,
+     "hops": 18,
+     "hop_px": 70
+    },
+    "pins": 18,
+    "follow": {
+     "kind": "jeep",
+     "size": 84,
+     "dy": 40,
+     "gap": 0.08
+    },
+    "places": [
+     {
+      "at": [
+       114.53,
+       48.07
+      ],
+      "text": "Choibalsan",
+      "dx": 0,
+      "dy": -100,
+      "cue": 0,
+      "delay": 0.6,
+      "hold": 9
+     }
+    ],
+    "stats": [
+     {
+      "text": "{:,} balls lost",
+      "to": 509,
+      "with_trek": true,
+      "y": 1600,
+      "size": 54
+     },
+     {
+      "text": "290 over par",
+      "cue": 2,
+      "delay": 2.6,
+      "y": 1700,
+      "hot": true,
+      "size": 66
+     }
+    ],
+    "label": "Mongolia, east to west · 3-iron"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "MONGOLIA, 2017",
+   "headline": [
+    "The whole country,",
+    "*ONE HOLE*."
+   ],
+   "lines": [
+    "In twenty seventeen, Adam Rolston plays Mongolia as one single hole. Eighty days. Twenty thousand, ninety-three shots.",
+    "A stray dog joins in, and walks along for most of it.",
+    "The last shot? A seven-foot putt, on the eighteenth green. And it drops."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "map",
+       "country": "mongolia",
+       "view": {
+        "center": [
+         103.8,
+         46.8
+        ],
+        "ppd": 31,
+        "screen": [
+         540,
+         1190
+        ]
+       },
+       "around": [
+        42,
+        74,
+        66
+       ],
+       "dry_south": 1290,
+       "peaks": [
+        [
+         88.6,
+         48.6,
+         30
+        ],
+        [
+         90.2,
+         49.3,
+         26
+        ],
+        [
+         90.4,
+         47.2,
+         26
+        ],
+        [
+         92.3,
+         47.4,
+         22
+        ],
+        [
+         93.6,
+         48.9,
+         20
+        ],
+        [
+         96.5,
+         47.6,
+         22
+        ],
+        [
+         98.6,
+         46.9,
+         20
+        ],
+        [
+         100.2,
+         50.6,
+         22
+        ],
+        [
+         107.8,
+         48.9,
+         18
+        ]
+       ],
+       "route": [
+        [
+         87.9,
+         49.0
+        ],
+        [
+         91,
+         47.9
+        ],
+        [
+         94.5,
+         46.6
+        ],
+        [
+         98.5,
+         45.7
+        ],
+        [
+         102.5,
+         45.8
+        ],
+        [
+         105,
+         46.9
+        ],
+        [
+         106.9,
+         47.9
+        ]
+       ],
+       "trek": {
+        "cue": 0,
+        "delay": 1.0,
+        "dur": 10.6,
+        "hops": 20,
+        "hop_px": 72
+       },
+       "follow": {
+        "kind": "dog",
+        "size": 78,
+        "dy": 36,
+        "gap": 0.06,
+        "from": 0.3
+       },
+       "places": [
+        {
+         "at": [
+          87.9,
+          49.0
+         ],
+         "text": "Khüiten Peak",
+         "dx": 120,
+         "dy": -115,
+         "cue": 0,
+         "delay": 1.0
+        },
+        {
+         "at": [
+          106.9,
+          47.9
+         ],
+         "text": "Ulaanbaatar",
+         "dx": 70,
+         "dy": 70,
+         "cue": 0,
+         "delay": 1.6
+        }
+       ],
+       "stats": [
+        {
+         "text": "{:,} shots",
+         "to": 20092,
+         "with_trek": true,
+         "y": 1620,
+         "hot": true,
+         "size": 64
+        },
+        {
+         "text": "Day {:,}",
+         "from": 1,
+         "to": 80,
+         "with_trek": true,
+         "y": 1720,
+         "size": 50
+        }
+       ],
+       "label": "Mongolia, west to center · par 14,000"
+      }
+     },
+     {
+      "cue": 2,
+      "delay": -0.1,
+      "bg": {
+       "kind": "replay",
+       "tod": "sunset",
+       "lat": 3.2,
+       "far": 13,
+       "seed": 3,
+       "markers": false,
+       "flag_h": 0.13,
+       "cup_px": 30,
+       "hole": {
+        "length": 7,
+        "tee": false,
+        "trees": false,
+        "green": [
+         0,
+         7
+        ],
+        "green_r": 9,
+        "fairway_width": 30,
+        "label": "Mt Bogd Golf Club, 18th green · 2017"
+       },
+       "camera": {
+        "tee_x": 700,
+        "far_x": 420
+       },
+       "flag": [
+        0.3,
+        6.2
+       ],
+       "finish": "hole",
+       "result": "SHOT 20,093. IN!",
+       "counter": {
+        "unit": "ft",
+        "mult": 3,
+        "final": 7
+       },
+       "shots": [
+        {
+         "from": [
+          0.7,
+          3.9
+         ],
+         "to": [
+          0.3,
+          6.2
+         ],
+         "type": "roll",
+         "cue": 2,
+         "delay": 2.0,
+         "dur": 1.3
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AUSTRALIA, TODAY",
+   "headline": [
+    "Want to try?",
+    "*850 MILES*."
+   ],
+   "lines": [
+    "Want to try? Australia has an eighteen-hole course that's eight hundred fifty miles long.",
+    "Just watch out for the crows. They steal golf balls."
+   ],
+   "bg": {
+    "kind": "map",
+    "country": "australia",
+    "view": {
+     "center": [
+      133.2,
+      -26.4
+     ],
+     "ppd": 24.6,
+     "screen": [
+      540,
+      1270
+     ]
+    },
+    "around": [
+     30,
+     100,
+     160
+    ],
+    "green": 0.34,
+    "thickness": 30,
+    "route": [
+     [
+      121.47,
+      -30.75
+     ],
+     [
+      121.78,
+      -32.2
+     ],
+     [
+      123.86,
+      -32.35
+     ],
+     [
+      125.5,
+      -32.27
+     ],
+     [
+      127.0,
+      -31.9
+     ],
+     [
+      128.9,
+      -31.68
+     ],
+     [
+      130.9,
+      -31.45
+     ],
+     [
+      132.2,
+      -31.79
+     ],
+     [
+      133.68,
+      -32.13
+     ]
+    ],
+    "pins": 18,
+    "trek": {
+     "cue": 0,
+     "delay": 1.2,
+     "dur": 4.6,
+     "hops": 18,
+     "hop_px": 44
+    },
+    "ball": 15,
+    "critters": [
+     {
+      "kind": "crow",
+      "at": [
+       133.68,
+       -32.13
+      ],
+      "size": 120,
+      "cue": 1,
+      "delay": 0.5,
+      "dur": 1.1,
+      "carry": true
+     }
+    ],
+    "places": [
+     {
+      "at": [
+       121.47,
+       -30.75
+      ],
+      "text": "Kalgoorlie",
+      "dx": -10,
+      "dy": -80,
+      "cue": 0,
+      "delay": 1.2
+     },
+     {
+      "at": [
+       133.68,
+       -32.13
+      ],
+      "text": "Ceduna",
+      "dx": 60,
+      "dy": 60,
+      "cue": 0,
+      "delay": 1.6
+     }
+    ],
+    "stats": [
+     {
+      "text": "{:,} miles",
+      "to": 850,
+      "with_trek": true,
+      "y": 1770,
+      "hot": true,
+      "size": 58
+     }
+    ],
+    "label": "Nullarbor Links · 18 holes · par 72"
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "So. Eighteen normal holes, or one that takes eighty days?",
+    "Send this to the friend who already plays too slow."
+   ],
+   "headline": [
+    "18 holes or",
+    "*80 DAYS*?"
+   ],
+   "chip": "WHAT WOULD YOU PLAY?",
+   "notes": [
+    "Send this to the friend",
+    "*who already plays too slow.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "map",
+   "country": "mongolia",
+   "view": {
+    "center": [
+     103.8,
+     46.8
+    ],
+    "ppd": 31,
+    "screen": [
+     540,
+     1230
+    ]
+   },
+   "around": [
+    42,
+    74,
+    66
+   ],
+   "dry_south": 1330,
+   "peaks": [
+    [
+     88.6,
+     48.6,
+     30
+    ],
+    [
+     90.2,
+     49.3,
+     26
+    ],
+    [
+     90.4,
+     47.2,
+     26
+    ],
+    [
+     92.3,
+     47.4,
+     22
+    ],
+    [
+     93.6,
+     48.9,
+     20
+    ],
+    [
+     96.5,
+     47.6,
+     22
+    ],
+    [
+     98.6,
+     46.9,
+     20
+    ],
+    [
+     100.2,
+     50.6,
+     22
+    ],
+    [
+     107.8,
+     48.9,
+     18
+    ]
+   ],
+   "route": [
+    [
+     87.9,
+     49.0
+    ],
+    [
+     91,
+     47.9
+    ],
+    [
+     94.5,
+     46.6
+    ],
+    [
+     98.5,
+     45.7
+    ],
+    [
+     102.5,
+     45.8
+    ],
+    [
+     105,
+     46.9
+    ],
+    [
+     106.9,
+     47.9
+    ]
+   ],
+   "trek": {
+    "cue": 0,
+    "delay": 0,
+    "dur": 1,
+    "hops": 14,
+    "hop_px": 90
+   },
+   "places": [
+    {
+     "at": [
+      87.9,
+      49.0
+     ],
+     "text": "Tee",
+     "dx": 30,
+     "dy": 60,
+     "size": 56
+    },
+    {
+     "at": [
+      106.9,
+      47.9
+     ],
+     "text": "Hole",
+     "dx": 60,
+     "dy": 60,
+     "size": 56
+    }
+   ],
+   "ball": 40
+  },
+  "t": 0.86,
+  "y": 260,
+  "lines": [
+   {
+    "text": "ONE GOLF HOLE",
+    "color": "white",
+    "size": 150
+   },
+   {
+    "text": "1,250 MILES",
+    "color": "accent",
+    "size": 200
+   }
+  ],
+  "chip": "Golf facts that sound fake",
+  "chip_y": 1690
+ }
+}

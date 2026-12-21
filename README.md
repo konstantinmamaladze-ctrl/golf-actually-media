@@ -124,3 +124,13 @@ distance bracket, `labels` take `"hold"` (seconds) and `"red": true`, `"tally": 
 ## `cliff` backdrop: a tee on top of a mountain
 
 Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `labels` in screen pixels (`px`). See `specs/2026-12-19-b.json`.
+
+## `map` and `cut` backdrops, boulder props (2026-12-21)
+
+- `map`: raised-relief map of a real country (`mongolia`, `australia`, `england` in `tool/outlines.json`, Natural Earth public domain) with a ball
+  hopping along a real `route` ([lon, lat] points): `view` {center, ppd, screen}, `trek` {cue, delay, dur, hops, hop_px}, `pins`, `places`, `stats`
+  (live counters, `with_trek`), `follow` (dog | jeep), `critters` (sheep, dog, crow with `"carry": true`). See `specs/2026-12-21-b.json`.
+- `cut`: `{"kind": "cut", "parts": [{"bg": {...}}, {"cue": 2, "delay": -0.1, "bg": {...}}]}` switches backdrops inside one scene
+  (wide shot -> close-up; crisper than a big `zoom`). See `specs/2026-12-21-a.json`.
+- `replay` extras: hole `"cacti": true` (desert), `"boulder": {"at", "r", "moves": [{"cue", "delay", "dur", "by"}]}`, people `"push": true`,
+  `"reveal": {"at": [x, y, rx, ry], "cue"}` (glowing outline), `"club"` (iron resting on the ground), `"flag_h"` (flag height factor), `"cup_px"`.

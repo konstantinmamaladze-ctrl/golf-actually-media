@@ -1,0 +1,1768 @@
+{
+ "filename": "Fans moved a 1-ton boulder for Tiger",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 25,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "A dozen fans once moved a one-ton boulder for Tiger Woods. And it was totally legal.",
+    "Three rulings that sound fake."
+   ],
+   "top": "FANS MOVED THIS ROCK",
+   "punch": "FOR TIGER.",
+   "sub": "3 rulings that sound fake.",
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 7,
+    "flag_h": 0.5,
+    "far": 130,
+    "seed": 9,
+    "markers": false,
+    "rough": [
+     214,
+     178,
+     128
+    ],
+    "hole": {
+     "length": 120,
+     "par": 5,
+     "tee": false,
+     "cacti": true,
+     "green": [
+      2,
+      120
+     ],
+     "green_r": 12,
+     "fairway_width": 12,
+     "route": [
+      [
+       18,
+       0
+      ],
+      [
+       10,
+       70
+      ],
+      [
+       2,
+       120
+      ]
+     ],
+     "bunkers": [
+      [
+       -13,
+       112,
+       5,
+       3
+      ]
+     ]
+    },
+    "flag": [
+     2,
+     122
+    ],
+    "camera": {
+     "tee_x": 600,
+     "far_x": 500
+    },
+    "boulder": {
+     "at": [
+      0,
+      13.2
+     ],
+     "r": 1.95,
+     "moves": [
+      {
+       "cue": 0,
+       "delay": 0.6,
+       "dur": 0.8,
+       "by": [
+        2.2,
+        0.1
+       ]
+      },
+      {
+       "cue": 0,
+       "delay": 2.0,
+       "dur": 0.9,
+       "by": [
+        4.4,
+        0.4
+       ]
+      }
+     ]
+    },
+    "people": [
+     {
+      "at": [
+       -2.5,
+       13.4
+      ],
+      "k": 0,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -3.1,
+       14.7
+      ],
+      "k": 1,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -3.8,
+       12.6
+      ],
+      "k": 2,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -4.5,
+       14.1
+      ],
+      "k": 3,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -2.1,
+       15.8
+      ],
+      "k": 4,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -1.0,
+       16.4
+      ],
+      "k": 5,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       0.1,
+       16.7
+      ],
+      "k": 6,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       1.2,
+       16.3
+      ],
+      "k": 7,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -5.3,
+       15.4
+      ],
+      "k": 8,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -3.5,
+       16.6
+      ],
+      "k": 9,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       2.3,
+       15.7
+      ],
+      "k": 10,
+      "size": 4.4,
+      "push": true
+     },
+     {
+      "at": [
+       -5.9,
+       13.3
+      ],
+      "k": 11,
+      "size": 4.4,
+      "push": true
+     }
+    ],
+    "shots": [
+     {
+      "from": [
+       -0.4,
+       7.2
+      ],
+      "to": [
+       -0.4,
+       7.21
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": -9,
+      "dur": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "PHOENIX OPEN, 1999",
+   "headline": [
+    "A 1-ton boulder?",
+    "*JUST MOVE IT*."
+   ],
+   "lines": [
+    "Phoenix, nineteen ninety-nine. Tiger's drive on thirteen stops right behind a one-ton boulder.",
+    "He asks to move it. The official says, you can have all the help you want. If a rock is loose, size doesn't matter.",
+    "So about a dozen fans roll it out of the way.",
+    "Tiger finds a greenside bunker, blasts out to three feet, and makes birdie."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "lat": 44,
+       "seed": 4,
+       "markers": false,
+       "rough": [
+        214,
+        178,
+        128
+       ],
+       "hole": {
+        "length": 540,
+        "par": 5,
+        "cacti": true,
+        "green": [
+         14,
+         540
+        ],
+        "green_r": 16,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          260
+         ],
+         [
+          14,
+          540
+         ]
+        ],
+        "fairway_width": 40,
+        "bunkers": [
+         [
+          -8,
+          524,
+          8,
+          6
+         ]
+        ],
+        "label": "TPC Scottsdale, 13th hole · par 5 · 1999"
+       },
+       "boulder": {
+        "at": [
+         -42,
+         306
+        ],
+        "r": 7
+       },
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          -42,
+          296
+         ],
+         "height": 36,
+         "curve": 6,
+         "cue": 0,
+         "delay": 1.7,
+         "dur": 2.3
+        },
+        {
+         "from": [
+          -42,
+          296
+         ],
+         "to": [
+          -43,
+          290
+         ],
+         "type": "roll",
+         "cue": 0,
+         "delay": 4.0,
+         "dur": 0.4
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          -42,
+          306
+         ],
+         "text": "1-ton boulder",
+         "dx": 130,
+         "dy": -90,
+         "cue": 0,
+         "delay": 4.2,
+         "size": 42
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": -0.05,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "lat": 7,
+       "flag_h": 0.5,
+       "far": 130,
+       "seed": 9,
+       "markers": false,
+       "rough": [
+        214,
+        178,
+        128
+       ],
+       "hole": {
+        "length": 120,
+        "par": 5,
+        "tee": false,
+        "cacti": true,
+        "green": [
+         2,
+         120
+        ],
+        "green_r": 12,
+        "fairway_width": 12,
+        "route": [
+         [
+          18,
+          0
+         ],
+         [
+          10,
+          70
+         ],
+         [
+          2,
+          120
+         ]
+        ],
+        "bunkers": [
+         [
+          -13,
+          112,
+          5,
+          3
+         ]
+        ]
+       },
+       "flag": [
+        2,
+        122
+       ],
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "boulder": {
+        "at": [
+         0,
+         13.2
+        ],
+        "r": 1.95,
+        "moves": [
+         {
+          "cue": 2,
+          "delay": 0.3,
+          "dur": 0.8,
+          "by": [
+           2.2,
+           0.1
+          ]
+         },
+         {
+          "cue": 2,
+          "delay": 1.35,
+          "dur": 0.9,
+          "by": [
+           4.4,
+           0.4
+          ]
+         }
+        ]
+       },
+       "people": [
+        {
+         "at": [
+          -2.5,
+          13.4
+         ],
+         "k": 0,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -3.1,
+          14.7
+         ],
+         "k": 1,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -3.8,
+          12.6
+         ],
+         "k": 2,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -4.5,
+          14.1
+         ],
+         "k": 3,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -2.1,
+          15.8
+         ],
+         "k": 4,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -1.0,
+          16.4
+         ],
+         "k": 5,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          0.1,
+          16.7
+         ],
+         "k": 6,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          1.2,
+          16.3
+         ],
+         "k": 7,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -5.3,
+          15.4
+         ],
+         "k": 8,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -3.5,
+          16.6
+         ],
+         "k": 9,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          2.3,
+          15.7
+         ],
+         "k": 10,
+         "size": 4.4,
+         "push": true
+        },
+        {
+         "at": [
+          -5.9,
+          13.3
+         ],
+         "k": 11,
+         "size": 4.4,
+         "push": true
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          -0.4,
+          7.2
+         ],
+         "to": [
+          -0.4,
+          7.21
+         ],
+         "type": "roll",
+         "cue": 0,
+         "delay": -9,
+         "dur": 0.1
+        },
+        {
+         "from": [
+          -0.4,
+          7.2
+         ],
+         "to": [
+          -13,
+          112
+         ],
+         "height": 13,
+         "cue": 3,
+         "delay": -0.2,
+         "dur": 1.15
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          0,
+          13.2
+         ],
+         "text": "“All the help you want.”",
+         "dx": 170,
+         "dy": -370,
+         "cue": 1,
+         "delay": 2.4,
+         "hold": 3.0,
+         "size": 42
+        },
+        {
+         "at": [
+          0,
+          13.2
+         ],
+         "text": "Loose rock = movable",
+         "dx": 170,
+         "dy": -370,
+         "cue": 1,
+         "delay": 5.5,
+         "hold": 2.6,
+         "size": 42
+        }
+       ]
+      }
+     },
+     {
+      "cue": 3,
+      "delay": 0.95,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "lat": 14,
+       "far": 60,
+       "seed": 4,
+       "markers": false,
+       "rough": [
+        214,
+        178,
+        128
+       ],
+       "hole": {
+        "length": 36,
+        "par": 5,
+        "tee": false,
+        "cacti": true,
+        "green": [
+         2,
+         36
+        ],
+        "green_r": 13,
+        "fairway_width": 26,
+        "bunkers": [
+         [
+          -13,
+          24,
+          6,
+          4
+         ]
+        ],
+        "label": "TPC Scottsdale, 13th hole · par 5 · 1999"
+       },
+       "flag": [
+        4,
+        38
+       ],
+       "finish": "hole",
+       "result": "BIRDIE!",
+       "no_tee_ball": true,
+       "shots": [
+        {
+         "from": [
+          -13,
+          24
+         ],
+         "to": [
+          2.6,
+          36.8
+         ],
+         "height": 7,
+         "cue": 3,
+         "delay": 1.4,
+         "dur": 0.8
+        },
+        {
+         "from": [
+          2.6,
+          36.8
+         ],
+         "to": [
+          3.2,
+          37.4
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 2.2,
+         "dur": 0.25
+        },
+        {
+         "from": [
+          3.2,
+          37.4
+         ],
+         "to": [
+          4,
+          38
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 2.95,
+         "dur": 0.45
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          3.2,
+          37.4
+         ],
+         "text": "3 ft",
+         "dx": -70,
+         "dy": 40,
+         "cue": 3,
+         "delay": 2.3,
+         "hold": 0.8,
+         "size": 40
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "PHOENIX OPEN, 2019",
+   "headline": [
+    "The ball moved",
+    "*BY ITSELF*. PENALTY."
+   ],
+   "lines": [
+    "Same event, twenty nineteen. Rickie Fowler leads by five. His pitch runs through the green, into the water. Penalty.",
+    "He drops, and walks up to look at the green. Behind his back, the ball rolls into the water by itself. Another penalty.",
+    "Triple bogey. He still won by two.",
+    "In twenty twenty-three, the rule changed. Now you put the ball back, for free."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "lat": 15,
+       "far": 104,
+       "seed": 7,
+       "markers": false,
+       "hole": {
+        "length": 60,
+        "par": 4,
+        "tee": false,
+        "green": [
+         0,
+         60
+        ],
+        "green_r": 13,
+        "fairway_width": 24,
+        "trees": false,
+        "water": [
+         [
+          -4,
+          93,
+          34,
+          13
+         ]
+        ],
+        "bunkers": [
+         [
+          15,
+          55,
+          4,
+          4
+         ]
+        ],
+        "label": "TPC Scottsdale, 11th hole · 483-yd par 4 · 2019"
+       },
+       "camera": {
+        "tee_x": 600,
+        "far_x": 520
+       },
+       "flag": [
+        0,
+        61
+       ],
+       "shots": [
+        {
+         "from": [
+          3,
+          28
+         ],
+         "to": [
+          1,
+          57
+         ],
+         "height": 7,
+         "cue": 0,
+         "delay": 3.9,
+         "dur": 1.0,
+         "tag": "33 yards"
+        },
+        {
+         "from": [
+          1,
+          57
+         ],
+         "to": [
+          -4,
+          86
+         ],
+         "type": "roll",
+         "cue": 0,
+         "delay": 4.9,
+         "dur": 1.4,
+         "splash": true
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          -4,
+          86
+         ],
+         "text": "Penalty #1",
+         "dx": 0,
+         "dy": 150,
+         "cue": 0,
+         "delay": 5.9,
+         "size": 52
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": -0.05,
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "lat": 6.5,
+       "far": 46,
+       "seed": 7,
+       "markers": false,
+       "flag_h": 0.55,
+       "hole": {
+        "length": 10,
+        "par": 4,
+        "tee": false,
+        "green": [
+         0,
+         10
+        ],
+        "green_r": 13,
+        "fairway_width": 1,
+        "trees": false,
+        "water": [
+         [
+          -2,
+          41,
+          26,
+          13
+         ]
+        ],
+        "label": "TPC Scottsdale, 11th hole · 483-yd par 4 · 2019"
+       },
+       "camera": {
+        "tee_x": 560,
+        "far_x": 560
+       },
+       "flag": [
+        -3.5,
+        11
+       ],
+       "no_tee_ball": true,
+       "people": [
+        {
+         "at": [
+          6.2,
+          24.5
+         ],
+         "k": 3,
+         "size": 3.4,
+         "run": {
+          "cue": 1,
+          "delay": 0.9,
+          "to": [
+           -1,
+           14
+          ],
+          "dur": 2.0
+         }
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          4.2,
+          23.8
+         ],
+         "to": [
+          4.2,
+          23.85
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 0.3,
+         "dur": 0.1,
+         "tag": "Dropped here"
+        },
+        {
+         "from": [
+          4.2,
+          23.85
+         ],
+         "to": [
+          3.2,
+          32
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 3.1,
+         "dur": 1.5,
+         "splash": true,
+         "tag": "By itself!"
+        },
+        {
+         "from": [
+          5,
+          23.8
+         ],
+         "to": [
+          0.3,
+          15.2
+         ],
+         "height": 3,
+         "cue": 2,
+         "delay": -0.7,
+         "dur": 0.7,
+         "fresh": true
+        },
+        {
+         "from": [
+          0.3,
+          15.2
+         ],
+         "to": [
+          -3.5,
+          11
+         ],
+         "type": "roll",
+         "cue": 2,
+         "delay": 0.4,
+         "dur": 0.9,
+         "tag": "17 ft"
+        }
+       ],
+       "finish": "hole",
+       "result": "TRIPLE BOGEY 7 · WON BY 2",
+       "labels": [
+        {
+         "at": [
+          3.2,
+          32
+         ],
+         "text": "Penalty #2",
+         "dx": 0,
+         "dy": 190,
+         "cue": 1,
+         "delay": 4.7,
+         "hold": 2.0,
+         "size": 52
+        },
+        {
+         "at": [
+          0,
+          3
+         ],
+         "text": "2023 rule: put it back, free",
+         "dx": 0,
+         "dy": -110,
+         "cue": 3,
+         "delay": 0.9,
+         "size": 50
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "PGA CHAMPIONSHIP, 2010",
+   "headline": [
+    "That dirt was",
+    "*A BUNKER*."
+   ],
+   "lines": [
+    "Whistling Straits, twenty ten. Dustin Johnson leads by one on the last hole. His drive lands on trampled dirt, in the middle of the crowd.",
+    "He rests his club on the ground. But officially, that dirt is a bunker. Two-stroke penalty.",
+    "His five becomes a seven, and he misses the playoff."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "sunset",
+       "lat": 44,
+       "seed": 11,
+       "markers": false,
+       "rough": [
+        150,
+        150,
+        84
+       ],
+       "hole": {
+        "length": 500,
+        "par": 4,
+        "trees": false,
+        "green": [
+         -6,
+         500
+        ],
+        "green_r": 17,
+        "fairway_width": 40,
+        "bunkers": [
+         [
+          -34,
+          240,
+          6,
+          9
+         ],
+         [
+          -30,
+          330,
+          5,
+          8
+         ],
+         [
+          30,
+          190,
+          5,
+          7
+         ],
+         [
+          33,
+          400,
+          6,
+          8
+         ],
+         [
+          46,
+          287,
+          6,
+          6
+         ],
+         [
+          56,
+          240,
+          5,
+          6
+         ],
+         [
+          -40,
+          420,
+          6,
+          7
+         ]
+        ],
+        "label": "Whistling Straits, 18th hole · par 4 · 2010"
+       },
+       "people": [
+        {
+         "at": [
+          37,
+          276
+         ],
+         "k": 0,
+         "size": 9
+        },
+        {
+         "at": [
+          51,
+          302
+         ],
+         "k": 2,
+         "size": 9
+        },
+        {
+         "at": [
+          58,
+          285
+         ],
+         "k": 3,
+         "size": 9
+        },
+        {
+         "at": [
+          43,
+          298
+         ],
+         "k": 4,
+         "size": 9
+        },
+        {
+         "at": [
+          57,
+          294
+         ],
+         "k": 6,
+         "size": 9
+        },
+        {
+         "at": [
+          42,
+          277
+         ],
+         "k": 7,
+         "size": 9
+        },
+        {
+         "at": [
+          56,
+          303
+         ],
+         "k": 9,
+         "size": 9
+        },
+        {
+         "at": [
+          41,
+          286
+         ],
+         "k": 10,
+         "size": 9
+        },
+        {
+         "at": [
+          48,
+          299
+         ],
+         "k": 11,
+         "size": 9
+        },
+        {
+         "at": [
+          55,
+          282
+         ],
+         "k": 12,
+         "size": 9
+        },
+        {
+         "at": [
+          40,
+          295
+         ],
+         "k": 13,
+         "size": 9
+        },
+        {
+         "at": [
+          47,
+          278
+         ],
+         "k": 14,
+         "size": 9
+        },
+        {
+         "at": [
+          54,
+          291
+         ],
+         "k": 15,
+         "size": 9
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          46,
+          287
+         ],
+         "height": 36,
+         "curve": -5,
+         "cue": 0,
+         "delay": 3.6,
+         "dur": 2.0
+        }
+       ],
+       "zoom": [
+        {
+         "cue": 0,
+         "delay": 4.9,
+         "at": [
+          46,
+          287
+         ],
+         "scale": 2.3,
+         "dur": 0.9,
+         "screen": [
+          600,
+          1300
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": -0.9,
+      "bg": {
+       "kind": "replay",
+       "tod": "sunset",
+       "lat": 10,
+       "far": 130,
+       "seed": 11,
+       "markers": false,
+       "rough": [
+        150,
+        150,
+        84
+       ],
+       "flag_h": 0.35,
+       "hole": {
+        "length": 120,
+        "par": 4,
+        "tee": false,
+        "trees": false,
+        "green": [
+         -16,
+         120
+        ],
+        "green_r": 8,
+        "fairway_width": 10,
+        "route": [
+         [
+          -22,
+          0
+         ],
+         [
+          -16,
+          120
+         ]
+        ],
+        "bunkers": [
+         [
+          0,
+          11,
+          4.4,
+          3.6
+         ]
+        ]
+       },
+       "camera": {
+        "tee_x": 560,
+        "far_x": 560
+       },
+       "people": [
+        {
+         "at": [
+          -6,
+          13
+         ],
+         "k": 0,
+         "size": 4.4
+        },
+        {
+         "at": [
+          -5,
+          15.5
+         ],
+         "k": 1,
+         "size": 4.4
+        },
+        {
+         "at": [
+          -3.4,
+          17
+         ],
+         "k": 2,
+         "size": 4.4
+        },
+        {
+         "at": [
+          -1.5,
+          18
+         ],
+         "k": 3,
+         "size": 4.4
+        },
+        {
+         "at": [
+          0.8,
+          18.2
+         ],
+         "k": 4,
+         "size": 4.4
+        },
+        {
+         "at": [
+          2.8,
+          17.4
+         ],
+         "k": 5,
+         "size": 4.4
+        },
+        {
+         "at": [
+          4.6,
+          16
+         ],
+         "k": 6,
+         "size": 4.4
+        },
+        {
+         "at": [
+          5.8,
+          13.6
+         ],
+         "k": 7,
+         "size": 4.4
+        },
+        {
+         "at": [
+          6.6,
+          11
+         ],
+         "k": 8,
+         "size": 4.4
+        },
+        {
+         "at": [
+          -6.8,
+          10.4
+         ],
+         "k": 9,
+         "size": 4.4
+        },
+        {
+         "at": [
+          -7.6,
+          15
+         ],
+         "k": 10,
+         "size": 4.4
+        },
+        {
+         "at": [
+          7.4,
+          15.6
+         ],
+         "k": 11,
+         "size": 4.4
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          0.5,
+          10
+         ],
+         "to": [
+          0.5,
+          10.01
+         ],
+         "type": "roll",
+         "cue": 0,
+         "delay": -9,
+         "dur": 0.1
+        }
+       ],
+       "club": {
+        "at": [
+         -0.35,
+         9.9
+        ],
+        "cue": 1,
+        "delay": 0.1,
+        "size": 3.6
+       },
+       "reveal": {
+        "at": [
+         0,
+         11,
+         4.7,
+         3.9
+        ],
+        "cue": 1,
+        "delay": 1.9
+       },
+       "labels": [
+        {
+         "at": [
+          0,
+          8
+         ],
+         "text": "Trampled dirt?",
+         "dx": 0,
+         "dy": 110,
+         "cue": 1,
+         "delay": -0.7,
+         "hold": 2.6,
+         "size": 46
+        },
+        {
+         "at": [
+          0,
+          8
+         ],
+         "text": "Officially a bunker",
+         "dx": 0,
+         "dy": 110,
+         "cue": 1,
+         "delay": 2.0,
+         "size": 50
+        },
+        {
+         "at": [
+          0,
+          8
+         ],
+         "text": "+2 STROKES",
+         "dx": 0,
+         "dy": 200,
+         "cue": 1,
+         "delay": 3.8,
+         "size": 58
+        }
+       ]
+      }
+     },
+     {
+      "cue": 2,
+      "delay": -0.1,
+      "bg": {
+       "kind": "replay",
+       "tod": "sunset",
+       "lat": 44,
+       "seed": 11,
+       "markers": false,
+       "rough": [
+        150,
+        150,
+        84
+       ],
+       "far": 290,
+       "hole": {
+        "length": 230,
+        "par": 4,
+        "tee": false,
+        "trees": false,
+        "green": [
+         -6,
+         230
+        ],
+        "green_r": 17,
+        "fairway_width": 40,
+        "route": [
+         [
+          -40,
+          0
+         ],
+         [
+          -26,
+          100
+         ],
+         [
+          -6,
+          230
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          -6,
+          7,
+          6
+         ],
+         [
+          33,
+          130,
+          6,
+          8
+         ],
+         [
+          -46,
+          150,
+          6,
+          7
+         ]
+        ],
+        "label": "Whistling Straits, 18th hole · par 4 · 2010"
+       },
+       "camera": {
+        "tee_x": 720,
+        "far_x": 500
+       },
+       "flag": [
+        -4,
+        231
+       ],
+       "shots": [
+        {
+         "from": [
+          20,
+          -6
+         ],
+         "to": [
+          -34,
+          226
+         ],
+         "height": 26,
+         "curve": -4,
+         "cue": 2,
+         "delay": 0.0,
+         "dur": 0.85,
+         "tag": "4-iron, 230 yards",
+         "tag_dx": 210,
+         "tag_dy": 60
+        },
+        {
+         "from": [
+          -34,
+          226
+         ],
+         "to": [
+          -8,
+          228
+         ],
+         "height": 8,
+         "cue": 2,
+         "delay": 0.9,
+         "dur": 0.45
+        },
+        {
+         "from": [
+          -8,
+          228
+         ],
+         "to": [
+          -2.5,
+          232.6
+         ],
+         "type": "roll",
+         "cue": 2,
+         "delay": 1.4,
+         "dur": 0.4
+        }
+       ],
+       "result": "5 + 2 = 7 · NO PLAYOFF"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Boulder, runaway ball, or secret bunker? Which ruling is the craziest?",
+    "And send this to the friend who argues every rule."
+   ],
+   "headline": [
+    "Which ruling",
+    "is the *CRAZIEST*?"
+   ],
+   "chip": "BOULDER, BALL OR BUNKER?",
+   "notes": [
+    "Send this to the friend",
+    "*who argues every rule.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "replay",
+   "tod": "day",
+   "lat": 7,
+   "flag_h": 0.5,
+   "far": 130,
+   "seed": 9,
+   "markers": false,
+   "rough": [
+    214,
+    178,
+    128
+   ],
+   "hole": {
+    "length": 120,
+    "par": 5,
+    "tee": false,
+    "cacti": true,
+    "green": [
+     2,
+     120
+    ],
+    "green_r": 12,
+    "fairway_width": 12,
+    "route": [
+     [
+      18,
+      0
+     ],
+     [
+      10,
+      70
+     ],
+     [
+      2,
+      120
+     ]
+    ],
+    "bunkers": [
+     [
+      -13,
+      112,
+      5,
+      3
+     ]
+    ]
+   },
+   "flag": [
+    2,
+    122
+   ],
+   "camera": {
+    "tee_x": 600,
+    "far_x": 500
+   },
+   "boulder": {
+    "at": [
+     0,
+     13.2
+    ],
+    "r": 1.95,
+    "moves": []
+   },
+   "people": [
+    {
+     "at": [
+      -2.5,
+      13.4
+     ],
+     "k": 0,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -3.1,
+      14.7
+     ],
+     "k": 1,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -3.8,
+      12.6
+     ],
+     "k": 2,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -4.5,
+      14.1
+     ],
+     "k": 3,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -2.1,
+      15.8
+     ],
+     "k": 4,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -1.0,
+      16.4
+     ],
+     "k": 5,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      0.1,
+      16.7
+     ],
+     "k": 6,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      1.2,
+      16.3
+     ],
+     "k": 7,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -5.3,
+      15.4
+     ],
+     "k": 8,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -3.5,
+      16.6
+     ],
+     "k": 9,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      2.3,
+      15.7
+     ],
+     "k": 10,
+     "size": 4.4,
+     "push": true
+    },
+    {
+     "at": [
+      -5.9,
+      13.3
+     ],
+     "k": 11,
+     "size": 4.4,
+     "push": true
+    }
+   ],
+   "shots": [
+    {
+     "from": [
+      -0.4,
+      7.2
+     ],
+     "to": [
+      -0.4,
+      7.21
+     ],
+     "type": "roll",
+     "cue": 0,
+     "delay": -9,
+     "dur": 0.1
+    }
+   ]
+  },
+  "t": 1.0,
+  "y": 260,
+  "lines": [
+   {
+    "text": "1-TON BOULDER.",
+    "color": "white",
+    "size": 140
+   },
+   {
+    "text": "LEGAL?!",
+    "color": "accent",
+    "size": 220
+   }
+  ],
+  "chip": "Golf rulings that sound fake",
+  "chip_y": 1690
+ }
+}

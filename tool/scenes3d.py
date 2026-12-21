@@ -409,6 +409,10 @@ def make_bg(spec, dur, idx, cues=None):
         return make_putt(spec, dur, cues)
     if kind == "cliff":
         return make_cliff(spec, dur, cues)
+    if kind == "map":
+        return make_map(spec, dur, cues)
+    if kind == "cut":
+        return make_cut(spec, dur, idx, cues)
     if kind == "moon":
         return make_moon(dur, ball=spec.get("ball", True))
     if kind == "hole":
@@ -603,7 +607,7 @@ _SHIRTS = [(226, 92, 70), (70, 120, 200), (240, 200, 80), (245, 245, 240), (120,
 def _person(d, x, y, s, k=0, sit=False, cup=False):
     """a faceless spectator, s = standing height in px, feet at (x, y)"""
     shirt = _SHIRTS[k % len(_SHIRTS)]; skin = [(236, 190, 150), (150, 102, 70), (205, 150, 110)][k % 3]
-    d.ellipse([x - 0.28 * s, y - 0.06 * s, x + 0.34 * s, y + 0.06 * s], fill=(20, 60, 25, 255))
+    d.ellipse([x - 0.28 * s, y - 0.06 * s, x + 0.34 * s, y + 0.06 * s], fill=(52, 54, 32, 255))
     if sit:                                                # folding chair
         for lx in (-0.22, 0.24):
             d.line([(x + lx * s, y), (x - lx * 0.6 * s, y - 0.34 * s)], fill=(50, 54, 62, 255), width=max(2, int(s * 0.04)))
@@ -675,6 +679,37 @@ def _animal(img, x, y, s, kind, face, t, ph, graze=True):
         lay = lay.transpose(Image.FLIP_LEFT_RIGHT)
         cx = lay.width - cx
     _paste(img, lay, int(x - cx), int(y - g))
+
+
+def _saguaro(d, x, y, s, k=0.5):
+    """saguaro cactus, s = height in px"""
+    w = 0.13 * s; c, l = (66, 104, 62, 255), (104, 146, 84, 255)
+    d.ellipse([x - 0.3 * s, y - 0.05 * s, x + 0.45 * s, y + 0.05 * s], fill=(150, 112, 74, 255))
+    for side, h0, h1 in ((-1, 0.38 + 0.1 * k, 0.72), (1, 0.5 - 0.1 * k, 0.84)):
+        ax = x + side * 0.3 * s
+        d.line([(x, y - h0 * s), (ax, y - h0 * s)], fill=c, width=max(2, int(w * 0.9)))
+        d.rounded_rectangle([ax - w * 0.45, y - h1 * s, ax + w * 0.45, y - h0 * s + w * 0.4], radius=max(1, int(w * 0.4)), fill=c)
+    d.rounded_rectangle([x - w * 0.6, y - s, x + w * 0.6, y], radius=max(1, int(w * 0.55)), fill=c)
+    d.line([(x - w * 0.2, y - 0.95 * s), (x - w * 0.2, y - 0.03 * s)], fill=l, width=max(1, int(w * 0.25)))
+
+
+def _boulder(img, x, y, r, ang):
+    """a big desert rock resting on (x, y); r = half width in px, ang = how far it has been rolled (radians)"""
+    sh = soft_blob((r * 2.7, r * 0.6), (0, 0, 0), 120, 6); _paste(img, sh, int(x - sh.width / 2), int(y - sh.height / 2))
+    rg = random.Random(8); n = 13
+    rad = [1 + rg.uniform(-0.13, 0.10) for _ in range(n)]
+    c = r * 1.4; S = int(2 * c); lay = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    pt = lambda q, k: (c + math.cos(q + ang) * r * k, c + math.sin(q + ang) * r * k * 0.84)
+    out = [pt(2 * math.pi * i / n, rad[i]) for i in range(n)]
+    d.polygon(out, fill=(150, 104, 74, 255))
+    mid = [pt(2 * math.pi * i / n + 0.2, 0.55 * rad[(i * 5) % n]) for i in range(n)]
+    for i in range(n):                                     # facets lit from the upper left
+        a = 2 * math.pi * (i + 0.5) / n + ang; lit = 0.86 + 0.34 * math.cos(a + 2.2)
+        d.polygon([out[i], out[(i + 1) % n], mid[(i + 1) % n], mid[i]], fill=tuple(int(v * lit) for v in (188, 136, 100)) + (255,))
+    d.polygon(mid, fill=(204, 154, 116, 255))
+    for i in (1, 6, 9):
+        d.line([mid[i], pt(2 * math.pi * i / n + 0.5, 0.2)], fill=(134, 92, 66, 255), width=max(2, int(r * 0.05)))
+    _paste(img, lay, int(x - c), int(y - r * 0.80 - c))
 
 
 def _crater(d, P, x, y, r):
@@ -846,6 +881,9 @@ def _replay_base(key):
                for w_ in spec.get("hole", {}).get("water", [])):
             continue
         sx, sy = P(tx, ty)
+        if spec.get("hole", {}).get("cacti"):              # Sonoran desert: saguaros instead of trees
+            _saguaro(dr, sx, sy, max(7, 11 * P.scale(ty)), rng.random())
+            continue
         r = max(3, 7.5 * P.scale(ty))
         kk = min(1, max(0.0, ty) / (h["far"] * 2.5)) ** 1.5
         base_t = [min(255, int(v * 1.25)) for v in tod["trees"]]
@@ -1030,11 +1068,22 @@ def make_replay(spec, dur, cues=None):
         # standing / walking props, far to near: animals, golf carts, spectators
         pr_ = [(a_["at"][1], "a", a_) for a_ in spec.get("animals", [])] + [(c_[1], "c", c_) for c_ in spec.get("carts", [])] + \
               [(p_["at"][1], "p", p_) for p_ in spec.get("people", [])]
+        # boulder: {"at", "r": yards, "moves": [{"cue", "delay", "dur", "by": [dx, dy]}]}; people with "push": true shove it along
+        bo_ = spec.get("boulder"); bdx, bdy, heave = 0.0, 0.0, 0.0
+        if bo_:
+            for m_ in bo_.get("moves", []):
+                k_ = (t - cues[min(m_.get("cue", 0), len(cues) - 1)] - m_.get("delay", 0)) / m_.get("dur", 0.8)
+                heave = max(heave, 1.0 if -0.5 < k_ < 1 else 0.0); k_ = min(1.0, max(0.0, k_)); k_ = k_ * k_ * (3 - 2 * k_)
+                bdx += m_["by"][0] * k_; bdy += m_["by"][1] * k_
+            pr_.append((bo_["at"][1], "b", bo_))
         for _y, kd_, o_ in sorted(pr_, key=lambda m_: -m_[0]):
             if kd_ == "a":
                 wk_ = o_.get("walk", 0) * t
                 x_, y_ = P(o_["at"][0] + wk_, o_["at"][1]); ph_ = o_.get("ph", 0)
                 _animal(f, x_, y_, o_.get("size", 2.6) * P.scale(o_["at"][1]), o_.get("kind", "cow"), o_.get("face", 1), t, ph_, o_.get("graze", True))
+            elif kd_ == "b":
+                x_, y_ = P(o_["at"][0] + bdx, o_["at"][1] + bdy)
+                _boulder(f, x_, y_, o_["r"] * P.scale(o_["at"][1]), bdx / o_["r"]); d = ImageDraw.Draw(f)
             elif kd_ == "c":
                 x_, y_ = P(o_[0], o_[1]); _cart(d, x_, y_, o_[2] * P.scale(o_[1]))
             else:
@@ -1042,18 +1091,40 @@ def make_replay(spec, dur, cues=None):
                 if rn_:
                     k_ = (t - cues[min(rn_.get("cue", 0), len(cues) - 1)] - rn_.get("delay", 0)) / rn_.get("dur", 1.5)
                     k_ = min(1.0, max(0.0, k_)); q_ = [a_ + (b_ - a_) * k_ for a_, b_ in zip(q_, rn_["to"])]
+                if o_.get("push"):
+                    q_ = [q_[0] + bdx + heave * 0.25 * math.sin(t * 22 + o_.get("k", 0)), q_[1] + bdy]
                 x_, y_ = P(*q_)
                 if rn_ and 0 < k_ < 1:
                     y_ -= abs(math.sin(t * 16)) * 0.5 * P.scale(q_[1])
                 _person(d, x_, y_, o_.get("size", 3.2) * P.scale(o_["at"][1]), o_.get("k", 0), o_.get("sit", False), o_.get("cup", False))
+        # reveal: {"at": [x, y, rx, ry], "cue", "delay"}: glowing outline (e.g. a bunker nobody recognised)
+        rv = spec.get("reveal")
+        if rv:
+            k_ = (t - cues[min(rv.get("cue", 0), len(cues) - 1)] - rv.get("delay", 0)) / 0.4
+            if k_ > 0:
+                x0_, y0_, rx_, ry_ = rv["at"]; k_ = min(1.0, k_)
+                pts_ = [P(x0_ + rx_ * k_ * (1 + 0.08 * math.sin(3 * q * math.pi / 30)) * math.cos(q * math.pi / 30), y0_ + ry_ * k_ * math.sin(q * math.pi / 30)) for q in range(61)]
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+                ld.line(pts_, fill=(255, 60, 50, 200 + int(55 * math.sin(t * 8))), width=9, joint="curve")
+                f.alpha_composite(lay); d = ImageDraw.Draw(f)
+        # club: {"at": [x, y], "cue", "delay", "hold", "size": yards}: an iron resting on the ground behind the ball
+        cb_ = spec.get("club")
+        if cb_:
+            k_ = t - cues[min(cb_.get("cue", 0), len(cues) - 1)] - cb_.get("delay", 0)
+            if 0 <= k_ < cb_.get("hold", 99):
+                x_, y_ = P(*cb_["at"]); q = cb_.get("size", 3) * P.scale(cb_["at"][1]); y_ -= 0.5 * q * (1 - min(1.0, k_ / 0.35)) ** 2
+                d.line([(x_, y_ - 0.06 * q), (x_ - 0.42 * q, y_ - 1.0 * q)], fill=(214, 218, 224, 255), width=max(3, int(0.035 * q)))
+                d.line([(x_ - 0.32 * q, y_ - 0.78 * q), (x_ - 0.42 * q, y_ - 1.0 * q)], fill=(30, 30, 34, 255), width=max(5, int(0.06 * q)))
+                d.polygon([(x_ - 0.05 * q, y_ - 0.1 * q), (x_ + 0.2 * q, y_ - 0.2 * q), (x_ + 0.25 * q, y_), (x_ - 0.02 * q, y_ + 0.02 * q)], fill=(170, 176, 186, 255), outline=(90, 94, 102, 255))
         # flag
         fx, fy = P(flag[0], flag[1])
         sc = P.scale(flag[1])
-        hpx = max(26, 9 * sc * 1.8)
+        hpx = max(26, 9 * sc * 1.8) * spec.get("flag_h", 1.0)
         d.line([(fx, fy), (fx, fy - hpx)], fill=(250, 250, 250, 255), width=3)
         wv = math.sin(t * 6) * 0.15
         d.polygon([(fx, fy - hpx), (fx + hpx * (0.45 + wv * 0.2), fy - hpx * (0.86 + wv * 0.1)), (fx, fy - hpx * 0.72)], fill=(255, 70, 70, 255))
-        d.ellipse([fx - 4, fy - 2, fx + 4, fy + 2], fill=(15, 20, 15, 255))
+        cp_ = spec.get("cup_px", 4)                 # half width of the cup in px (bigger for close-ups)
+        d.ellipse([fx - cp_, fy - 0.45 * cp_, fx + cp_, fy + 0.45 * cp_], fill=(15, 20, 15, 255))
         pos, trail, moving, done_i = ball_state(t)
         if pos is None and not spec.get("no_tee_ball"):
             # ball waiting on the tee
@@ -1619,5 +1690,175 @@ def make_cliff(spec, dur, cues=None):
             _tag(f, r["text"], W / 2, r.get("y", 1765), size=52, fg=(12, 30, 18), bg=(222, 255, 90), alpha=min(1.0, (t - at(r)) / 0.3))
         if spec.get("label"):
             _tag(f, spec["label"], W / 2, 1850, size=38, bg=(10, 28, 16))
+        return f
+    return bg
+
+
+# ---------------------------------------------------------------- cut: switch between backdrops inside one scene
+def make_cut(spec, dur, idx, cues=None):
+    """{"kind": "cut", "parts": [{"bg": {...}}, {"cue": 2, "delay": -0.1, "bg": {...}}]} - quick crossfade at each cue"""
+    cues = cues or [0.0]
+    parts = [(-9.0 if i == 0 else cues[min(p.get("cue", 0), len(cues) - 1)] + p.get("delay", 0), make_bg(p["bg"], dur, idx, cues))
+             for i, p in enumerate(spec["parts"])]
+    def bg(t):
+        i = max(k for k, (t0, _) in enumerate(parts) if t >= t0)
+        f = parts[i][1](t); u = (t - parts[i][0]) / 0.25
+        return Image.blend(parts[i - 1][1](t), f, u) if i and u < 1 else f
+    return bg
+
+
+# ---------------------------------------------------------------- map: golf played across a whole country
+# Raised-relief map of a real country (outlines from Natural Earth, public domain, in outlines.json) with a ball hopping
+# along the real route. Coordinates are [lon, lat].
+@lru_cache(None)
+def _outlines():
+    import json as _j
+    return _j.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "outlines.json")))
+
+
+def _map_proj(spec):
+    v = spec["view"]; lon0, lat0 = v["center"]; k = v["ppd"]; cx, cy = v.get("screen", [540, 1230])
+    ky = k / math.cos(math.radians(lat0)) * v.get("tilt", 0.9)
+    return lambda lon, lat: (cx + (lon - lon0) * k, cy - (lat - lat0) * ky)
+
+
+@lru_cache(None)
+def _map_base(key):
+    import json as _j
+    spec = _j.loads(key); G = _map_proj(spec)
+    around = spec.get("around", [30, 96, 150])
+    img = vgrad(H, W, [(0, tuple(v * 0.55 for v in around)), (0.5, tuple(around)), (1, tuple(v * 0.62 for v in around))])
+    n = fbm(H, W, 4, octaves=6, base=7)
+    img = img * (0.92 + 0.16 * n)[..., None]
+    out = _np2img(np.dstack([img, np.full((H, W), 255.0)])); d = ImageDraw.Draw(out)
+    polys = [[G(*p) for p in r] for r in _outlines()[spec["country"]]]
+    th = spec.get("thickness", 34)
+    mask = Image.new("L", (W, H), 0); md = ImageDraw.Draw(mask)
+    for p in polys: md.polygon(p, fill=255)
+    m0 = np.asarray(mask, float) / 255
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    for p in polys: sd.polygon([(x + 16, y + th + 22) for x, y in p], fill=(0, 0, 0, 130))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); d = ImageDraw.Draw(out)
+    for k in range(th, 0, -2):                             # extruded edge
+        c = (124, 86, 54) if (k // 8) % 2 else (142, 100, 64)
+        for p in polys: d.polygon([(x, y + k) for x, y in p], fill=c + (255,))
+    grass, sand, hill = np.array([98, 164, 82.0]), np.array([206, 178, 118.0]), np.array([124, 150, 92.0])
+    yy, xx = np.mgrid[0:H, 0:W]
+    dry = np.clip((fbm(H, W, 15, octaves=4, base=4) - spec.get("green", 0.55)) * 5 + 0.5, 0, 1)[..., None]
+    if spec.get("dry_south"):                              # screen y where the desert starts
+        dry = np.clip(dry * 0.5 + (yy - spec["dry_south"]) / 160.0, 0, 1)[..., None] if dry.ndim == 2 else np.clip(dry * 0.5 + ((yy - spec["dry_south"]) / 160.0)[..., None], 0, 1)
+    rel = fbm(H, W, 31, octaves=7, base=9)
+    gx = np.gradient(rel, axis=1) + np.gradient(rel, axis=0)
+    land = (grass * (1 - dry) + sand * dry) * (0.9 + 0.2 * n)[..., None] * np.clip(1 - gx * 16, 0.72, 1.3)[..., None]
+    out.paste(_np2img(np.dstack([land, np.full((H, W), 255.0)])), (0, 0), mask); d = ImageDraw.Draw(out)
+    for p in polys: d.line(p + p[:1], fill=(236, 246, 214, 255), width=4, joint="curve")
+    for lon, lat, q in sorted(spec.get("peaks", []), key=lambda m: -m[1]):          # little mountains
+        x, y = G(lon, lat)
+        d.polygon([(x - q, y), (x, y - 1.25 * q), (x + q, y)], fill=(118, 108, 100, 255))
+        d.polygon([(x, y - 1.25 * q), (x + q, y), (x + 0.15 * q, y)], fill=(88, 80, 78, 255))
+        d.polygon([(x, y - 1.25 * q), (x - 0.36 * q, y - 0.8 * q), (x - 0.1 * q, y - 0.88 * q), (x + 0.1 * q, y - 0.72 * q), (x + 0.36 * q, y - 0.8 * q)], fill=(250, 250, 252, 255))
+    return out
+
+
+def _critter(img, x, y, s, kind, face=1, t=0.0, moving=True):
+    """dog, sheep, crow or jeep; s = body length in px, feet / wheels on (x, y)"""
+    lay = Image.new("RGBA", (int(s * 3), int(s * 2.4)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); c, g = s * 1.5, s * 1.9
+    R = lambda a, b, a2, b2: [c + a * s, g + b * s, c + a2 * s, g + b2 * s]
+    Q = lambda *p: [(c + a * s, g + b * s) for a, b in p]
+    d.ellipse(R(-0.6, -0.06, 0.65, 0.08), fill=(0, 0, 0, 90))
+    sw = 0.12 * math.sin(t * 16) if moving else 0.0; w = max(2, int(0.1 * s))
+    if kind == "jeep":
+        d.polygon(Q((-0.62, -0.5), (0.24, -0.5), (0.3, -0.42), (0.66, -0.38), (0.68, -0.14), (-0.62, -0.14)), fill=(92, 112, 74, 255))
+        d.polygon(Q((-0.58, -0.86), (0.1, -0.86), (0.26, -0.5), (-0.58, -0.5)), fill=(110, 130, 90, 255))
+        d.polygon(Q((-0.16, -0.8), (0.06, -0.8), (0.18, -0.52), (-0.16, -0.52)), fill=(186, 220, 236, 255)); d.rectangle(R(-0.5, -0.8, -0.22, -0.54), fill=(186, 220, 236, 255))
+        for wx in (-0.36, 0.42):
+            d.ellipse(R(wx - 0.17, -0.3, wx + 0.17, 0.04), fill=(26, 26, 28, 255)); d.ellipse(R(wx - 0.07, -0.2, wx + 0.07, -0.06), fill=(180, 184, 190, 255))
+    elif kind == "crow":
+        k, a = (24, 24, 30, 255), math.sin(t * 15)
+        d.polygon(Q((-0.35, -0.72), (-0.85, -0.62), (-0.8, -0.8)), fill=k); d.ellipse(R(-0.45, -0.95, 0.35, -0.6), fill=k); d.ellipse(R(0.2, -1.08, 0.5, -0.78), fill=k)
+        d.polygon(Q((0.46, -1.0), (0.78, -0.88), (0.46, -0.84)), fill=(70, 70, 76, 255)); d.ellipse(R(0.33, -1.0, 0.39, -0.94), fill=(250, 250, 250, 255))
+        d.polygon(Q((0.15, -0.82), (-0.3, -0.8), (-0.55, -0.85 - 0.75 * a)), fill=(48, 48, 58, 255))
+    else:
+        body = (244, 242, 234, 255) if kind == "sheep" else (176, 122, 70, 255); leg = (60, 54, 50, 255) if kind == "sheep" else (150, 100, 56, 255)
+        for lx, q in ((-0.34, sw), (-0.24, -sw), (0.24, -sw), (0.34, sw)):
+            d.line(Q((lx, -0.35), (lx + q, 0)), fill=leg, width=w)
+        if kind == "sheep":
+            for ex, ey, r in ((-0.32, -0.55, 0.24), (0, -0.66, 0.28), (0.28, -0.56, 0.24), (0, -0.46, 0.27), (-0.18, -0.42, 0.2), (0.18, -0.42, 0.2)):
+                d.ellipse(R(ex - r, ey - r, ex + r, ey + r), fill=body)
+            d.ellipse(R(0.42, -0.86, 0.78, -0.52), fill=(60, 54, 50, 255)); d.ellipse(R(0.62, -0.75, 0.68, -0.69), fill=(255, 255, 255, 255))
+        else:
+            d.line(Q((-0.42, -0.58), (-0.72, -0.86 + sw)), fill=body, width=w); d.rounded_rectangle(R(-0.46, -0.66, 0.42, -0.32), radius=int(0.15 * s), fill=body)
+            d.line(Q((0.34, -0.55), (0.52, -0.82)), fill=body, width=int(0.2 * s)); d.ellipse(R(0.36, -1.02, 0.72, -0.7), fill=body); d.rounded_rectangle(R(0.6, -0.9, 0.9, -0.74), radius=int(0.06 * s), fill=body)
+            d.ellipse(R(0.84, -0.9, 0.92, -0.82), fill=(20, 20, 20, 255)); d.polygon(Q((0.4, -0.98), (0.34, -0.7), (0.5, -0.86)), fill=(110, 72, 40, 255)); d.ellipse(R(0.58, -0.94, 0.64, -0.88), fill=(20, 20, 20, 255))
+    if face < 0: lay = lay.transpose(Image.FLIP_LEFT_RIGHT); c = lay.width - c
+    _paste(img, lay, int(x - c), int(y - g))
+
+
+def make_map(spec, dur, cues=None):
+    """{"kind": "map", "country", "view": {"center", "ppd", "screen"}, "route": [[lon, lat]...], "trek": {"cue", "delay", "dur", "hops",
+    "hop_px"}, "pins": 18 (flags spread along the route), "places": [{"at", "text", "dx", "dy", "cue"}], "stats": [{"text": "{:,} strokes",
+    "to", "with_trek" | "cue"/"delay"/"dur", "y"}], "follow": {"kind": "dog"|"jeep", "from": 0..1}, "critters": [{"kind", "at", "size", "cue", "carry"}]}"""
+    import json as _j
+    cues = cues or [0.0]; G = _map_proj(spec)
+    base = _map_base(_j.dumps({k: spec.get(k) for k in ("country", "view", "around", "thickness", "green", "dry_south", "peaks") if spec.get(k) is not None}, sort_keys=True))
+    at = lambda m: cues[min(m.get("cue", 0), len(cues) - 1)] + m.get("delay", 0)
+    pts = [G(*p) for p in spec["route"]]
+    seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts[:-1], pts[1:])]; tot = sum(seg)
+    def along(u):
+        dist = tot * min(1.0, max(0.0, u))
+        for (a, b), L in zip(zip(pts[:-1], pts[1:]), seg):
+            if dist <= L: return a[0] + (b[0] - a[0]) * dist / L, a[1] + (b[1] - a[1]) * dist / L
+            dist -= L
+        return pts[-1]
+    tr = spec["trek"]; t0, sd, hops, hp = at(tr), tr.get("dur", 4.0), tr.get("hops", 18), tr.get("hop_px", 60)
+    def ball(u):
+        x, y = along(u); return x, y - hp * math.sin(math.pi * ((u * hops) % 1.0)) if 0 < u < 1 else y
+    def bg(t):
+        f = base.copy(); d = ImageDraw.Draw(f)
+        u = min(1.0, max(0.0, (t - t0) / sd))
+        for i in range(0, int(tot / 13)):                  # dotted route
+            x, y = along(i * 13 / tot); d.ellipse([x - 3, y - 2, x + 3, y + 3], fill=(255, 255, 255, 150))
+        n = spec.get("pins", 1)
+        for i in range(n):
+            v = (i + 1) / n; x, y = along(v); q = 58 if i == n - 1 else 34; hit = u >= v - 1e-6
+            d.line([(x, y), (x, y - q)], fill=(250, 250, 250, 255), width=4)
+            d.polygon([(x, y - q), (x + 0.62 * q, y - 0.8 * q + 2 * math.sin(t * 6 + i)), (x, y - 0.6 * q)], fill=(222, 255, 90, 255) if hit else (255, 70, 70, 255))
+        if u > 0:                                          # tracer: every hop is an arc
+            m = max(2, int(hops * 14 * u)); tp = [ball(u * k / m) for k in range(m + 1)]
+            gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).line(tp, fill=(255, 214, 60, 150), width=14, joint="curve")
+            f.alpha_composite(gl.filter(ImageFilter.GaussianBlur(5))); d = ImageDraw.Draw(f); d.line(tp, fill=(255, 230, 120, 255), width=5, joint="curve")
+        for c in spec.get("critters", []):
+            tc = at(c); k = (t - tc) / c.get("dur", 1.0)
+            if k < 0 and c.get("carry"): continue
+            x, y = G(*c["at"])
+            if c.get("carry"):                             # crow swoops onto the ball and flies off with it
+                ex, ey = along(1.0) if u >= 1 else along(u)
+                x, y = (1200 - (1200 - ex) * min(1, k), 1000 + (ey + 30 - 1000) * min(1, k)) if k < 1 else (ex - 900 * (k - 1), ey + 30 - 420 * (k - 1))
+                _critter(f, x, y, c.get("size", 90), c["kind"], -1, t)
+            else:
+                _critter(f, x, y - (abs(math.sin(min(1, k) * math.pi)) * 46 if 0 < k < 1 else 0), c.get("size", 60), c["kind"], c.get("face", 1), t, False)
+        fo = spec.get("follow")
+        if fo and u >= fo.get("from", 0) and (u > 0 or fo.get("from", 0) == 0):
+            v = max(0.0, u - fo.get("gap", 0.07)); x, y = along(v); x2, _ = along(min(1, v + 0.01))
+            _critter(f, x, y + fo.get("dy", 34), fo.get("size", 70), fo["kind"], 1 if x2 >= x else -1, t, 0 < u < 1)
+        stolen = [at(c) + c.get("dur", 1.0) for c in spec.get("critters", []) if c.get("carry")]
+        x, y = ball(u)
+        if stolen and t >= stolen[0]:
+            k = t - stolen[0]; ex, ey = along(1.0); x, y = ex - 900 * k / spec["critters"][0].get("dur", 1.0) - 70, ey - 420 * k / spec["critters"][0].get("dur", 1.0) - 52
+        if x > -40:
+            gx_, gy_ = along(u)
+            if not (stolen and t >= stolen[0]): d = ImageDraw.Draw(f); d.ellipse([gx_ - 14, gy_ - 4, gx_ + 14, gy_ + 5], fill=(0, 0, 0, 90))
+            paste_ball(f, x, y - 8, spec.get("ball", 17), int(t * 30) if 0 < u < 1 else 0)
+        for m in spec.get("places", []):
+            if at(m) <= t < at(m) + m.get("hold", 99):
+                x, y = G(*m["at"]); _tag(f, m["text"], x + m.get("dx", 0), y + m.get("dy", 60), size=m.get("size", 36), alpha=min(1.0, (t - at(m)) / 0.25))
+        for i, m in enumerate(spec.get("stats", [])):
+            a0, ad = (t0, sd) if m.get("with_trek") else (at(m), m.get("dur", 1.2))
+            if t < (at(m) if "cue" in m else a0): continue
+            k = min(1.0, max(0.0, (t - a0) / ad)); v = int(round(m.get("from", 0) + (m["to"] - m.get("from", 0)) * k)) if "to" in m else 0
+            hot = m.get("hot", False)
+            _tag(f, m["text"].format(v), W / 2 + m.get("dx", 0), m.get("y", 1600 + 90 * i), size=m.get("size", 54), fg=(12, 30, 18) if hot else (255, 255, 255), bg=(222, 255, 90) if hot else (10, 28, 16),
+                 alpha=min(1.0, (t - (at(m) if "cue" in m else a0)) / 0.25 + 0.01))
+        if spec.get("label"): _tag(f, spec["label"], W / 2, 1850, size=38)
         return f
     return bg
