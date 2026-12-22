@@ -1,0 +1,1574 @@
+{
+ "filename": "He made birdie from a car park",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 26,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "This drive stopped under a parked car. He still won The Open.",
+    "Three famous escapes that sound fake."
+   ],
+   "top": "HIS DRIVE STOPPED",
+   "punch": "UNDER A CAR.",
+   "sub": "3 famous escapes that sound fake.",
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "lat": 11,
+    "far": 70,
+    "seed": 5,
+    "markers": false,
+    "rough": [
+     150,
+     150,
+     84
+    ],
+    "hole": {
+     "length": 40,
+     "par": 4,
+     "tee": false,
+     "trees": false,
+     "green": [
+      -300,
+      260
+     ],
+     "green_r": 1,
+     "fairway_width": 1,
+     "route": [
+      [
+       -300,
+       0
+      ],
+      [
+       -300,
+       260
+      ]
+     ]
+    },
+    "camera": {
+     "tee_x": 540,
+     "far_x": 540
+    },
+    "cars": [
+     [
+      -14.0,
+      9,
+      5.0,
+      0,
+      -1
+     ],
+     [
+      -7.0,
+      9,
+      5.0,
+      1,
+      -1
+     ],
+     [
+      0.0,
+      9,
+      5.0,
+      2,
+      -1
+     ],
+     [
+      7.0,
+      9,
+      5.0,
+      3,
+      -1
+     ],
+     [
+      14.0,
+      9,
+      5.0,
+      4,
+      -1
+     ],
+     [
+      -12.5,
+      15,
+      5.0,
+      5,
+      1
+     ],
+     [
+      -5.5,
+      15,
+      5.0,
+      0,
+      1
+     ],
+     [
+      1.5,
+      15,
+      5.0,
+      1,
+      1
+     ],
+     [
+      8.5,
+      15,
+      5.0,
+      2,
+      1
+     ],
+     [
+      15.5,
+      15,
+      5.0,
+      3,
+      1
+     ],
+     [
+      -14.0,
+      21,
+      5.0,
+      4,
+      -1
+     ],
+     [
+      -7.0,
+      21,
+      5.0,
+      5,
+      -1
+     ],
+     [
+      0.0,
+      21,
+      5.0,
+      0,
+      -1
+     ],
+     [
+      7.0,
+      21,
+      5.0,
+      1,
+      -1
+     ],
+     [
+      14.0,
+      21,
+      5.0,
+      2,
+      -1
+     ],
+     [
+      -12.5,
+      27,
+      5.0,
+      3,
+      1
+     ],
+     [
+      -5.5,
+      27,
+      5.0,
+      4,
+      1
+     ],
+     [
+      1.5,
+      27,
+      5.0,
+      5,
+      1
+     ],
+     [
+      8.5,
+      27,
+      5.0,
+      0,
+      1
+     ],
+     [
+      15.5,
+      27,
+      5.0,
+      1,
+      1
+     ]
+    ],
+    "no_tee_ball": true,
+    "shots": [
+     {
+      "from": [
+       -30,
+       150
+      ],
+      "to": [
+       -1.5,
+       13.2
+      ],
+      "height": 22,
+      "cue": 0,
+      "delay": 0.4,
+      "dur": 1.5
+     },
+     {
+      "from": [
+       -1.5,
+       13.2
+      ],
+      "to": [
+       -0.3,
+       15.0
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": 1.9,
+      "dur": 0.7
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       0,
+       12
+      ],
+      "text": "Under a parked car",
+      "dx": 0,
+      "dy": 120,
+      "cue": 0,
+      "delay": 2.6999999999999997,
+      "size": 46
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE OPEN, 1979",
+   "headline": [
+    "Birdie from",
+    "*A CAR PARK*."
+   ],
+   "lines": [
+    "Royal Lytham, nineteen seventy-nine, final round. Seve Ballesteros sends his drive on sixteen way right.",
+    "It stops under a car, in a temporary car park for the fans.",
+    "He gets a free drop, and pitches to about twenty feet.",
+    "He holes it for birdie, wins by three, and earns a nickname: the Car Park Champion."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "lat": 60,
+       "seed": 5,
+       "markers": false,
+       "rough": [
+        150,
+        150,
+        84
+       ],
+       "hole": {
+        "length": 360,
+        "par": 4,
+        "trees": false,
+        "green": [
+         -4,
+         360
+        ],
+        "green_r": 15,
+        "fairway_width": 36,
+        "bunkers": [
+         [
+          -26,
+          230,
+          6,
+          5
+         ],
+         [
+          24,
+          300,
+          6,
+          5
+         ],
+         [
+          -18,
+          340,
+          6,
+          4
+         ],
+         [
+          16,
+          350,
+          5,
+          4
+         ]
+        ],
+        "label": "Royal Lytham, 16th hole · 1979 Open"
+       },
+       "camera": {
+        "tee_x": 520,
+        "far_x": 300
+       },
+       "cars": [
+        [
+         66,
+         232,
+         5.0,
+         0,
+         -1
+        ],
+        [
+         75,
+         232,
+         5.0,
+         1,
+         -1
+        ],
+        [
+         84,
+         232,
+         5.0,
+         2,
+         -1
+        ],
+        [
+         93,
+         232,
+         5.0,
+         3,
+         -1
+        ],
+        [
+         102,
+         232,
+         5.0,
+         4,
+         -1
+        ],
+        [
+         68,
+         246,
+         5.0,
+         5,
+         1
+        ],
+        [
+         77,
+         246,
+         5.0,
+         0,
+         1
+        ],
+        [
+         86,
+         246,
+         5.0,
+         1,
+         1
+        ],
+        [
+         95,
+         246,
+         5.0,
+         2,
+         1
+        ],
+        [
+         104,
+         246,
+         5.0,
+         3,
+         1
+        ],
+        [
+         66,
+         260,
+         5.0,
+         4,
+         -1
+        ],
+        [
+         75,
+         260,
+         5.0,
+         5,
+         -1
+        ],
+        [
+         84,
+         260,
+         5.0,
+         0,
+         -1
+        ],
+        [
+         93,
+         260,
+         5.0,
+         1,
+         -1
+        ],
+        [
+         102,
+         260,
+         5.0,
+         2,
+         -1
+        ],
+        [
+         68,
+         274,
+         5.0,
+         3,
+         1
+        ],
+        [
+         77,
+         274,
+         5.0,
+         4,
+         1
+        ],
+        [
+         86,
+         274,
+         5.0,
+         5,
+         1
+        ],
+        [
+         95,
+         274,
+         5.0,
+         0,
+         1
+        ],
+        [
+         104,
+         274,
+         5.0,
+         1,
+         1
+        ],
+        [
+         66,
+         288,
+         5.0,
+         2,
+         -1
+        ],
+        [
+         75,
+         288,
+         5.0,
+         3,
+         -1
+        ],
+        [
+         84,
+         288,
+         5.0,
+         4,
+         -1
+        ],
+        [
+         93,
+         288,
+         5.0,
+         5,
+         -1
+        ],
+        [
+         102,
+         288,
+         5.0,
+         0,
+         -1
+        ]
+       ],
+       "people": [
+        {
+         "at": [
+          58,
+          250
+         ],
+         "k": 0,
+         "size": 2.0
+        },
+        {
+         "at": [
+          58,
+          259
+         ],
+         "k": 1,
+         "size": 2.0
+        },
+        {
+         "at": [
+          58,
+          268
+         ],
+         "k": 2,
+         "size": 2.0
+        },
+        {
+         "at": [
+          58,
+          277
+         ],
+         "k": 3,
+         "size": 2.0
+        },
+        {
+         "at": [
+          58,
+          286
+         ],
+         "k": 4,
+         "size": 2.0
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          84.5,
+          259
+         ],
+         "height": 30,
+         "curve": 18,
+         "cue": 0,
+         "delay": 2.0,
+         "dur": 2.2
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          84,
+          300
+         ],
+         "text": "Temporary car park",
+         "dx": 0,
+         "dy": 150,
+         "cue": 0,
+         "delay": 4.2,
+         "size": 44
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": -0.6,
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "lat": 11,
+       "far": 70,
+       "seed": 5,
+       "markers": false,
+       "rough": [
+        150,
+        150,
+        84
+       ],
+       "hole": {
+        "length": 40,
+        "par": 4,
+        "tee": false,
+        "trees": false,
+        "green": [
+         -300,
+         260
+        ],
+        "green_r": 1,
+        "fairway_width": 1,
+        "route": [
+         [
+          -300,
+          0
+         ],
+         [
+          -300,
+          260
+         ]
+        ],
+        "label": "Royal Lytham, 16th hole · 1979 Open"
+       },
+       "camera": {
+        "tee_x": 540,
+        "far_x": 540
+       },
+       "cars": [
+        [
+         -14.0,
+         9,
+         5.0,
+         0,
+         -1
+        ],
+        [
+         -7.0,
+         9,
+         5.0,
+         1,
+         -1
+        ],
+        [
+         0.0,
+         9,
+         5.0,
+         2,
+         -1
+        ],
+        [
+         7.0,
+         9,
+         5.0,
+         3,
+         -1
+        ],
+        [
+         14.0,
+         9,
+         5.0,
+         4,
+         -1
+        ],
+        [
+         -12.5,
+         15,
+         5.0,
+         5,
+         1
+        ],
+        [
+         -5.5,
+         15,
+         5.0,
+         0,
+         1
+        ],
+        [
+         1.5,
+         15,
+         5.0,
+         1,
+         1
+        ],
+        [
+         8.5,
+         15,
+         5.0,
+         2,
+         1
+        ],
+        [
+         15.5,
+         15,
+         5.0,
+         3,
+         1
+        ],
+        [
+         -14.0,
+         21,
+         5.0,
+         4,
+         -1
+        ],
+        [
+         -7.0,
+         21,
+         5.0,
+         5,
+         -1
+        ],
+        [
+         0.0,
+         21,
+         5.0,
+         0,
+         -1
+        ],
+        [
+         7.0,
+         21,
+         5.0,
+         1,
+         -1
+        ],
+        [
+         14.0,
+         21,
+         5.0,
+         2,
+         -1
+        ],
+        [
+         -12.5,
+         27,
+         5.0,
+         3,
+         1
+        ],
+        [
+         -5.5,
+         27,
+         5.0,
+         4,
+         1
+        ],
+        [
+         1.5,
+         27,
+         5.0,
+         5,
+         1
+        ],
+        [
+         8.5,
+         27,
+         5.0,
+         0,
+         1
+        ],
+        [
+         15.5,
+         27,
+         5.0,
+         1,
+         1
+        ]
+       ],
+       "no_tee_ball": true,
+       "shots": [
+        {
+         "from": [
+          -30,
+          150
+         ],
+         "to": [
+          -1.5,
+          13.2
+         ],
+         "height": 22,
+         "cue": 1,
+         "delay": -0.6,
+         "dur": 1.5
+        },
+        {
+         "from": [
+          -1.5,
+          13.2
+         ],
+         "to": [
+          -0.3,
+          15.0
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 0.9,
+         "dur": 0.7
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          0,
+          12
+         ],
+         "text": "Temporary car park",
+         "dx": 0,
+         "dy": 120,
+         "cue": 1,
+         "delay": 1.6999999999999997,
+         "size": 46
+        }
+       ]
+      }
+     },
+     {
+      "cue": 2,
+      "delay": -0.15,
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "lat": 15,
+       "far": 104,
+       "seed": 5,
+       "markers": false,
+       "rough": [
+        150,
+        150,
+        84
+       ],
+       "hole": {
+        "length": 70,
+        "par": 4,
+        "tee": false,
+        "trees": false,
+        "green": [
+         0,
+         70
+        ],
+        "green_r": 13,
+        "fairway_width": 20,
+        "bunkers": [
+         [
+          -15,
+          60,
+          4,
+          3
+         ],
+         [
+          14,
+          74,
+          4,
+          3
+         ]
+        ],
+        "label": "Royal Lytham, 16th hole · 1979 Open"
+       },
+       "camera": {
+        "tee_x": 330,
+        "far_x": 560
+       },
+       "flag": [
+        0,
+        70
+       ],
+       "cars": [
+        [
+         14,
+         12,
+         5.0,
+         0,
+         -1
+        ],
+        [
+         20,
+         16,
+         5.0,
+         2,
+         1
+        ],
+        [
+         15,
+         21,
+         5.0,
+         4,
+         -1
+        ],
+        [
+         22,
+         25,
+         5.0,
+         1,
+         1
+        ],
+        [
+         9,
+         26,
+         5.0,
+         3,
+         1
+        ]
+       ],
+       "no_tee_ball": true,
+       "shots": [
+        {
+         "from": [
+          6,
+          5
+         ],
+         "to": [
+          6,
+          5.02
+         ],
+         "type": "roll",
+         "cue": 2,
+         "delay": -0.1,
+         "dur": 0.1,
+         "tag": "Free drop"
+        },
+        {
+         "from": [
+          6,
+          5
+         ],
+         "to": [
+          1.5,
+          63.4
+         ],
+         "height": 14,
+         "curve": -1,
+         "cue": 2,
+         "delay": 1.0,
+         "dur": 1.3
+        },
+        {
+         "from": [
+          1.5,
+          63.4
+         ],
+         "to": [
+          0,
+          70
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 0.4,
+         "dur": 1.6,
+         "tag": "~20 ft"
+        }
+       ],
+       "finish": "hole",
+       "result": "BIRDIE · WON BY 3",
+       "labels": [
+        {
+         "at": [
+          0,
+          40
+         ],
+         "text": "“The Car Park Champion”",
+         "dx": 0,
+         "dy": -60,
+         "cue": 3,
+         "delay": 3.6,
+         "size": 46
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE MASTERS, 1987",
+   "headline": [
+    "A 140-foot",
+    "*CHIP-IN*."
+   ],
+   "lines": [
+    "Eight years later, Seve is in a three-man Masters playoff. He three-putts the first extra hole, and he's out.",
+    "On eleven, Augusta native Larry Mize misses the green way right, a hundred and forty feet from the hole.",
+    "Greg Norman is on the fringe. Mize bumps a sand wedge up the bank, and it rolls, and rolls,",
+    "right into the hole. Norman misses. The hometown kid wins the Masters."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "lat": 18,
+    "far": 80,
+    "seed": 8,
+    "markers": false,
+    "hole": {
+     "length": 47,
+     "par": 4,
+     "tee": false,
+     "green": [
+      -3,
+      52
+     ],
+     "green_r": 15,
+     "fairway_width": 1,
+     "water": [
+      [
+       -30,
+       62,
+       16,
+       12
+      ]
+     ],
+     "label": "Augusta National, 11th hole · par 4 · 1987"
+    },
+    "camera": {
+     "tee_x": 560,
+     "far_x": 520
+    },
+    "flag": [
+     -2,
+     46.7
+    ],
+    "no_tee_ball": true,
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       0.02
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": -9,
+      "dur": 0.1
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -0.3,
+       6
+      ],
+      "height": 2.2,
+      "cue": 2,
+      "delay": 1.9,
+      "dur": 0.55,
+      "tag": "Sand wedge"
+     },
+     {
+      "from": [
+       -0.3,
+       6
+      ],
+      "to": [
+       -0.6,
+       10
+      ],
+      "height": 0.9,
+      "cue": 2,
+      "delay": 2.45,
+      "dur": 0.35
+     },
+     {
+      "from": [
+       -0.6,
+       10
+      ],
+      "to": [
+       -2,
+       46.7
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 0.6,
+      "cue": 2,
+      "delay": 2.8,
+      "dur": 4.2
+     }
+    ],
+    "counter": {
+     "unit": "ft",
+     "final": 140,
+     "mult": 3,
+     "from_shot": 1
+    },
+    "finish": "hole",
+    "result": "CHIP-IN · MIZE WINS",
+    "labels": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "text": "140 ft from the hole",
+      "dx": 0,
+      "dy": -150,
+      "cue": 1,
+      "delay": 1.4,
+      "hold": 4.0,
+      "size": 46
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE MASTERS, 2012",
+   "headline": [
+    "A 40-yard",
+    "*HOOK*."
+   ],
+   "lines": [
+    "Twenty twelve, another Masters playoff. On ten, Bubba Watson's drive goes deep into the trees on the right.",
+    "He takes a gap wedge and hooks it about forty yards, under a tree and around the corner,",
+    "to about ten feet. Two putts for par. Louis Oosthuizen makes bogey, and Bubba wins the Masters."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "lat": 50,
+       "seed": 3,
+       "markers": false,
+       "hole": {
+        "length": 460,
+        "par": 4,
+        "green": [
+         -30,
+         455
+        ],
+        "green_r": 15,
+        "fairway_width": 38,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          250
+         ],
+         [
+          -30,
+          455
+         ]
+        ],
+        "big_trees": [
+         [
+          44,
+          306,
+          30,
+          11
+         ],
+         [
+          30,
+          330,
+          28,
+          10
+         ],
+         [
+          56,
+          286,
+          26,
+          10
+         ]
+        ],
+        "bunkers": [
+         [
+          -8,
+          430,
+          7,
+          5
+         ]
+        ],
+        "label": "Augusta National, 10th hole · par 4 · 2012"
+       },
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          46,
+          296
+         ],
+         "height": 34,
+         "curve": 20,
+         "cue": 0,
+         "delay": 2.4,
+         "dur": 2.2
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          46,
+          296
+         ],
+         "text": "Deep in the trees",
+         "dx": -120,
+         "dy": -170,
+         "cue": 0,
+         "delay": 4.7,
+         "size": 44
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": -0.15,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "lat": 30,
+       "far": 200,
+       "seed": 3,
+       "markers": false,
+       "hole": {
+        "length": 160,
+        "par": 4,
+        "tee": false,
+        "green": [
+         -58,
+         152
+        ],
+        "green_r": 13,
+        "fairway_width": 30,
+        "route": [
+         [
+          -60,
+          0
+         ],
+         [
+          -60,
+          80
+         ],
+         [
+          -58,
+          152
+         ]
+        ],
+        "big_trees": [
+         [
+          10,
+          24,
+          26,
+          9
+         ],
+         [
+          -16,
+          40,
+          28,
+          10
+         ],
+         [
+          22,
+          52,
+          24,
+          9
+         ],
+         [
+          -8,
+          8,
+          22,
+          8
+         ]
+        ],
+        "bunkers": [
+         [
+          -38,
+          146,
+          5,
+          4
+         ]
+        ],
+        "label": "Augusta National, 10th hole · par 4 · 2012"
+       },
+       "camera": {
+        "tee_x": 700,
+        "far_x": 420
+       },
+       "flag": [
+        -60,
+        154
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          -56,
+          151
+         ],
+         "height": 10,
+         "curve": 38,
+         "cue": 1,
+         "delay": 1.3,
+         "dur": 2.4,
+         "tag": "Gap wedge, 40-yd hook"
+        },
+        {
+         "from": [
+          -56,
+          151
+         ],
+         "to": [
+          -57,
+          150.7
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 3.7,
+         "dur": 0.5
+        }
+       ],
+       "result": "PAR · BUBBA WINS",
+       "labels": [
+        {
+         "at": [
+          -57,
+          150.7
+         ],
+         "text": "~10 ft",
+         "dx": 90,
+         "dy": 60,
+         "cue": 2,
+         "delay": 0.2,
+         "size": 44
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Car park, chip-in, or forty-yard hook? Which escape is the greatest?",
+    "And send this to the friend who's always in the trees."
+   ],
+   "headline": [
+    "Which escape",
+    "is the *GREATEST*?"
+   ],
+   "chip": "CAR PARK, CHIP OR HOOK?",
+   "notes": [
+    "Send this to the friend",
+    "*who's always in the trees.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "replay",
+   "tod": "morning",
+   "lat": 11,
+   "far": 70,
+   "seed": 5,
+   "markers": false,
+   "rough": [
+    150,
+    150,
+    84
+   ],
+   "hole": {
+    "length": 40,
+    "par": 4,
+    "tee": false,
+    "trees": false,
+    "green": [
+     -300,
+     260
+    ],
+    "green_r": 1,
+    "fairway_width": 1,
+    "route": [
+     [
+      -300,
+      0
+     ],
+     [
+      -300,
+      260
+     ]
+    ]
+   },
+   "camera": {
+    "tee_x": 540,
+    "far_x": 540
+   },
+   "cars": [
+    [
+     -14.0,
+     9,
+     5.0,
+     0,
+     -1
+    ],
+    [
+     -7.0,
+     9,
+     5.0,
+     1,
+     -1
+    ],
+    [
+     0.0,
+     9,
+     5.0,
+     2,
+     -1
+    ],
+    [
+     7.0,
+     9,
+     5.0,
+     3,
+     -1
+    ],
+    [
+     14.0,
+     9,
+     5.0,
+     4,
+     -1
+    ],
+    [
+     -12.5,
+     15,
+     5.0,
+     5,
+     1
+    ],
+    [
+     -5.5,
+     15,
+     5.0,
+     0,
+     1
+    ],
+    [
+     1.5,
+     15,
+     5.0,
+     1,
+     1
+    ],
+    [
+     8.5,
+     15,
+     5.0,
+     2,
+     1
+    ],
+    [
+     15.5,
+     15,
+     5.0,
+     3,
+     1
+    ],
+    [
+     -14.0,
+     21,
+     5.0,
+     4,
+     -1
+    ],
+    [
+     -7.0,
+     21,
+     5.0,
+     5,
+     -1
+    ],
+    [
+     0.0,
+     21,
+     5.0,
+     0,
+     -1
+    ],
+    [
+     7.0,
+     21,
+     5.0,
+     1,
+     -1
+    ],
+    [
+     14.0,
+     21,
+     5.0,
+     2,
+     -1
+    ],
+    [
+     -12.5,
+     27,
+     5.0,
+     3,
+     1
+    ],
+    [
+     -5.5,
+     27,
+     5.0,
+     4,
+     1
+    ],
+    [
+     1.5,
+     27,
+     5.0,
+     5,
+     1
+    ],
+    [
+     8.5,
+     27,
+     5.0,
+     0,
+     1
+    ],
+    [
+     15.5,
+     27,
+     5.0,
+     1,
+     1
+    ]
+   ],
+   "no_tee_ball": true,
+   "shots": [
+    {
+     "from": [
+      -30,
+      150
+     ],
+     "to": [
+      -1.5,
+      13.2
+     ],
+     "height": 22,
+     "cue": 0,
+     "delay": -6,
+     "dur": 1.5
+    },
+    {
+     "from": [
+      -1.5,
+      13.2
+     ],
+     "to": [
+      -0.3,
+      15.0
+     ],
+     "type": "roll",
+     "cue": 0,
+     "delay": -4.5,
+     "dur": 0.7
+    }
+   ],
+   "labels": []
+  },
+  "t": 1.0,
+  "y": 260,
+  "lines": [
+   {
+    "text": "BIRDIE FROM",
+    "color": "white",
+    "size": 150
+   },
+   {
+    "text": "A CAR PARK?!",
+    "color": "accent",
+    "size": 160
+   }
+  ],
+  "chip": "Golf escapes that sound fake",
+  "chip_y": 1690
+ }
+}

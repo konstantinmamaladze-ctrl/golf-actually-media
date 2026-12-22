@@ -645,6 +645,26 @@ def _cart(d, x, y, s):
     d.polygon([(x - 0.47 * s, y - 0.50 * s), (x - 0.38 * s, y - 0.50 * s), (x - 0.38 * s, y - 0.42 * s), (x - 0.28 * s, y - 0.39 * s), (x - 0.28 * s, y - 0.34 * s), (x - 0.47 * s, y - 0.34 * s)], fill=(120, 78, 44, 255))
 
 
+_CAR_COLS = [(52, 92, 170), (196, 52, 46), (230, 230, 226), (60, 64, 72), (214, 170, 60), (70, 130, 96)]
+
+
+def _car(d, x, y, s, k=0, face=1):
+    """a parked saloon car side-on, s = length in px, wheels on (x, y); face = 1 bonnet right, -1 bonnet left"""
+    body = _CAR_COLS[k % len(_CAR_COLS)]; dark = tuple(int(v * 0.72) for v in body)
+    X = lambda u: x + face * u * s
+    d.ellipse([x - 0.56 * s, y - 0.05 * s, x + 0.56 * s, y + 0.07 * s], fill=(30, 50, 28, 255))
+    d.polygon([(X(-0.27), y - 0.30 * s), (X(-0.17), y - 0.47 * s), (X(0.16), y - 0.47 * s), (X(0.29), y - 0.30 * s)], fill=dark + (255,))
+    for a, b in ((-0.22, -0.02), (0.02, 0.22)):                # side windows
+        d.polygon([(X(a), y - 0.31 * s), (X(a + 0.05 if a < 0 else a), y - 0.44 * s), (X(b if b < 0.2 else b - 0.05), y - 0.44 * s), (X(b), y - 0.31 * s)], fill=(170, 200, 220, 255))
+    d.rounded_rectangle([x - 0.5 * s, y - 0.31 * s, x + 0.5 * s, y - 0.1 * s], radius=max(2, int(0.06 * s)), fill=body + (255,))
+    d.line([(x - 0.48 * s, y - 0.2 * s), (x + 0.48 * s, y - 0.2 * s)], fill=dark + (255,), width=max(1, int(0.012 * s)))
+    d.rectangle([X(0.46) - 0.02 * s, y - 0.27 * s, X(0.46) + 0.02 * s, y - 0.22 * s], fill=(255, 236, 170, 255))
+    d.rectangle([X(-0.47) - 0.02 * s, y - 0.27 * s, X(-0.47) + 0.02 * s, y - 0.22 * s], fill=(200, 30, 30, 255))
+    for wx_ in (-0.31, 0.31):
+        for r, c in ((0.1, (24, 24, 26, 255)), (0.05, (176, 180, 188, 255))):
+            d.ellipse([x + (wx_ - r) * s, y - 0.1 * s - r * s, x + (wx_ + r) * s, y - 0.1 * s + r * s], fill=c)
+
+
 def _animal(img, x, y, s, kind, face, t, ph, graze=True):
     """a grazing cow or a turkey, s = body length in px, feet at (x, y)"""
     lay = Image.new("RGBA", (int(s * 2.6), int(s * 1.9)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -1067,7 +1087,8 @@ def make_replay(spec, dur, cues=None):
             d.polygon([(sx_, sy_ - 2 * q), (sx_ + q, sy_ - 1.9 * q + wv_), (sx_ + q, sy_ - 1.25 * q + wv_), (sx_, sy_ - 1.3 * q)], fill=(222, 32, 32, 255))
         # standing / walking props, far to near: animals, golf carts, spectators
         pr_ = [(a_["at"][1], "a", a_) for a_ in spec.get("animals", [])] + [(c_[1], "c", c_) for c_ in spec.get("carts", [])] + \
-              [(p_["at"][1], "p", p_) for p_ in spec.get("people", [])]
+              [(p_["at"][1], "p", p_) for p_ in spec.get("people", [])] + \
+              [(c_[1], "car", c_) for c_ in spec.get("cars", [])]        # cars: [[x, y, length_yd, colour_k, face]]
         # boulder: {"at", "r": yards, "moves": [{"cue", "delay", "dur", "by": [dx, dy]}]}; people with "push": true shove it along
         bo_ = spec.get("boulder"); bdx, bdy, heave = 0.0, 0.0, 0.0
         if bo_:
@@ -1086,6 +1107,9 @@ def make_replay(spec, dur, cues=None):
                 _boulder(f, x_, y_, o_["r"] * P.scale(o_["at"][1]), bdx / o_["r"]); d = ImageDraw.Draw(f)
             elif kd_ == "c":
                 x_, y_ = P(o_[0], o_[1]); _cart(d, x_, y_, o_[2] * P.scale(o_[1]))
+            elif kd_ == "car":
+                x_, y_ = P(o_[0], o_[1])
+                _car(d, x_, y_, o_[2] * P.scale(o_[1]), o_[3] if len(o_) > 3 else 0, o_[4] if len(o_) > 4 else 1)
             else:
                 q_ = list(o_["at"]); rn_ = o_.get("run")        # "run": {"cue", "delay", "to": [x, y], "dur"}
                 if rn_:

@@ -134,3 +134,4 @@ Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `label
   (wide shot -> close-up; crisper than a big `zoom`). See `specs/2026-12-21-a.json`.
 - `replay` extras: hole `"cacti": true` (desert), `"boulder": {"at", "r", "moves": [{"cue", "delay", "dur", "by"}]}`, people `"push": true`,
   `"reveal": {"at": [x, y, rx, ry], "cue"}` (glowing outline), `"club"` (iron resting on the ground), `"flag_h"` (flag height factor), `"cup_px"`.
+- `replay` prop (2026-12-22): `"cars": [[x, y, length_yd, colour_k, face]]` parked saloon cars (e.g. a spectator car park); see `specs/2026-12-22-a.json`.

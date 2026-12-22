@@ -1,0 +1,317 @@
+{
+ "filename": "Ryder Cup facts that sound fake",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 27,
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "The little golfer on top of the Ryder Cup isn't Samuel Ryder.",
+    "Ryder Cup facts that sound fake."
+   ],
+   "top": "THE GOLFER ON THE CUP",
+   "punch": "ISN'T RYDER.",
+   "sub": "Ryder Cup facts that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE MAN",
+   "headline": [
+    "A seed seller",
+    "*STARTED IT*."
+   ],
+   "lines": [
+    "Samuel Ryder sold garden seeds by post, in penny packets, from St Albans, England.",
+    "He only took up golf at about fifty, after a spell of ill health."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Seeds in *penny packets*",
+      "cue": 0,
+      "delay": 1.6
+     },
+     {
+      "text": "Golf at *about 50*",
+      "cue": 1,
+      "delay": 0.6
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE TROPHY",
+   "headline": [
+    "That's not",
+    "*RYDER* on top."
+   ],
+   "lines": [
+    "His gold trophy is about seventeen inches tall, weighs four pounds, and cost two hundred and fifty pounds.",
+    "And the golfer on top? That's Abe Mitchell, Ryder's golf coach."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "£250",
+    "label": "gold · 17 in · 4 lb",
+    "cue": 0,
+    "delay": 3.5,
+    "note": {
+     "text": "The golfer on top: Abe Mitchell.",
+     "cue": 1,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "RYDER CUP, 1969",
+   "headline": [
+    "He gave away",
+    "*A 2-FOOT PUTT*."
+   ],
+   "lines": [
+    "Royal Birkdale, nineteen sixty-nine. The last match comes down to the last hole. Jack Nicklaus holes his putt.",
+    "Tony Jacklin has about two feet left, to tie the whole Ryder Cup.",
+    "Nicklaus concedes it. I don't think you would have missed that putt, he says, but I would never give you the opportunity.",
+    "The first tie in Ryder Cup history. His captain, Sam Snead, was not amused."
+   ],
+   "bg": {
+    "kind": "putt",
+    "tod": "sunset",
+    "seed": 4,
+    "ppi": 26,
+    "cup": [
+     760,
+     1250
+    ],
+    "label": "Royal Birkdale, 18th hole · par 4 · 1969 Ryder Cup",
+    "shots": [
+     {
+      "pts": [
+       [
+        8,
+        26
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "cue": 0,
+      "delay": 3.6,
+      "dur": 1.5,
+      "ease": 2.0,
+      "club": true,
+      "holed": true
+     },
+     {
+      "pts": [
+       [
+        -24,
+        0
+       ],
+       [
+        -24,
+        0
+       ]
+      ],
+      "cue": 1,
+      "delay": -0.2,
+      "dur": 0.1
+     }
+    ],
+    "measure": {
+     "from": [
+      -24,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "text": "2 ft",
+     "cue": 1,
+     "delay": 1.0,
+     "dy": 90,
+     "size": 52
+    },
+    "labels": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "text": "Nicklaus: in",
+      "dx": 0,
+      "dy": -130,
+      "cue": 0,
+      "delay": 5.4,
+      "hold": 2.0,
+      "size": 44
+     },
+     {
+      "at": [
+       -24,
+       0
+      ],
+      "text": "To tie the Cup",
+      "dx": 120,
+      "dy": -140,
+      "cue": 1,
+      "delay": 1.6,
+      "hold": 99,
+      "size": 44
+     },
+     {
+      "at": [
+       -24,
+       0
+      ],
+      "text": "CONCEDED",
+      "dx": 120,
+      "dy": -230,
+      "cue": 2,
+      "delay": 0.6,
+      "size": 60,
+      "red": true
+     }
+    ],
+    "result": {
+     "text": "16–16 · FIRST TIE EVER",
+     "cue": 3,
+     "delay": 0.2
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "RYDER CUP, 2025",
+   "headline": [
+    "Paid to play,",
+    "*FIRST TIME*."
+   ],
+   "lines": [
+    "For nearly a century, Ryder Cup players weren't paid to play.",
+    "Then in twenty twenty-five, each U.S. player got five hundred thousand dollars. Three hundred thousand of it for charity.",
+    "Rory McIlroy's take? I personally would pay for the privilege to play."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "$500,000",
+    "label": "per U.S. player, 2025",
+    "cue": 1,
+    "delay": 2.0,
+    "note": {
+     "text": "$300K to charity · $200K stipend",
+     "cue": 1,
+     "delay": 4.5
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 4
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you play the Ryder Cup for free? Comment yes or no.",
+    "And send this to the friend who never concedes a putt."
+   ],
+   "headline": [
+    "Play it",
+    "*FOR FREE*?"
+   ],
+   "chip": "Comment YES or NO",
+   "notes": [
+    "Send this to the friend who",
+    "*never concedes a putt.*"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "bg": {
+   "kind": "putt",
+   "tod": "sunset",
+   "seed": 4,
+   "ppi": 26,
+   "cup": [
+    760,
+    1250
+   ],
+   "shots": [
+    {
+     "pts": [
+      [
+       -24,
+       0
+      ],
+      [
+       -24,
+       0
+      ]
+     ],
+     "cue": 0,
+     "delay": -9,
+     "dur": 0.1
+    }
+   ],
+   "measure": {
+    "from": [
+     -24,
+     0
+    ],
+    "to": [
+     0,
+     0
+    ],
+    "text": "2 FT",
+    "cue": 0,
+    "delay": -5,
+    "dy": 100,
+    "size": 80
+   },
+   "labels": []
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "HE GAVE AWAY",
+    "color": "white",
+    "size": 150
+   },
+   {
+    "text": "THIS PUTT?!",
+    "color": "accent",
+    "size": 170
+   }
+  ],
+  "chip": "Ryder Cup facts that sound fake",
+  "chip_y": 1640
+ }
+}
