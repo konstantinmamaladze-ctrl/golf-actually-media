@@ -1,0 +1,1556 @@
+{
+ "filename": "Four pros aced the same hole in 2 hours",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 28,
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "morning",
+   "seed": 6
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "4 ACES.",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "SAME HOLE!",
+    "color": "accent",
+    "size": 150
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Hole-in-one stories that sound fake",
+  "chip_y": 1520
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Four pros. Same hole. Same club. Four aces in under two hours.",
+    "Hole-in-one stories that sound fake."
+   ],
+   "top": "4 PROS. 1 HOLE.",
+   "punch": "4 ACES.",
+   "sub": "Hole-in-one stories that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "U.S. OPEN, 1989",
+   "headline": [
+    "Same hole,",
+    "*4 ACES*."
+   ],
+   "lines": [
+    "U.S. Open, nineteen eighty-nine, Oak Hill, round two. The sixth: a hundred and sixty-seven yards, downhill.",
+    "Eight fifteen. Doug Weaver, seven-iron. It spins back, and in.",
+    "Nine twenty-five. Mark Wiebe, seven-iron. It rolls back, and in.",
+    "Nine fifty. Jerry Pate, seven-iron. It spins back, and in.",
+    "Ten oh five. Nick Price, seven-iron. It jumps forward, rolls back, and in.",
+    "Golf Digest put the odds at three hundred and thirty-two thousand to one."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "seed": 6,
+    "lat": 22,
+    "far": 235,
+    "markers": false,
+    "hole": {
+     "length": 167,
+     "par": 3,
+     "green": [
+      0,
+      166
+     ],
+     "green_r": 14,
+     "fairway_width": 30,
+     "bunkers": [
+      [
+       -17,
+       160,
+       5,
+       4
+      ],
+      [
+       17,
+       170,
+       5,
+       3
+      ]
+     ],
+     "label": "Oak Hill, 6th hole \u00b7 167-yd par 3 \u00b7 1989 U.S. Open"
+    },
+    "flag": [
+     4,
+     161
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       8.5,
+       164.5
+      ],
+      "height": 30,
+      "cue": 1,
+      "delay": 0.3,
+      "dur": 1.7,
+      "tag": "Weaver \u00b7 8:15 am"
+     },
+     {
+      "from": [
+       8.5,
+       164.5
+      ],
+      "to": [
+       4,
+       161
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 2.0,
+      "dur": 1.3,
+      "tag": "Weaver \u00b7 8:15 am",
+      "stroke": 1,
+      "caught": true
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1.3,
+       162.2
+      ],
+      "height": 30,
+      "cue": 2,
+      "delay": 0.3,
+      "dur": 1.7,
+      "tag": "Wiebe \u00b7 9:25 am",
+      "fresh": true
+     },
+     {
+      "from": [
+       1.3,
+       162.2
+      ],
+      "to": [
+       4,
+       161
+      ],
+      "type": "roll",
+      "cue": 2,
+      "delay": 2.0,
+      "dur": 1.3,
+      "tag": "Wiebe \u00b7 9:25 am",
+      "stroke": 2,
+      "caught": true
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       4.3,
+       163.3
+      ],
+      "height": 30,
+      "cue": 3,
+      "delay": 0.3,
+      "dur": 1.7,
+      "tag": "Pate \u00b7 9:50 am",
+      "fresh": true
+     },
+     {
+      "from": [
+       4.3,
+       163.3
+      ],
+      "to": [
+       4,
+       161
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 2.0,
+      "dur": 1.3,
+      "tag": "Pate \u00b7 9:50 am",
+      "stroke": 3,
+      "caught": true
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       6.7,
+       160.6
+      ],
+      "height": 30,
+      "cue": 4,
+      "delay": 0.3,
+      "dur": 1.7,
+      "tag": "Price \u00b7 10:05 am",
+      "fresh": true
+     },
+     {
+      "from": [
+       6.7,
+       160.6
+      ],
+      "to": [
+       4,
+       161
+      ],
+      "type": "roll",
+      "cue": 4,
+      "delay": 2.0,
+      "dur": 1.3,
+      "tag": "Price \u00b7 10:05 am",
+      "via": [
+       [
+        7.3,
+        161.8
+       ]
+      ],
+      "stroke": 4
+     }
+    ],
+    "finish": "hole",
+    "result": "4 ACES \u00b7 UNDER 2 HOURS",
+    "tally": {
+     "prefix": "ACE NO.",
+     "bg": [
+      30,
+      110,
+      60
+     ]
+    },
+    "labels": [
+     {
+      "at": [
+       0,
+       40
+      ],
+      "text": "Every one: a 7-iron",
+      "dx": 0,
+      "dy": -120,
+      "cue": 1,
+      "delay": 0.5,
+      "hold": 2.2,
+      "size": 44
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 1.5,
+      "at": [
+       4,
+       162
+      ],
+      "scale": 3.4,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1180
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE OPEN, 1973",
+   "headline": [
+    "An ace",
+    "*AT 71*."
+   ],
+   "lines": [
+    "The Open, nineteen seventy-three. Gene Sarazen is seventy-one.",
+    "Royal Troon's Postage Stamp: a hundred and twenty-six yards, into the wind. Five-iron.",
+    "Hole-in-one, with the TV cameras rolling.",
+    "The next day, same hole, he finds a bunker. And holes that, too. A two."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "seed": 4,
+    "lat": 20,
+    "far": 180,
+    "markers": false,
+    "hole": {
+     "length": 126,
+     "par": 3,
+     "green": [
+      0,
+      126
+     ],
+     "green_r": 8,
+     "fairway_width": 20,
+     "bunkers": [
+      [
+       -11,
+       122,
+       4,
+       3
+      ],
+      [
+       11,
+       124,
+       4,
+       3
+      ],
+      [
+       -8,
+       134,
+       5,
+       2.5
+      ],
+      [
+       10,
+       114,
+       4,
+       2.5
+      ]
+     ],
+     "trees": false,
+     "label": "Royal Troon, 8th \u00b7 'Postage Stamp' \u00b7 126-yd par 3 \u00b7 1973"
+    },
+    "rough": [
+     150,
+     150,
+     84
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0.4,
+       121
+      ],
+      "height": 16,
+      "cue": 2,
+      "delay": -1.6,
+      "dur": 1.7,
+      "tag": "5-iron",
+      "until": {
+       "cue": 3,
+       "delay": 0.0
+      }
+     },
+     {
+      "from": [
+       0.4,
+       121
+      ],
+      "to": [
+       0,
+       126
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 1,
+      "cue": 2,
+      "delay": 0.1,
+      "dur": 1.0,
+      "tag": "5-iron",
+      "caught": true,
+      "until": {
+       "cue": 3,
+       "delay": 0.0
+      }
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       10,
+       114
+      ],
+      "height": 16,
+      "cue": 3,
+      "delay": 0.4,
+      "dur": 1.5,
+      "tag": "Next day",
+      "fresh": true
+     },
+     {
+      "from": [
+       10,
+       114
+      ],
+      "to": [
+       2.5,
+       122
+      ],
+      "height": 3,
+      "cue": 3,
+      "delay": 2.2,
+      "dur": 0.8,
+      "tag": "From the bunker"
+     },
+     {
+      "from": [
+       2.5,
+       122
+      ],
+      "to": [
+       0,
+       126
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 3.0,
+      "dur": 1.0,
+      "tag": "From the bunker"
+     }
+    ],
+    "finish": "hole",
+    "result": "ACE AT 71 \u00b7 THEN A 2 FROM SAND",
+    "labels": [
+     {
+      "at": [
+       0,
+       60
+      ],
+      "text": "Into the wind",
+      "dx": 0,
+      "dy": -110,
+      "cue": 1,
+      "delay": 1.5,
+      "hold": 3.0,
+      "size": 44
+     },
+     {
+      "at": [
+       0,
+       126
+      ],
+      "text": "HOLE-IN-ONE AT 71",
+      "dx": 0,
+      "dy": -170,
+      "cue": 2,
+      "delay": 0.8,
+      "hold": 1.2,
+      "size": 52,
+      "red": true
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 2,
+      "delay": -0.4,
+      "at": [
+       2,
+       122
+      ],
+      "scale": 2.4,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1180
+      ]
+     },
+     {
+      "cue": 3,
+      "delay": 0.0,
+      "scale": 1.0,
+      "dur": 0.7
+     },
+     {
+      "cue": 3,
+      "delay": 1.7,
+      "at": [
+       5,
+       120
+      ],
+      "scale": 2.4,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1180
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "PHOENIX OPEN, 1997",
+   "headline": [
+    "The crowd",
+    "*LOST IT*."
+   ],
+   "lines": [
+    "Phoenix Open, nineteen ninety-seven. The sixteenth, a hundred and fifty-two yards.",
+    "Omar Uresti hits an eight-iron to three feet.",
+    "Twenty-one-year-old Tiger Woods, nine-iron. Two hops, and in.",
+    "The fans showered the tee with beer cans and cups."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "seed": 9,
+    "lat": 20,
+    "far": 215,
+    "markers": false,
+    "hole": {
+     "length": 152,
+     "par": 3,
+     "green": [
+      0,
+      152
+     ],
+     "green_r": 13,
+     "fairway_width": 26,
+     "bunkers": [
+      [
+       -16,
+       147,
+       5,
+       3
+      ],
+      [
+       16,
+       151,
+       5,
+       3
+      ]
+     ],
+     "trees": false,
+     "cacti": true,
+     "label": "TPC Scottsdale, 16th \u00b7 152-yd par 3 \u00b7 1997 Phoenix Open"
+    },
+    "people": [
+     {
+      "at": [
+       -23,
+       134
+      ],
+      "k": 0,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -27,
+       134
+      ],
+      "k": 1,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -31,
+       134
+      ],
+      "k": 2,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       25,
+       134
+      ],
+      "k": 3,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       29,
+       134
+      ],
+      "k": 4,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       33,
+       134
+      ],
+      "k": 5,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -24,
+       139
+      ],
+      "k": 6,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -28,
+       139
+      ],
+      "k": 7,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -32,
+       139
+      ],
+      "k": 8,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       24,
+       139
+      ],
+      "k": 9,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       28,
+       139
+      ],
+      "k": 10,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       32,
+       139
+      ],
+      "k": 11,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -25,
+       144
+      ],
+      "k": 12,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -29,
+       144
+      ],
+      "k": 13,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -33,
+       144
+      ],
+      "k": 14,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       23,
+       144
+      ],
+      "k": 15,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       27,
+       144
+      ],
+      "k": 16,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       31,
+       144
+      ],
+      "k": 17,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -23,
+       149
+      ],
+      "k": 18,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -27,
+       149
+      ],
+      "k": 19,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -31,
+       149
+      ],
+      "k": 20,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       25,
+       149
+      ],
+      "k": 21,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       29,
+       149
+      ],
+      "k": 22,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       33,
+       149
+      ],
+      "k": 23,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -24,
+       154
+      ],
+      "k": 24,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -28,
+       154
+      ],
+      "k": 25,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -32,
+       154
+      ],
+      "k": 26,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       24,
+       154
+      ],
+      "k": 27,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       28,
+       154
+      ],
+      "k": 28,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       32,
+       154
+      ],
+      "k": 29,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -25,
+       159
+      ],
+      "k": 30,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -29,
+       159
+      ],
+      "k": 31,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -33,
+       159
+      ],
+      "k": 32,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       23,
+       159
+      ],
+      "k": 33,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       27,
+       159
+      ],
+      "k": 34,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       31,
+       159
+      ],
+      "k": 35,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -23,
+       164
+      ],
+      "k": 36,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -27,
+       164
+      ],
+      "k": 37,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -31,
+       164
+      ],
+      "k": 38,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       25,
+       164
+      ],
+      "k": 39,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       29,
+       164
+      ],
+      "k": 40,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       33,
+       164
+      ],
+      "k": 41,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -24,
+       169
+      ],
+      "k": 42,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -28,
+       169
+      ],
+      "k": 43,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -32,
+       169
+      ],
+      "k": 44,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       24,
+       169
+      ],
+      "k": 45,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       28,
+       169
+      ],
+      "k": 46,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       32,
+       169
+      ],
+      "k": 47,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -25,
+       174
+      ],
+      "k": 48,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       -29,
+       174
+      ],
+      "k": 49,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -33,
+       174
+      ],
+      "k": 50,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       23,
+       174
+      ],
+      "k": 51,
+      "size": 3.0,
+      "cup": true
+     },
+     {
+      "at": [
+       27,
+       174
+      ],
+      "k": 52,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       31,
+       174
+      ],
+      "k": 53,
+      "size": 3.0,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       6
+      ],
+      "k": 54,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       6
+      ],
+      "k": 55,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       13.0,
+       6
+      ],
+      "k": 56,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       6
+      ],
+      "k": 57,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       10
+      ],
+      "k": 58,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       -15.7,
+       10
+      ],
+      "k": 59,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       13.0,
+       10
+      ],
+      "k": 60,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       10
+      ],
+      "k": 61,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       -13.0,
+       14
+      ],
+      "k": 62,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       14
+      ],
+      "k": 63,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       13.0,
+       14
+      ],
+      "k": 64,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       17.3,
+       14
+      ],
+      "k": 65,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       18
+      ],
+      "k": 66,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       18
+      ],
+      "k": 67,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       13.0,
+       18
+      ],
+      "k": 68,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       18
+      ],
+      "k": 69,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       22
+      ],
+      "k": 70,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       -15.7,
+       22
+      ],
+      "k": 71,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       13.0,
+       22
+      ],
+      "k": 72,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       22
+      ],
+      "k": 73,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       -13.0,
+       26
+      ],
+      "k": 74,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       26
+      ],
+      "k": 75,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       13.0,
+       26
+      ],
+      "k": 76,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       17.3,
+       26
+      ],
+      "k": 77,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       30
+      ],
+      "k": 78,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       30
+      ],
+      "k": 79,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       13.0,
+       30
+      ],
+      "k": 80,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       30
+      ],
+      "k": 81,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       34
+      ],
+      "k": 82,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       -15.7,
+       34
+      ],
+      "k": 83,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       13.0,
+       34
+      ],
+      "k": 84,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       34
+      ],
+      "k": 85,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       -13.0,
+       38
+      ],
+      "k": 86,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       38
+      ],
+      "k": 87,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       13.0,
+       38
+      ],
+      "k": 88,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       17.3,
+       38
+      ],
+      "k": 89,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -13.0,
+       42
+      ],
+      "k": 90,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       -15.7,
+       42
+      ],
+      "k": 91,
+      "size": 2.6,
+      "cup": true
+     },
+     {
+      "at": [
+       13.0,
+       42
+      ],
+      "k": 92,
+      "size": 2.6,
+      "cup": false
+     },
+     {
+      "at": [
+       17.3,
+       42
+      ],
+      "k": 93,
+      "size": 2.6,
+      "cup": false
+     }
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0.3,
+       153.6
+      ],
+      "height": 26,
+      "cue": 1,
+      "delay": 0.3,
+      "dur": 1.9,
+      "tag": "Uresti \u00b7 8-iron"
+     },
+     {
+      "from": [
+       0.3,
+       153.6
+      ],
+      "to": [
+       0.3,
+       153.0
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 2.2,
+      "dur": 0.5,
+      "tag": "3 ft"
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -0.4,
+       147.5
+      ],
+      "height": 30,
+      "cue": 2,
+      "delay": 0.9,
+      "dur": 1.8,
+      "tag": "Woods \u00b7 9-iron",
+      "fresh": true
+     },
+     {
+      "from": [
+       -0.4,
+       147.5
+      ],
+      "to": [
+       0,
+       152
+      ],
+      "type": "roll",
+      "hops": 2,
+      "hop_height": 1.2,
+      "cue": 2,
+      "delay": 2.7,
+      "dur": 1.1
+     }
+    ],
+    "finish": "hole",
+    "result": "HOLE-IN-ONE \u00b7 AGE 21",
+    "throw": [
+     {
+      "from": [
+       0,
+       26,
+       18,
+       10
+      ],
+      "to": [
+       0,
+       14,
+       12,
+       8
+      ],
+      "cue": 3,
+      "delay": 0.3,
+      "dur": 2.8,
+      "n": 46,
+      "height": 6,
+      "seed": 5
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 1.8,
+      "at": [
+       0,
+       150
+      ],
+      "scale": 2.2,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1180
+      ]
+     },
+     {
+      "cue": 2,
+      "delay": 0.2,
+      "scale": 1.0,
+      "dur": 0.6
+     },
+     {
+      "cue": 2,
+      "delay": 2.3,
+      "at": [
+       0,
+       150
+      ],
+      "scale": 2.2,
+      "dur": 0.6,
+      "screen": [
+       540,
+       1180
+      ]
+     },
+     {
+      "cue": 3,
+      "delay": 0.4,
+      "at": [
+       0,
+       22
+      ],
+      "scale": 1.7,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1330
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Four aces, an ace at seventy-one, or the beer-can shower? Comment the craziest.",
+    "And send this to the friend still waiting for their first."
+   ],
+   "headline": [
+    "Which ace is",
+    "the *CRAZIEST*?"
+   ],
+   "chip": "Comment 1, 2 or 3",
+   "notes": [
+    "Send this to the friend",
+    "*still waiting for their first.*"
+   ]
+  }
+ ]
+}

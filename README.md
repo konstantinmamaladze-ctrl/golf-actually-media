@@ -135,3 +135,6 @@ Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `label
 - `replay` extras: hole `"cacti": true` (desert), `"boulder": {"at", "r", "moves": [{"cue", "delay", "dur", "by"}]}`, people `"push": true`,
   `"reveal": {"at": [x, y, rx, ry], "cue"}` (glowing outline), `"club"` (iron resting on the ground), `"flag_h"` (flag height factor), `"cup_px"`.
 - `replay` prop (2026-12-22): `"cars": [[x, y, length_yd, colour_k, face]]` parked saloon cars (e.g. a spectator car park); see `specs/2026-12-22-a.json`.
+- `replay` prop (2026-12-23): `"throw": [{"from": [x, y, rx, ry], "to": [x, y, rx, ry], "cue", "delay", "dur", "n", "height", "seed"}]` — a crowd showering
+  the tee/green with beer cans, paper cups and caps (celebrations); see `specs/2026-12-23-a.json`. Several aces in one scene: give each holed roll
+  `"caught": true` (ball vanishes in the cup) and the next shot `"fresh": true`; `"finish": "hole"` only on the last one.

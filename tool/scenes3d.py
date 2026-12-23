@@ -1121,6 +1121,39 @@ def make_replay(spec, dur, cues=None):
                 if rn_ and 0 < k_ < 1:
                     y_ -= abs(math.sin(t * 16)) * 0.5 * P.scale(q_[1])
                 _person(d, x_, y_, o_.get("size", 3.2) * P.scale(o_["at"][1]), o_.get("k", 0), o_.get("sit", False), o_.get("cup", False))
+        # throw: [{"from": [x, y, rx, ry], "to": [x, y, rx, ry], "cue", "delay", "dur", "n", "height", "seed"}]
+        # a shower of beer cans and paper cups tossed from the crowd area onto the tee / green (celebrations)
+        for th_ in spec.get("throw", []):
+            t0_ = cues[min(th_.get("cue", 0), len(cues) - 1)] + th_.get("delay", 0)
+            if t < t0_:
+                continue
+            rg_ = random.Random(th_.get("seed", 3)); span_ = th_.get("dur", 3.0)
+            fx0, fy0, frx, fry = th_["from"]; tx0, ty0, trx, try_ = th_["to"]
+            for j_ in range(th_.get("n", 40)):
+                st_ = t0_ + rg_.uniform(0, span_ * 0.7); fl_ = rg_.uniform(0.9, 1.5)
+                ax_, ay_ = fx0 + rg_.uniform(-frx, frx), fy0 + rg_.uniform(-fry, fry)
+                bx_, by_ = tx0 + rg_.uniform(-trx, trx), ty0 + rg_.uniform(-try_, try_)
+                hz_ = th_.get("height", 6) * rg_.uniform(0.6, 1.3); kind_ = rg_.random(); spin_ = rg_.uniform(-14, 14)
+                k_ = (t - st_) / fl_
+                if k_ < 0:
+                    continue
+                k_ = min(1.0, k_)
+                x_, y_ = P(ax_ + (bx_ - ax_) * k_, ay_ + (by_ - ay_) * k_, hz_ * 4 * k_ * (1 - k_))
+                q_ = max(7.0, 0.9 * P.scale(ay_ + (by_ - ay_) * k_))
+                a_ = (spin_ * (t - st_)) if k_ < 1 else spin_
+                ca_, sa_ = math.cos(a_), math.sin(a_)
+                hw_, hh_ = (0.33 * q_, 0.55 * q_)
+                poly_ = [(x_ + ca_ * px_ - sa_ * py_, y_ + sa_ * px_ + ca_ * py_) for px_, py_ in ((-hw_, -hh_), (hw_, -hh_), (hw_, hh_), (-hw_, hh_))]
+                if kind_ < 0.45:                           # beer can: silver body with a coloured band
+                    d.polygon(poly_, fill=(206, 212, 220, 255))
+                    mid_ = [(x_ + ca_ * px_ - sa_ * py_, y_ + sa_ * px_ + ca_ * py_) for px_, py_ in ((-hw_, -0.2 * hh_), (hw_, -0.2 * hh_), (hw_, 0.3 * hh_), (-hw_, 0.3 * hh_))]
+                    d.polygon(mid_, fill=((30, 80, 170) if j_ % 2 else (200, 40, 40)) + (255,))
+                elif kind_ < 0.85:                         # paper cup, slightly tapered
+                    cup_ = [(x_ + ca_ * px_ - sa_ * py_, y_ + sa_ * px_ + ca_ * py_) for px_, py_ in ((-1.1 * hw_, -hh_), (1.1 * hw_, -hh_), (0.7 * hw_, hh_), (-0.7 * hw_, hh_))]
+                    d.polygon(cup_, fill=(246, 246, 240, 255), outline=(170, 170, 165, 255))
+                else:                                      # cap
+                    d.pieslice([x_ - 0.6 * q_, y_ - 0.5 * q_, x_ + 0.6 * q_, y_ + 0.5 * q_], 180, 360, fill=_SHIRTS[j_ % len(_SHIRTS)] + (255,))
+                    d.line([(x_, y_), (x_ + 0.9 * q_ * ca_, y_ + 0.9 * q_ * sa_ * 0.3)], fill=_SHIRTS[j_ % len(_SHIRTS)] + (255,), width=max(2, int(q_ * 0.18)))
         # reveal: {"at": [x, y, rx, ry], "cue", "delay"}: glowing outline (e.g. a bunker nobody recognised)
         rv = spec.get("reveal")
         if rv:

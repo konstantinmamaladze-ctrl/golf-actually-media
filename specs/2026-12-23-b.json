@@ -1,0 +1,257 @@
+{
+ "filename": "Golf banned this putter for 40 years",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 29,
+ "thumbnail": {
+  "bg": {
+   "kind": "putt",
+   "tod": "morning",
+   "seed": 3,
+   "ppi": 14,
+   "cup": [
+    700,
+    1380
+   ],
+   "shots": [
+    {
+     "pts": [
+      [
+       -28,
+       46
+      ],
+      [
+       -20,
+       30
+      ],
+      [
+       -8,
+       10
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "cue": 1,
+     "delay": 0.8,
+     "dur": 2.6,
+     "ease": 2.2,
+     "club": true,
+     "holed": true
+    }
+   ],
+   "labels": []
+  },
+  "t": 6.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "BANNED",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "FOR 40 YEARS?!",
+    "color": "accent",
+    "size": 130
+   }
+  ],
+  "chip": "Golf gear that got banned",
+  "chip_y": 1600
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "This putter won a championship. Then Britain banned it, for over forty years.",
+    "Golf gear that got banned."
+   ],
+   "top": "THIS PUTTER WON.",
+   "punch": "THEN: BANNED.",
+   "sub": "Golf gear that got banned.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "morning"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "BRITISH AMATEUR, 1904",
+   "headline": [
+    "A borrowed",
+    "*PUTTER*."
+   ],
+   "lines": [
+    "Nineteen-oh-four. The day before the British Amateur, Walter Travis borrows a friend's odd putter, with the shaft in the middle of the head.",
+    "He wins it largely on the greens. The first American ever to win the British Amateur."
+   ],
+   "bg": {
+    "kind": "putt",
+    "tod": "morning",
+    "seed": 3,
+    "ppi": 14,
+    "cup": [
+     700,
+     1380
+    ],
+    "label": "Royal St George's \u00b7 1904 British Amateur",
+    "shots": [
+     {
+      "pts": [
+       [
+        -28,
+        46
+       ],
+       [
+        -20,
+        30
+       ],
+       [
+        -8,
+        10
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "cue": 1,
+      "delay": 0.8,
+      "dur": 2.6,
+      "ease": 2.2,
+      "club": true,
+      "holed": true
+     }
+    ],
+    "labels": [],
+    "result": {
+     "text": "FIRST AMERICAN CHAMPION",
+     "cue": 1,
+     "delay": 3.8
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE BAN, 1910",
+   "headline": [
+    "Legal in the U.S.,",
+    "*BANNED* in Britain."
+   ],
+   "lines": [
+    "In nineteen-ten, Britain's R and A banned center-shafted mallet putters like it.",
+    "America's USGA never did. So for over forty years, it was legal in America, and illegal in Britain.",
+    "Until both sides agreed one rulebook, in nineteen fifty-two."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "1910\u20131952",
+    "label": "R&A ban on center-shafted putters",
+    "cue": 0,
+    "delay": 2.5,
+    "note": {
+     "text": "Always legal under the USGA.",
+     "cue": 1,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "POLARA, 1977",
+   "headline": [
+    "The ball that",
+    "*WON'T SLICE*."
+   ],
+   "lines": [
+    "Nineteen seventy-seven: the Polara ball. Its dimple pattern wasn't symmetrical, so it hooked and sliced far less.",
+    "So in nineteen eighty-one, golf added a rule: a ball must fly like a perfectly symmetrical one.",
+    "Polara sued. The USGA settled, for about one point four million dollars."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "$1.4M",
+    "label": "USGA settlement with Polara",
+    "cue": 2,
+    "delay": 1.5,
+    "note": {
+     "text": "Symmetry rule since 1981",
+     "cue": 2,
+     "delay": 3.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "sunset",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ANCHORING, 2016",
+   "headline": [
+    "4 of 6 majors,",
+    "then *BANNED*."
+   ],
+   "lines": [
+    "Then came belly and broom putters, anchored to the body. They won four of six majors, from twenty eleven to twenty thirteen.",
+    "From twenty sixteen, anchoring was banned. The long putter? Still legal, as long as it doesn't touch your body."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "2011 PGA \u00b7 *Bradley*",
+      "cue": 0,
+      "delay": 4.2
+     },
+     {
+      "text": "2012 U.S. Open \u00b7 *Simpson*",
+      "cue": 0,
+      "delay": 4.8
+     },
+     {
+      "text": "2012 Open \u00b7 *Els*",
+      "cue": 0,
+      "delay": 5.4
+     },
+     {
+      "text": "2013 Masters \u00b7 *Scott*",
+      "cue": 0,
+      "delay": 6.0
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 4
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Should golf have banned the belly putter? Comment yes or no.",
+    "And send this to the friend who always blames the putter."
+   ],
+   "headline": [
+    "Ban the",
+    "*BELLY PUTTER*?"
+   ],
+   "chip": "Comment YES or NO",
+   "notes": [
+    "Send this to the friend who",
+    "*always blames the putter.*"
+   ]
+  }
+ ]
+}

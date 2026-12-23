@@ -1,347 +1,368 @@
 {
-  "requests": [],
-  "made": [
-    {
-      "date": "2026-12-07",
-      "title": "Golf facts that sound fake",
-      "topics": [
-        "Alan Shepard hit golf balls on the Moon (Apollo 14, 1971)",
-        "Scotland banned golf in 1457 (repeated 1471, 1491)",
-        "Featherie balls stuffed with feathers for 200+ years until gutta-percha in 1848",
-        "A smooth ball flies about half as far as a dimpled one (300-500 dimples)"
-      ],
-      "video": "2026-12-07-golf-facts-that-sound-fake.mp4"
-    },
-    {
-      "date": "2026-12-07",
-      "title": "How rare is a hole-in-one",
-      "topics": [
-        "Hole-in-one odds: average golfer 1 in 12,500 per par 3",
-        "Low handicapper ~1 in 5,000; tour pro ~1 in 3,000",
-        "Two players in the same group acing the same hole: 1 in 17 million",
-        "Two aces in one round: 1 in 67 million (Brian Harman, 2015 Barclays)"
-      ],
-      "video": "2026-12-07-how-rare-is-a-hole-in-one.mp4"
-    },
-    {
-      "date": "2026-12-08",
-      "title": "Rule mistakes that cost pros big",
-      "topics": [
-        "Ian Woosnam 15 clubs (spare driver) at the 2001 Open: 2-stroke penalty, finished T3",
-        "Roberto De Vicenzo signed for a 4 instead of a birdie 3 on 17 at the 1968 Masters, missed playoff by one (Bob Goalby won)",
-        "Craig Stadler DQ'd for kneeling on a towel (building a stance) at Torrey Pines 1987, lost $37,000; cut the tree down in 1995"
-      ],
-      "video": "2026-12-08-rule-mistakes-that-cost-pros-big.mp4"
-    },
-    {
-      "date": "2026-12-08",
-      "title": "Golf myth or fact",
-      "topics": [
-        "Myth: GOLF = 'Gentlemen Only, Ladies Forbidden' (word likely from Dutch kolf, 'club')",
-        "Myth: 18 holes because a bottle of Scotch holds 18 shots (St Andrews went 22 -> 18 holes in 1764)",
-        "Fact: 4.25-inch hole traces to Musselburgh's 1829 hole cutter; R&A standard since 1891",
-        "Fact: ball overhanging the hole - reasonable time to reach it plus 10 seconds, later drop = 1-stroke penalty (Rule 13.3)"
-      ],
-      "video": "2026-12-08-golf-myth-or-fact.mp4"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "Golf rules that sound fake",
-      "topics": [
-        "Ball search time cut from 5 to 3 minutes in 2019 (Rule 18.2)",
-        "Relief drops from knee height since 2019 (previously shoulder height)",
-        "Putting with the flagstick in: no penalty if the ball hits it (since 2019)",
-        "Ball accidentally hitting yourself/caddie/equipment: no penalty; accidental double hit counts as one stroke"
-      ],
-      "video": "2026-12-09-golf-rules-that-sound-fake.mp4"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "The golf ball has a speed limit",
-      "topics": [
-        "Ball max weight 1.620 oz (45.93 g), min diameter 1.680 in, no maximum size",
-        "Overall Distance Standard: 317 yards + 3-yard tolerance at 120 mph robot clubhead speed",
-        "Ball rollback: 125 mph test announced Dec 2023 (longest hitters -13-15 yds); June 2026 put on hold until January 2030",
-        "Driver head max 460 cc; max club length 48 inches (except putters)"
-      ],
-      "video": "2026-12-09-the-golf-ball-has-a-speed-limit.mp4"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "The first Open paid zero prize money",
-      "topics": [
-        "First Open Championship, 17 Oct 1860 at Prestwick: 8 professionals, 3 rounds of a 12-hole course in one day",
-        "1860 prize: red Morocco leather Challenge Belt, no prize money; Willie Park Sr won by 2 strokes, kept belt until next Open",
-        "Belt kept outright after 3 straight wins: Young Tom Morris 1868-1870; no Open in 1871; Claret Jug followed",
-        "Young Tom Morris won at 17 (1868), youngest major champion; father 2nd; Old Tom won 1867 at 46, oldest Open champion"
-      ],
-      "video": "2026-12-10-the-first-open-paid-zero-prize-money.mp4"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "The Masters by the numbers",
-      "topics": [
-        "Masters pimento cheese sandwich $1.50 (since 2002; 30 cents in 1934); beer/wine $6 top price (2026)",
-        "Green jacket: members from 1937, first champion's jacket Sam Snead 1949; only defending champion takes it off grounds",
-        "Masters patrons may not carry phones; Mark Calcavecchia reportedly removed in 2026 for using one",
-        "Augusta National sits on former Fruitland Nurseries (Berckmans family, 1858-1918); Fruitland Manor became clubhouse; first Masters 1934"
-      ],
-      "video": "2026-12-10-the-masters-by-the-numbers.mp4"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "She won the Olympics and never knew",
-      "topics": [
-        "Margaret Abbott won the 1900 Paris Olympic women's golf (9 holes, 47, by 2 strokes), prize a porcelain bowl; died 1955 never knowing it was the Olympics; researcher Paula Welch uncovered it (published 1982)",
-        "Her mother Mary Abbott played the same event, tied 7th (65)",
-        "1904 St. Louis Olympic golf: 74 Americans + 3 Canadians; George Lyon (Canada, 46) won and walked the length of the dinner room on his hands",
-        "Golf absent from the Olympics for 112 years (1904 St. Louis to 2016 Rio)"
-      ],
-      "video": "2026-12-11-she-won-the-olympics-and-never-knew.mp4"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "How rare is an albatross",
-      "topics": [
-        "Albatross/double eagle odds: est. 6 million to 1 (Double Eagle Club); Dean Knuth says ~1 in a million",
-        "Only 4 albatrosses in Masters history, one per par 5: Sarazen 1935 (15, 4-wood from 235 yds, then won 36-hole playoff vs Craig Wood), Devlin 1967 (8), Maggert 1994 (13), Oosthuizen 2012 (2)",
-        "Condor (hole-in-one on a par 5): about 5 recorded; longest Mike Crean, 517-yard 9th at Green Valley Ranch, Denver, 2002, with a driver"
-      ],
-      "video": "2026-12-11-how-rare-is-an-albatross.mp4"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "The golf tee was invented by a dentist",
-      "topics": [
-        "Before tees: golfers shaped mounds of wet sand; courses supplied a box of sand at each hole, shaped by hand or cone mold",
-        "George F. Grant, Boston dentist, 2nd African American Harvard Dental School graduate, patented wooden tee with rubber top, US 638,920, Dec 12, 1899",
-        "Grant never marketed the tee, handed them to friends; USGA recognized him as original inventor of the wooden tee in 1991",
-        "Dentist William Lowell's Reddy Tee (early 1920s), first stained green then red; paid Walter Hagen and Joe Kirkwood to use/leave them; $100,000 in sales by 1925"
-      ],
-      "video": "2026-12-12-the-golf-tee-was-invented-by-a-dentist.mp4"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "The longest golf hole is a par 7",
-      "topics": [
-        "Longest golf hole: Gunsan Country Club (South Korea) 3rd hole, par 7, ~1,097 yards (1,004 m); longest in US: Meadow Farms (Va.) 12th, 841-yard par 6",
-        "Longest course (Guinness): Jade Dragon Snow Mountain Golf Club, Lijiang, China, 8,548 yards par 72, 711-yard par-5 5th, ~10,800 ft altitude, oxygen in carts",
-        "Lowest course: Furnace Creek, Death Valley, 5th green 214 ft below sea level; often 120F in hottest months"
-      ],
-      "video": "2026-12-12-the-longest-golf-hole-is-a-par-7.mp4"
-    },
-    {
-      "date": "2026-12-13",
-      "title": "Golfers used to carry 30+ clubs",
-      "topics": [
-        "No club limit before 1938: Ouimet won 1913 U.S. Open with 7 clubs; 1935 U.S. Open average 18 clubs, one entrant 32 (right- and left-handed sets)",
-        "Lawson Little (U.S. & British Amateurs 1934 and 1935) carried up to 31 clubs by some reports (others 25/26); caddies lugged two bags",
-        "14-club limit: USGA 1938, R&A 1939, to restore shotmaking / stop buying shots in the pro shop",
-        "Rule 4.1b today: 2 strokes per hole, max 4 per round in stroke play; no minimum number of clubs"
-      ],
-      "video": "2026-12-13-golfers-used-to-carry-30-clubs-v2.mp4"
-    },
-    {
-      "date": "2026-12-13",
-      "title": "A 64-year-old hit a 515-yard drive",
-      "topics": [
-        "Mike Austin 515-yard drive, 1974 U.S. National Seniors Open, Las Vegas (Winterwood, 450-yd par-4 5th), age 64, 65 yds past the flag; Guinness longest drive in competition",
-        "Austin used a persimmon driver with steel shaft, balata ball, ~25-27 mph tailwind",
-        "PGA Tour ShotLink record: Davis Love III 476 yds (2004 Mercedes, Kapalua); Max Homa 477 yds (2024 Sentry)",
-        "Carl Cooper 1992 Texas Open: drive rolled down a cart path behind the 12th green, caddie measured 787 yds, unofficial; made double bogey"
-      ],
-      "video": "2026-12-13-a-64-year-old-hit-a-515-yard-drive-v2.mp4"
-    },
-    {
-      "date": "2026-12-14",
-      "title": "A 447-yard hole-in-one",
-      "topics": [
-        "Longest straight hole-in-one (Guinness): Bob Mitera, 21, 10th hole Miracle Hill, Omaha, 447-yd par 4, Oct 7 1965, ~50 mph gusts downwind, 50-ft drop-off, landed ~75 yds short and rolled in",
-        "Andrew Magee 2001 Phoenix Open R1, 17th TPC Scottsdale 332-yd par 4, driver deflected off Tom Byrum's putter into the hole: only par-4 ace in PGA Tour history",
-        "Gus Andreone ace at 103 (Dec 2014), 113-yd 14th, Palm Aire CC Lakes Course, Sarasota, with a driver; his 8th ace, first in 1939; oldest ace"
-      ],
-      "video": "2026-12-14-a-447-yard-hole-in-one.mp4"
-    },
-    {
-      "date": "2026-12-14",
-      "title": "Your drive is decided in half a millisecond",
-      "topics": [
-        "Club-ball contact lasts about 500 microseconds (half a millisecond); ball stores energy like a spring (USGA)",
-        "Impact force upwards of 3,000 lb, like 12 full-size refrigerators / 30x a hammer on a nail (USGA)",
-        "Spin: PGA Tour driver avg 2,686 rpm, pitching wedge 9,304 rpm (Trackman 2022)",
-        "Spring-like effect (COR) limit unchanged since 1998; pendulum CT test since 2004; 5 Tour players reportedly failed CT test before 2019 Safeway Open"
-      ],
-      "video": "2026-12-14-your-drive-is-decided-in-half-a-millisecond.mp4"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "A pro made a 19 on one hole",
-      "topics": [
-        "Sergio Garcia 13 on the par-5 15th, 2018 Masters R1 (defending champ): 322-yd drive, 205 to the pin, 5 balls in the water (wedges spun back), one-putt 13, ties Masters single-hole record (Nakajima 1978, Weiskopf 1980)",
-        "Kevin Na 16 on the par-4 9th, TPC San Antonio, 2011 Valero Texas Open R1: drive into woods, unplayable, re-teed into woods again, ball ricocheted off a tree and hit him; highest par-4 score in PGA Tour history",
-        "John Daly 18 on Bay Hill's 543-yd par-5 6th, 1998: six balls into the lake (driver then 3-woods), across with his 13th shot, bunker, blast, two putts",
-        "John Daly 19 on the par-5 12th at the 2025 Sanford International (Minnehaha CC, Sioux Falls), seven balls in the hazard, up-and-down; PGA Tour Champions single-hole record"
-      ],
-      "video": "2026-12-15-a-pro-made-a-19-on-one-hole.mp4"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "The home of golf closes every Sunday",
-      "topics": [
-        "St Andrews Old Course closed to golf every Sunday, used as a park (dog walks, picnics); Old Tom Morris said to preach 'even if the golfers don't need a rest, the course does'",
-        "Old Course double greens: only holes 1, 9, 17, 18 have their own green; other 14 share 7 double greens; 7th/11th green 112 yards wide",
-        "Old Course played clockwise until the 19th century, now anticlockwise, still reversed on special occasions; why many bunkers are hidden from the tee",
-        "Old Course has 110+ bunkers (112 per most sources), many named: Hell Bunker ~300 sq yd and up to 10 ft deep, the Coffins on the 13th"
-      ],
-      "video": "2026-12-15-the-home-of-golf-closes-every-sunday.mp4"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "A 401-foot putt went in",
-      "topics": [
-        "Ian Poulter eagle on the par-4 9th, Old Course, 150th Open R1 (2022): drive just off the green, holed a 160+ ft putt (reported 160-162 ft)",
-        "Fergus Muir, 66, putted from the tee on the 144-yd par-3 5th, Eden Course St Andrews, 6 Nov 2001: 375-ft ace with an 80-year-old hickory putter; Guinness record (accepted 2003)",
-        "395-ft putt in Australia (Point Walter, 5th hole, Feb 2017, How Ridiculous/Brett Stanford) broke Muir's record",
-        "Jay Stocki 401 ft 2 in putt, The Baths putting course, Blackwolf Run, Kohler, Wis., Sept 2023: his 238th try, group hit 1,944 putts over two days; Guinness certified"
-      ],
-      "video": "2026-12-16-a-401-foot-putt-went-in.mp4"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "This hole eats 100,000 balls a year",
-      "topics": [
-        "TPC Sawgrass 17th island green, 137-yd par 3: divers retrieve 100,000+ balls a year (PGA Tour est. 100,000-120,000)",
-        "Island green was an accident: Pete Dye excavated sand around the green for other greens; Alice Dye suggested filling it with water",
-        "2007 Players: 50 balls in the water in round 1, 93 for the week (both records)",
-        "Bob Tway 12 on the 17th, 2005 Players R3: tee ball one-hopped in, 3 more from the drop zone (2 spun back, 1 bounced over), then three-putt; worst score on the hole",
-        "Fred Couples 1999 Players: ball in water, then holed his third shot on the fly from the tee for par"
-      ],
-      "video": "2026-12-16-this-hole-eats-100000-balls-a-year.mp4"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "A 4-year-old made a hole-in-one",
-      "topics": [
-        "David Huggins, age 4, ace with a 3-wood on the 105-yd par-3 6th, Suffolk Golf and Water Park, Bramford (England), 2003; bounced a couple of times and went in",
-        "Soona Lee-Tolley, 5 yrs 103 days, ace on the 125-yd par-3 7th, Manhattan Woods GC, West Nyack NY, 1 July 2007: Guinness youngest female hole-in-one",
-        "Elsie McLean, 102, first ever ace with a driver on the 100-yd par-3 4th, Bidwell Park, Chico CA, April 2007; thought she'd lost the ball; then oldest ace on a regulation course (beat Harold Stilson, 101)"
-      ],
-      "video": "2026-12-17-a-4-year-old-made-a-hole-in-one.mp4"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Your 7-iron used to be a mashie-niblick",
-      "topics": [
-        "Old wood names: play club = driver, brassie ~2-wood (brass soleplate), spoon ~3-wood, baffy ~4-wood",
-        "Old iron names: cleek ~1-2 iron, mashie ~5-iron (French massue), mashie-niblick ~7-iron, niblick ~9-iron ('little nose')",
-        "USGA approved steel shafts 1924; Spalding numbered matched iron sets in the 1930s replaced the names",
-        "Gene Sarazen's sand wedge: Howard Hughes flying lessons, solder on niblick soles, hid it, first used at the 1932 Open at Prince's (won by 5), U.S. Open 2 weeks later; USGA lab loft 58.5 degrees"
-      ],
-      "video": "2026-12-17-your-7-iron-used-to-be-a-mashie-niblick.mp4"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "He hit a golf shot from up a tree",
-      "topics": [
-        "Bernhard Langer, 1981 Benson & Hedges International R3, Fulford 17th (par 4): 9-iron lodged in an ash tree left of the green, climbed 20 ft up, played it onto the green, missed par putt; plaque on the tree; T2 behind Weiskopf",
-        "Sergio Garcia, 2013 Arnold Palmer Invitational R4, Bay Hill par-4 10th: ball ~15 ft up an oak, one-handed backwards shot to the fairway, jumped down ~8 ft, chunked next, double bogey, withdrew",
-        "Bill Haas, 2011 Tour Championship playoff v Hunter Mahan, East Lake 17th (2nd playoff hole): approach from bunker rolled into the lake, half-submerged, splashed to 3 ft for par, won on the next hole, $11.44M total"
-      ],
-      "video": "2026-12-18-he-hit-a-golf-shot-from-up-a-tree.mp4"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "This golf course had real sharks",
-      "topics": [
-        "Carbrook Golf Club (Queensland): six bull sharks entered the lake beside the 14th in 1990s floods, trapped, grew up to 3 m, shark on club logo, golf ball divers refused, last seen 2015",
-        "Brad Fabel, 1998 Players, TPC Sawgrass 17th: seagull took his ball off the green and dropped it in the water; replaced without penalty, three-putt bogey",
-        "Konkola Golf Club, Zambia (SI 1983): scorecard rule for a ball in a hippo footprint (lift and drop) and crocodile warning on 10 holes"
-      ],
-      "video": "2026-12-18-this-golf-course-had-real-sharks.mp4"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "He missed a 1-inch putt and lost The Open by 1",
-      "topics": [
-        "Hale Irwin, 1983 Open R3, Royal Birkdale par-3 14th: birdie putt stopped 1 inch away, putter bounced over the ball on the tap-in (whiff), lost to Tom Watson by one",
-        "I.K. Kim, 2012 Kraft Nabisco, Mission Hills par-5 18th: 1-foot (12-14 in) putt for her first major lipped out; Sun Young Yoo won the playoff with an 18-ft birdie; Kim won the 2017 Women's British Open",
-        "Doug Sanders, 1970 Open, St Andrews 18th: needed a par to win, approach well past the pin, first putt ~3 ft short, pushed a ~30-inch putt right, lost the playoff to Jack Nicklaus by one (73-72); 'sometimes it doesn't cross my mind for a full five minutes'"
-      ],
-      "video": "2026-12-19-he-missed-a-1-inch-putt-and-lost-the-open-by-1.mp4"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "This golf shot takes 1 hour to land",
-      "topics": [
-        "Tornio Golf (Green Zone), Finland/Sweden: border and time zone line cross the 126-yd par-3 6th; a shot from Sweden lands an hour later by the clock ('one hour and five seconds')",
-        "Coeur d'Alene Resort 14th (Idaho): floating green, 4+ million lb, moved on cables, 90-220 yds, boat to the green, ~28,000 balls a year in the lake",
-        "Camp Bonifas one-hole course by the Korean DMZ: 192-yd par 3, minefields on three sides, Sports Illustrated 1988 'most dangerous hole in golf', reportedly a shot set off a mine",
-        "Extreme 19th, Legend Golf & Safari Resort (South Africa): ~400-yd par 3, helicopter to the tee, ~1,300 ft drop, Africa-shaped green, 20+ s hang time, closed 2019, reopened May 2026"
-      ],
-      "video": "2026-12-19-this-golf-shot-takes-1-hour-to-land.mp4"
-    },
-    {
-      "date": "2026-12-20",
-      "title": "Bomb goes off mid-swing? 1-stroke penalty",
-      "topics": [
-        "Richmond Golf Club (London) 1940: seven temporary wartime rules (take cover without penalty, red flags at delayed-action bombs 'at a reasonably, but not guaranteed, safe distance', ball moved by enemy action replaced free, ball in a crater lifted and dropped free, simultaneous explosion = play another ball, penalty one stroke)",
-        "Augusta National in WWII: no Masters 1943-45, cattle and turkeys on the course, cattle ate azaleas and tree bark, 42 German prisoners of war helped repair it",
-        "Dec 1941 rubber rationing: Abercrombie & Fitch in New York sold out 24,000 golf balls the next morning",
-        "WWII ball shortage: draining a lake at Black Rock Course, Atlanta, yielded 16,000 balls for reprocessing (TIME, May 1945)"
-      ],
-      "video": "2026-12-20-bomb-mid-swing-1-stroke-penalty.mp4"
-    },
-    {
-      "date": "2026-12-20",
-      "title": "His tee shot landed in a fan's pocket",
-      "topics": [
-        "Rory McIlroy, 2014 Tour Championship R2, East Lake 14th (442-yd par 4): drive hit a tree and dropped into a spectator's shorts pocket; 'I know how sweaty my pockets are'; free drop, 145 yds onto the green, two putts, par",
-        "Adam Schenk, 2024 American Express R1, PGA West Stadium 16th (578-yd par 5): 264-yd second shot off a fan's chest into his vodka cranberry; 'I owe you a drink'; free drop, pitch to 10 ft, birdie",
-        "Brooks Koepka, 2021 Farmers Insurance Open R2, Torrey Pines North par-4 16th: drive on the fly into a cameraman's spare boot on a cart; 'I ain't sticking my hand in there'; free drop, up and down for par"
-      ],
-      "video": "2026-12-20-his-tee-shot-landed-in-a-fans-pocket.mp4"
-    },
-    {
-      "date": "2026-12-21",
-      "title": "Fans moved a 1-ton boulder for Tiger",
-      "topics": [
-        "Tiger Woods, 1999 Phoenix Open R4, TPC Scottsdale par-5 13th: drive left behind a one-ton boulder, ruled a loose impediment ('You can have all the help you want', official Orlando Pope), about a dozen fans rolled it away; greenside bunker, blast to 3 ft, birdie; finished 3rd",
-        "Rickie Fowler, 2019 Phoenix Open R4, TPC Scottsdale 11th (483-yd par 4): led by five, 33-yd pitch ran into the water, then his dropped ball rolled back into the water by itself (second penalty), 17-ft putt for triple bogey 7, still won by two; rule changed in 2023 (ball replaced, no penalty)",
-        "Dustin Johnson, 2010 PGA Championship, Whistling Straits par-4 18th: led by one, drive right into the gallery on trampled sand that was officially a bunker, grounded his club, 2-stroke penalty turned 5 into 7, missed the Kaymer-Watson playoff, tied 5th; 4-iron from 230 yds"
-      ],
-      "video": "2026-12-21-fans-moved-a-1-ton-boulder-for-tiger.mp4"
-    },
-    {
-      "date": "2026-12-21",
-      "title": "This golf hole was 1,250 miles long",
-      "topics": [
-        "T. H. Oyler's bet (Kent, England, 1898 or early 1900s, sources differ): Linton Park near Maidstone to Littlestone in under 2,000 strokes; 1,087 strokes, ~35 miles, 3 days, 17 lost balls, ball hit a sheep twice",
-        "Andre Tolme golfed across Mongolia (2003-04): 18 holes, par 11,880, 290 over, 509 balls lost, 3-iron, caddie in a Jeep",
-        "Adam Rolston (caddie Ron Rutland) 2017: Mongolia as one hole, Khuiten Peak to the 18th green at Mt Bogd GC Ulaanbaatar, ~1,250 miles, par 14,000, 20,093 shots, 80 days, stray dog joined, last shot a 7-ft putt",
-        "Nullarbor Links, Australia: 18 holes over 1,365 km (850 miles), Kalgoorlie to Ceduna, par 72, crows steal balls"
-      ],
-      "video": "2026-12-21-this-golf-hole-was-1250-miles-long.mp4"
-    },
-    {
-      "date": "2026-12-22",
-      "title": "He made birdie from a car park",
-      "topics": [
-        "Seve Ballesteros, 1979 Open R4, Royal Lytham 16th: drive into a temporary car park under a parked car, free drop, pitched to ~20 ft, birdie; won by 3 over Nicklaus and Crenshaw at 22; Irwin dubbed him the 'Car Park Champion'",
-        "Larry Mize, 1987 Masters playoff (Ballesteros out after three-putting the 10th), 11th hole, 2nd extra hole: 5-iron right of the green, 140-ft chip-in with a 56-degree sand wedge; Norman missed; Augusta native, worked the 3rd-hole scoreboard as a teen",
-        "Bubba Watson, 2012 Masters playoff vs Louis Oosthuizen, 10th hole (2nd extra hole): drive into the right trees, 52-degree gap wedge hooked ~40 yards under a tree to ~10 ft, two-putt par; Oosthuizen bogey"
-      ],
-      "video": "2026-12-22-he-made-birdie-from-a-car-park.mp4"
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Ryder Cup facts that sound fake",
-      "topics": [
-        "Samuel Ryder: St Albans seed merchant (penny seed packets by post), took up golf at about 50 after ill health",
-        "Ryder Cup trophy: gold, ~17 in, 4 lb, cost GBP 250 (Mappin & Webb); figure on top is Abe Mitchell, Ryder's golf coach, not Ryder",
-        "The Concession, 1969 Ryder Cup, Royal Birkdale 18th: Nicklaus conceded Jacklin's ~2-ft putt, first tie in Ryder Cup history 16-16, U.S. retained; captain Sam Snead unhappy",
-        "2025 Ryder Cup: U.S. players paid for the first time, $500,000 each ($300,000 to charity, $200,000 stipend); McIlroy 'I personally would pay for the privilege to play'"
-      ],
-      "video": "2026-12-22-ryder-cup-facts-that-sound-fake.mp4"
-    }
-  ]
+ "requests": [],
+ "made": [
+  {
+   "date": "2026-12-07",
+   "title": "Golf facts that sound fake",
+   "topics": [
+    "Alan Shepard hit golf balls on the Moon (Apollo 14, 1971)",
+    "Scotland banned golf in 1457 (repeated 1471, 1491)",
+    "Featherie balls stuffed with feathers for 200+ years until gutta-percha in 1848",
+    "A smooth ball flies about half as far as a dimpled one (300-500 dimples)"
+   ],
+   "video": "2026-12-07-golf-facts-that-sound-fake.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "How rare is a hole-in-one",
+   "topics": [
+    "Hole-in-one odds: average golfer 1 in 12,500 per par 3",
+    "Low handicapper ~1 in 5,000; tour pro ~1 in 3,000",
+    "Two players in the same group acing the same hole: 1 in 17 million",
+    "Two aces in one round: 1 in 67 million (Brian Harman, 2015 Barclays)"
+   ],
+   "video": "2026-12-07-how-rare-is-a-hole-in-one.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "title": "Rule mistakes that cost pros big",
+   "topics": [
+    "Ian Woosnam 15 clubs (spare driver) at the 2001 Open: 2-stroke penalty, finished T3",
+    "Roberto De Vicenzo signed for a 4 instead of a birdie 3 on 17 at the 1968 Masters, missed playoff by one (Bob Goalby won)",
+    "Craig Stadler DQ'd for kneeling on a towel (building a stance) at Torrey Pines 1987, lost $37,000; cut the tree down in 1995"
+   ],
+   "video": "2026-12-08-rule-mistakes-that-cost-pros-big.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "title": "Golf myth or fact",
+   "topics": [
+    "Myth: GOLF = 'Gentlemen Only, Ladies Forbidden' (word likely from Dutch kolf, 'club')",
+    "Myth: 18 holes because a bottle of Scotch holds 18 shots (St Andrews went 22 -> 18 holes in 1764)",
+    "Fact: 4.25-inch hole traces to Musselburgh's 1829 hole cutter; R&A standard since 1891",
+    "Fact: ball overhanging the hole - reasonable time to reach it plus 10 seconds, later drop = 1-stroke penalty (Rule 13.3)"
+   ],
+   "video": "2026-12-08-golf-myth-or-fact.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Golf rules that sound fake",
+   "topics": [
+    "Ball search time cut from 5 to 3 minutes in 2019 (Rule 18.2)",
+    "Relief drops from knee height since 2019 (previously shoulder height)",
+    "Putting with the flagstick in: no penalty if the ball hits it (since 2019)",
+    "Ball accidentally hitting yourself/caddie/equipment: no penalty; accidental double hit counts as one stroke"
+   ],
+   "video": "2026-12-09-golf-rules-that-sound-fake.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "The golf ball has a speed limit",
+   "topics": [
+    "Ball max weight 1.620 oz (45.93 g), min diameter 1.680 in, no maximum size",
+    "Overall Distance Standard: 317 yards + 3-yard tolerance at 120 mph robot clubhead speed",
+    "Ball rollback: 125 mph test announced Dec 2023 (longest hitters -13-15 yds); June 2026 put on hold until January 2030",
+    "Driver head max 460 cc; max club length 48 inches (except putters)"
+   ],
+   "video": "2026-12-09-the-golf-ball-has-a-speed-limit.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "The first Open paid zero prize money",
+   "topics": [
+    "First Open Championship, 17 Oct 1860 at Prestwick: 8 professionals, 3 rounds of a 12-hole course in one day",
+    "1860 prize: red Morocco leather Challenge Belt, no prize money; Willie Park Sr won by 2 strokes, kept belt until next Open",
+    "Belt kept outright after 3 straight wins: Young Tom Morris 1868-1870; no Open in 1871; Claret Jug followed",
+    "Young Tom Morris won at 17 (1868), youngest major champion; father 2nd; Old Tom won 1867 at 46, oldest Open champion"
+   ],
+   "video": "2026-12-10-the-first-open-paid-zero-prize-money.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "The Masters by the numbers",
+   "topics": [
+    "Masters pimento cheese sandwich $1.50 (since 2002; 30 cents in 1934); beer/wine $6 top price (2026)",
+    "Green jacket: members from 1937, first champion's jacket Sam Snead 1949; only defending champion takes it off grounds",
+    "Masters patrons may not carry phones; Mark Calcavecchia reportedly removed in 2026 for using one",
+    "Augusta National sits on former Fruitland Nurseries (Berckmans family, 1858-1918); Fruitland Manor became clubhouse; first Masters 1934"
+   ],
+   "video": "2026-12-10-the-masters-by-the-numbers.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "She won the Olympics and never knew",
+   "topics": [
+    "Margaret Abbott won the 1900 Paris Olympic women's golf (9 holes, 47, by 2 strokes), prize a porcelain bowl; died 1955 never knowing it was the Olympics; researcher Paula Welch uncovered it (published 1982)",
+    "Her mother Mary Abbott played the same event, tied 7th (65)",
+    "1904 St. Louis Olympic golf: 74 Americans + 3 Canadians; George Lyon (Canada, 46) won and walked the length of the dinner room on his hands",
+    "Golf absent from the Olympics for 112 years (1904 St. Louis to 2016 Rio)"
+   ],
+   "video": "2026-12-11-she-won-the-olympics-and-never-knew.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "How rare is an albatross",
+   "topics": [
+    "Albatross/double eagle odds: est. 6 million to 1 (Double Eagle Club); Dean Knuth says ~1 in a million",
+    "Only 4 albatrosses in Masters history, one per par 5: Sarazen 1935 (15, 4-wood from 235 yds, then won 36-hole playoff vs Craig Wood), Devlin 1967 (8), Maggert 1994 (13), Oosthuizen 2012 (2)",
+    "Condor (hole-in-one on a par 5): about 5 recorded; longest Mike Crean, 517-yard 9th at Green Valley Ranch, Denver, 2002, with a driver"
+   ],
+   "video": "2026-12-11-how-rare-is-an-albatross.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "The golf tee was invented by a dentist",
+   "topics": [
+    "Before tees: golfers shaped mounds of wet sand; courses supplied a box of sand at each hole, shaped by hand or cone mold",
+    "George F. Grant, Boston dentist, 2nd African American Harvard Dental School graduate, patented wooden tee with rubber top, US 638,920, Dec 12, 1899",
+    "Grant never marketed the tee, handed them to friends; USGA recognized him as original inventor of the wooden tee in 1991",
+    "Dentist William Lowell's Reddy Tee (early 1920s), first stained green then red; paid Walter Hagen and Joe Kirkwood to use/leave them; $100,000 in sales by 1925"
+   ],
+   "video": "2026-12-12-the-golf-tee-was-invented-by-a-dentist.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "The longest golf hole is a par 7",
+   "topics": [
+    "Longest golf hole: Gunsan Country Club (South Korea) 3rd hole, par 7, ~1,097 yards (1,004 m); longest in US: Meadow Farms (Va.) 12th, 841-yard par 6",
+    "Longest course (Guinness): Jade Dragon Snow Mountain Golf Club, Lijiang, China, 8,548 yards par 72, 711-yard par-5 5th, ~10,800 ft altitude, oxygen in carts",
+    "Lowest course: Furnace Creek, Death Valley, 5th green 214 ft below sea level; often 120F in hottest months"
+   ],
+   "video": "2026-12-12-the-longest-golf-hole-is-a-par-7.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Golfers used to carry 30+ clubs",
+   "topics": [
+    "No club limit before 1938: Ouimet won 1913 U.S. Open with 7 clubs; 1935 U.S. Open average 18 clubs, one entrant 32 (right- and left-handed sets)",
+    "Lawson Little (U.S. & British Amateurs 1934 and 1935) carried up to 31 clubs by some reports (others 25/26); caddies lugged two bags",
+    "14-club limit: USGA 1938, R&A 1939, to restore shotmaking / stop buying shots in the pro shop",
+    "Rule 4.1b today: 2 strokes per hole, max 4 per round in stroke play; no minimum number of clubs"
+   ],
+   "video": "2026-12-13-golfers-used-to-carry-30-clubs-v2.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "A 64-year-old hit a 515-yard drive",
+   "topics": [
+    "Mike Austin 515-yard drive, 1974 U.S. National Seniors Open, Las Vegas (Winterwood, 450-yd par-4 5th), age 64, 65 yds past the flag; Guinness longest drive in competition",
+    "Austin used a persimmon driver with steel shaft, balata ball, ~25-27 mph tailwind",
+    "PGA Tour ShotLink record: Davis Love III 476 yds (2004 Mercedes, Kapalua); Max Homa 477 yds (2024 Sentry)",
+    "Carl Cooper 1992 Texas Open: drive rolled down a cart path behind the 12th green, caddie measured 787 yds, unofficial; made double bogey"
+   ],
+   "video": "2026-12-13-a-64-year-old-hit-a-515-yard-drive-v2.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "A 447-yard hole-in-one",
+   "topics": [
+    "Longest straight hole-in-one (Guinness): Bob Mitera, 21, 10th hole Miracle Hill, Omaha, 447-yd par 4, Oct 7 1965, ~50 mph gusts downwind, 50-ft drop-off, landed ~75 yds short and rolled in",
+    "Andrew Magee 2001 Phoenix Open R1, 17th TPC Scottsdale 332-yd par 4, driver deflected off Tom Byrum's putter into the hole: only par-4 ace in PGA Tour history",
+    "Gus Andreone ace at 103 (Dec 2014), 113-yd 14th, Palm Aire CC Lakes Course, Sarasota, with a driver; his 8th ace, first in 1939; oldest ace"
+   ],
+   "video": "2026-12-14-a-447-yard-hole-in-one.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Your drive is decided in half a millisecond",
+   "topics": [
+    "Club-ball contact lasts about 500 microseconds (half a millisecond); ball stores energy like a spring (USGA)",
+    "Impact force upwards of 3,000 lb, like 12 full-size refrigerators / 30x a hammer on a nail (USGA)",
+    "Spin: PGA Tour driver avg 2,686 rpm, pitching wedge 9,304 rpm (Trackman 2022)",
+    "Spring-like effect (COR) limit unchanged since 1998; pendulum CT test since 2004; 5 Tour players reportedly failed CT test before 2019 Safeway Open"
+   ],
+   "video": "2026-12-14-your-drive-is-decided-in-half-a-millisecond.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "A pro made a 19 on one hole",
+   "topics": [
+    "Sergio Garcia 13 on the par-5 15th, 2018 Masters R1 (defending champ): 322-yd drive, 205 to the pin, 5 balls in the water (wedges spun back), one-putt 13, ties Masters single-hole record (Nakajima 1978, Weiskopf 1980)",
+    "Kevin Na 16 on the par-4 9th, TPC San Antonio, 2011 Valero Texas Open R1: drive into woods, unplayable, re-teed into woods again, ball ricocheted off a tree and hit him; highest par-4 score in PGA Tour history",
+    "John Daly 18 on Bay Hill's 543-yd par-5 6th, 1998: six balls into the lake (driver then 3-woods), across with his 13th shot, bunker, blast, two putts",
+    "John Daly 19 on the par-5 12th at the 2025 Sanford International (Minnehaha CC, Sioux Falls), seven balls in the hazard, up-and-down; PGA Tour Champions single-hole record"
+   ],
+   "video": "2026-12-15-a-pro-made-a-19-on-one-hole.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The home of golf closes every Sunday",
+   "topics": [
+    "St Andrews Old Course closed to golf every Sunday, used as a park (dog walks, picnics); Old Tom Morris said to preach 'even if the golfers don't need a rest, the course does'",
+    "Old Course double greens: only holes 1, 9, 17, 18 have their own green; other 14 share 7 double greens; 7th/11th green 112 yards wide",
+    "Old Course played clockwise until the 19th century, now anticlockwise, still reversed on special occasions; why many bunkers are hidden from the tee",
+    "Old Course has 110+ bunkers (112 per most sources), many named: Hell Bunker ~300 sq yd and up to 10 ft deep, the Coffins on the 13th"
+   ],
+   "video": "2026-12-15-the-home-of-golf-closes-every-sunday.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "A 401-foot putt went in",
+   "topics": [
+    "Ian Poulter eagle on the par-4 9th, Old Course, 150th Open R1 (2022): drive just off the green, holed a 160+ ft putt (reported 160-162 ft)",
+    "Fergus Muir, 66, putted from the tee on the 144-yd par-3 5th, Eden Course St Andrews, 6 Nov 2001: 375-ft ace with an 80-year-old hickory putter; Guinness record (accepted 2003)",
+    "395-ft putt in Australia (Point Walter, 5th hole, Feb 2017, How Ridiculous/Brett Stanford) broke Muir's record",
+    "Jay Stocki 401 ft 2 in putt, The Baths putting course, Blackwolf Run, Kohler, Wis., Sept 2023: his 238th try, group hit 1,944 putts over two days; Guinness certified"
+   ],
+   "video": "2026-12-16-a-401-foot-putt-went-in.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "This hole eats 100,000 balls a year",
+   "topics": [
+    "TPC Sawgrass 17th island green, 137-yd par 3: divers retrieve 100,000+ balls a year (PGA Tour est. 100,000-120,000)",
+    "Island green was an accident: Pete Dye excavated sand around the green for other greens; Alice Dye suggested filling it with water",
+    "2007 Players: 50 balls in the water in round 1, 93 for the week (both records)",
+    "Bob Tway 12 on the 17th, 2005 Players R3: tee ball one-hopped in, 3 more from the drop zone (2 spun back, 1 bounced over), then three-putt; worst score on the hole",
+    "Fred Couples 1999 Players: ball in water, then holed his third shot on the fly from the tee for par"
+   ],
+   "video": "2026-12-16-this-hole-eats-100000-balls-a-year.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "A 4-year-old made a hole-in-one",
+   "topics": [
+    "David Huggins, age 4, ace with a 3-wood on the 105-yd par-3 6th, Suffolk Golf and Water Park, Bramford (England), 2003; bounced a couple of times and went in",
+    "Soona Lee-Tolley, 5 yrs 103 days, ace on the 125-yd par-3 7th, Manhattan Woods GC, West Nyack NY, 1 July 2007: Guinness youngest female hole-in-one",
+    "Elsie McLean, 102, first ever ace with a driver on the 100-yd par-3 4th, Bidwell Park, Chico CA, April 2007; thought she'd lost the ball; then oldest ace on a regulation course (beat Harold Stilson, 101)"
+   ],
+   "video": "2026-12-17-a-4-year-old-made-a-hole-in-one.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Your 7-iron used to be a mashie-niblick",
+   "topics": [
+    "Old wood names: play club = driver, brassie ~2-wood (brass soleplate), spoon ~3-wood, baffy ~4-wood",
+    "Old iron names: cleek ~1-2 iron, mashie ~5-iron (French massue), mashie-niblick ~7-iron, niblick ~9-iron ('little nose')",
+    "USGA approved steel shafts 1924; Spalding numbered matched iron sets in the 1930s replaced the names",
+    "Gene Sarazen's sand wedge: Howard Hughes flying lessons, solder on niblick soles, hid it, first used at the 1932 Open at Prince's (won by 5), U.S. Open 2 weeks later; USGA lab loft 58.5 degrees"
+   ],
+   "video": "2026-12-17-your-7-iron-used-to-be-a-mashie-niblick.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "He hit a golf shot from up a tree",
+   "topics": [
+    "Bernhard Langer, 1981 Benson & Hedges International R3, Fulford 17th (par 4): 9-iron lodged in an ash tree left of the green, climbed 20 ft up, played it onto the green, missed par putt; plaque on the tree; T2 behind Weiskopf",
+    "Sergio Garcia, 2013 Arnold Palmer Invitational R4, Bay Hill par-4 10th: ball ~15 ft up an oak, one-handed backwards shot to the fairway, jumped down ~8 ft, chunked next, double bogey, withdrew",
+    "Bill Haas, 2011 Tour Championship playoff v Hunter Mahan, East Lake 17th (2nd playoff hole): approach from bunker rolled into the lake, half-submerged, splashed to 3 ft for par, won on the next hole, $11.44M total"
+   ],
+   "video": "2026-12-18-he-hit-a-golf-shot-from-up-a-tree.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "This golf course had real sharks",
+   "topics": [
+    "Carbrook Golf Club (Queensland): six bull sharks entered the lake beside the 14th in 1990s floods, trapped, grew up to 3 m, shark on club logo, golf ball divers refused, last seen 2015",
+    "Brad Fabel, 1998 Players, TPC Sawgrass 17th: seagull took his ball off the green and dropped it in the water; replaced without penalty, three-putt bogey",
+    "Konkola Golf Club, Zambia (SI 1983): scorecard rule for a ball in a hippo footprint (lift and drop) and crocodile warning on 10 holes"
+   ],
+   "video": "2026-12-18-this-golf-course-had-real-sharks.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "He missed a 1-inch putt and lost The Open by 1",
+   "topics": [
+    "Hale Irwin, 1983 Open R3, Royal Birkdale par-3 14th: birdie putt stopped 1 inch away, putter bounced over the ball on the tap-in (whiff), lost to Tom Watson by one",
+    "I.K. Kim, 2012 Kraft Nabisco, Mission Hills par-5 18th: 1-foot (12-14 in) putt for her first major lipped out; Sun Young Yoo won the playoff with an 18-ft birdie; Kim won the 2017 Women's British Open",
+    "Doug Sanders, 1970 Open, St Andrews 18th: needed a par to win, approach well past the pin, first putt ~3 ft short, pushed a ~30-inch putt right, lost the playoff to Jack Nicklaus by one (73-72); 'sometimes it doesn't cross my mind for a full five minutes'"
+   ],
+   "video": "2026-12-19-he-missed-a-1-inch-putt-and-lost-the-open-by-1.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "This golf shot takes 1 hour to land",
+   "topics": [
+    "Tornio Golf (Green Zone), Finland/Sweden: border and time zone line cross the 126-yd par-3 6th; a shot from Sweden lands an hour later by the clock ('one hour and five seconds')",
+    "Coeur d'Alene Resort 14th (Idaho): floating green, 4+ million lb, moved on cables, 90-220 yds, boat to the green, ~28,000 balls a year in the lake",
+    "Camp Bonifas one-hole course by the Korean DMZ: 192-yd par 3, minefields on three sides, Sports Illustrated 1988 'most dangerous hole in golf', reportedly a shot set off a mine",
+    "Extreme 19th, Legend Golf & Safari Resort (South Africa): ~400-yd par 3, helicopter to the tee, ~1,300 ft drop, Africa-shaped green, 20+ s hang time, closed 2019, reopened May 2026"
+   ],
+   "video": "2026-12-19-this-golf-shot-takes-1-hour-to-land.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Bomb goes off mid-swing? 1-stroke penalty",
+   "topics": [
+    "Richmond Golf Club (London) 1940: seven temporary wartime rules (take cover without penalty, red flags at delayed-action bombs 'at a reasonably, but not guaranteed, safe distance', ball moved by enemy action replaced free, ball in a crater lifted and dropped free, simultaneous explosion = play another ball, penalty one stroke)",
+    "Augusta National in WWII: no Masters 1943-45, cattle and turkeys on the course, cattle ate azaleas and tree bark, 42 German prisoners of war helped repair it",
+    "Dec 1941 rubber rationing: Abercrombie & Fitch in New York sold out 24,000 golf balls the next morning",
+    "WWII ball shortage: draining a lake at Black Rock Course, Atlanta, yielded 16,000 balls for reprocessing (TIME, May 1945)"
+   ],
+   "video": "2026-12-20-bomb-mid-swing-1-stroke-penalty.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "His tee shot landed in a fan's pocket",
+   "topics": [
+    "Rory McIlroy, 2014 Tour Championship R2, East Lake 14th (442-yd par 4): drive hit a tree and dropped into a spectator's shorts pocket; 'I know how sweaty my pockets are'; free drop, 145 yds onto the green, two putts, par",
+    "Adam Schenk, 2024 American Express R1, PGA West Stadium 16th (578-yd par 5): 264-yd second shot off a fan's chest into his vodka cranberry; 'I owe you a drink'; free drop, pitch to 10 ft, birdie",
+    "Brooks Koepka, 2021 Farmers Insurance Open R2, Torrey Pines North par-4 16th: drive on the fly into a cameraman's spare boot on a cart; 'I ain't sticking my hand in there'; free drop, up and down for par"
+   ],
+   "video": "2026-12-20-his-tee-shot-landed-in-a-fans-pocket.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Fans moved a 1-ton boulder for Tiger",
+   "topics": [
+    "Tiger Woods, 1999 Phoenix Open R4, TPC Scottsdale par-5 13th: drive left behind a one-ton boulder, ruled a loose impediment ('You can have all the help you want', official Orlando Pope), about a dozen fans rolled it away; greenside bunker, blast to 3 ft, birdie; finished 3rd",
+    "Rickie Fowler, 2019 Phoenix Open R4, TPC Scottsdale 11th (483-yd par 4): led by five, 33-yd pitch ran into the water, then his dropped ball rolled back into the water by itself (second penalty), 17-ft putt for triple bogey 7, still won by two; rule changed in 2023 (ball replaced, no penalty)",
+    "Dustin Johnson, 2010 PGA Championship, Whistling Straits par-4 18th: led by one, drive right into the gallery on trampled sand that was officially a bunker, grounded his club, 2-stroke penalty turned 5 into 7, missed the Kaymer-Watson playoff, tied 5th; 4-iron from 230 yds"
+   ],
+   "video": "2026-12-21-fans-moved-a-1-ton-boulder-for-tiger.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "This golf hole was 1,250 miles long",
+   "topics": [
+    "T. H. Oyler's bet (Kent, England, 1898 or early 1900s, sources differ): Linton Park near Maidstone to Littlestone in under 2,000 strokes; 1,087 strokes, ~35 miles, 3 days, 17 lost balls, ball hit a sheep twice",
+    "Andre Tolme golfed across Mongolia (2003-04): 18 holes, par 11,880, 290 over, 509 balls lost, 3-iron, caddie in a Jeep",
+    "Adam Rolston (caddie Ron Rutland) 2017: Mongolia as one hole, Khuiten Peak to the 18th green at Mt Bogd GC Ulaanbaatar, ~1,250 miles, par 14,000, 20,093 shots, 80 days, stray dog joined, last shot a 7-ft putt",
+    "Nullarbor Links, Australia: 18 holes over 1,365 km (850 miles), Kalgoorlie to Ceduna, par 72, crows steal balls"
+   ],
+   "video": "2026-12-21-this-golf-hole-was-1250-miles-long.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "He made birdie from a car park",
+   "topics": [
+    "Seve Ballesteros, 1979 Open R4, Royal Lytham 16th: drive into a temporary car park under a parked car, free drop, pitched to ~20 ft, birdie; won by 3 over Nicklaus and Crenshaw at 22; Irwin dubbed him the 'Car Park Champion'",
+    "Larry Mize, 1987 Masters playoff (Ballesteros out after three-putting the 10th), 11th hole, 2nd extra hole: 5-iron right of the green, 140-ft chip-in with a 56-degree sand wedge; Norman missed; Augusta native, worked the 3rd-hole scoreboard as a teen",
+    "Bubba Watson, 2012 Masters playoff vs Louis Oosthuizen, 10th hole (2nd extra hole): drive into the right trees, 52-degree gap wedge hooked ~40 yards under a tree to ~10 ft, two-putt par; Oosthuizen bogey"
+   ],
+   "video": "2026-12-22-he-made-birdie-from-a-car-park.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Ryder Cup facts that sound fake",
+   "topics": [
+    "Samuel Ryder: St Albans seed merchant (penny seed packets by post), took up golf at about 50 after ill health",
+    "Ryder Cup trophy: gold, ~17 in, 4 lb, cost GBP 250 (Mappin & Webb); figure on top is Abe Mitchell, Ryder's golf coach, not Ryder",
+    "The Concession, 1969 Ryder Cup, Royal Birkdale 18th: Nicklaus conceded Jacklin's ~2-ft putt, first tie in Ryder Cup history 16-16, U.S. retained; captain Sam Snead unhappy",
+    "2025 Ryder Cup: U.S. players paid for the first time, $500,000 each ($300,000 to charity, $200,000 stipend); McIlroy 'I personally would pay for the privilege to play'"
+   ],
+   "video": "2026-12-22-ryder-cup-facts-that-sound-fake.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Four pros aced the same hole in 2 hours",
+   "topics": [
+    "1989 U.S. Open R2, Oak Hill 6th (167-yd par 3, downhill): Doug Weaver 8:15, Mark Wiebe 9:25, Jerry Pate 9:50, Nick Price 10:05, all 7-irons, balls spun/rolled back into the hole; Golf Digest odds 332,000 to 1; no TV cameras on the hole",
+    "Gene Sarazen, 71, ace with a 5-iron on Royal Troon's Postage Stamp (8th, 126-yd par 3) into the wind, 1973 Open R1, on BBC cameras; next day holed from a bunker for a 2 on the same hole",
+    "Tiger Woods, 21, ace with a 9-iron on the 152-yd 16th at TPC Scottsdale, 1997 Phoenix Open R3 (Saturday), two hops and in after Omar Uresti's 8-iron to 3 ft; fans showered the tee with beer cans and cups"
+   ],
+   "video": "2026-12-23-four-pros-aced-the-same-hole-in-2-hours.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Golf banned this putter for 40 years",
+   "topics": [
+    "Walter Travis won the 1904 British Amateur (Royal St George's) with a borrowed center-shafted Schenectady putter, first American winner",
+    "R&A banned center-shafted mallet putters in 1910; USGA never did; legal again with the 1952 uniform rules (some sources 1951)",
+    "Polara self-correcting ball (1977, asymmetrical dimple pattern): USGA symmetry rule 1981; USGA settled Polara's lawsuit for ~$1.4M ($1.375M, 1985)",
+    "Anchored putting: 4 of 6 majors 2011-13 (Bradley, Simpson, Els, Scott); banned from Jan 1 2016 (Rule 14-1b); long putters still legal unanchored"
+   ],
+   "video": "2026-12-23-golf-banned-this-putter-for-40-years.mp4"
+  }
+ ]
 }
