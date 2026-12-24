@@ -1,0 +1,612 @@
+{
+ "filename": "Two balls hit this flagstick and won the U.S. Open",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 30,
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "day",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "HIT THE PIN.",
+    "color": "white",
+    "size": 150
+   },
+   {
+    "text": "WON THE OPEN.",
+    "color": "accent",
+    "size": 130
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "One hole, three U.S. Opens",
+  "chip_y": 1520
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Same hole. Ten years apart. Two shots hit the flagstick, and both men won the U.S. Open.",
+    "Pebble Beach's seventeenth. All true."
+   ],
+   "top": "SAME HOLE.",
+   "punch": "HIT THE PIN. TWICE.",
+   "sub": "Pebble Beach's 17th. All true.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "U.S. OPEN, 1972",
+   "headline": [
+    "One-iron.",
+    "*HITS THE PIN*."
+   ],
+   "lines": [
+    "Nineteen seventy-two. Jack Nicklaus leads the U.S. Open by three. The seventeenth: two hundred and eighteen yards, dead into the wind.",
+    "One-iron. One hop. It hits the flagstick, and stops two inches away.",
+    "Tap-in birdie. He wins by three."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "seed": 5,
+    "lat": 22,
+    "far": 290,
+    "markers": false,
+    "hole": {
+     "length": 218,
+     "par": 3,
+     "green": [
+      0,
+      216
+     ],
+     "green_r": 11,
+     "fairway_width": 20,
+     "other_greens": [
+      [
+       -11,
+       221,
+       9
+      ],
+      [
+       12,
+       212,
+       9
+      ]
+     ],
+     "bunkers": [
+      [
+       -8,
+       204,
+       9,
+       4
+      ],
+      [
+       22,
+       214,
+       4,
+       5
+      ],
+      [
+       -21,
+       226,
+       4,
+       3
+      ],
+      [
+       -5,
+       232,
+       5,
+       2.2
+      ]
+     ],
+     "water": [
+      [
+       0,
+       262,
+       150,
+       20
+      ],
+      [
+       -70,
+       205,
+       26,
+       70
+      ]
+     ],
+     "trees": false,
+     "label": "Pebble Beach, 17th \u00b7 218-yd par 3 \u00b7 1972 U.S. Open"
+    },
+    "flag": [
+     3,
+     215
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       2.2,
+       207
+      ],
+      "height": 22,
+      "curve": -2,
+      "cue": 1,
+      "delay": 0.2,
+      "dur": 2.2,
+      "tag": "1-iron"
+     },
+     {
+      "from": [
+       2.2,
+       207
+      ],
+      "to": [
+       2.95,
+       214.9
+      ],
+      "type": "roll",
+      "hops": 1,
+      "hop_height": 1.5,
+      "cue": 1,
+      "delay": 2.4,
+      "dur": 0.9,
+      "tag": "1-iron"
+     }
+    ],
+    "result": "BIRDIE \u00b7 WON BY 3",
+    "labels": [
+     {
+      "at": [
+       0,
+       110
+      ],
+      "text": "Dead into the wind",
+      "dx": 0,
+      "dy": -110,
+      "cue": 0,
+      "delay": 4.5,
+      "hold": 2.5,
+      "size": 44
+     },
+     {
+      "at": [
+       3,
+       215
+      ],
+      "text": "2 INCHES",
+      "dx": 0,
+      "dy": -150,
+      "cue": 1,
+      "delay": 3.5,
+      "hold": 2.5,
+      "size": 52,
+      "red": true
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 1.9,
+      "at": [
+       2,
+       212
+      ],
+      "scale": 2.4,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1180
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "U.S. OPEN, 1982",
+   "headline": [
+    "\u201cGet it close.\u201d",
+    "*\u201cI'LL MAKE IT.\u201d*"
+   ],
+   "lines": [
+    "Ten years later, same hole. Tom Watson is tied with Nicklaus, who's already finished.",
+    "His two-iron runs long and left, into deep rough. About sixteen feet, downhill.",
+    "His caddie says: get it close. Watson: I'm not going to get it close. I'm going to make it.",
+    "Sand wedge. It hits the flagstick, and drops.",
+    "Birdie at eighteen too. He beats Nicklaus by two."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "sunset",
+    "seed": 5,
+    "lat": 22,
+    "far": 290,
+    "markers": false,
+    "hole": {
+     "length": 209,
+     "par": 3,
+     "green": [
+      0,
+      216
+     ],
+     "green_r": 11,
+     "fairway_width": 20,
+     "other_greens": [
+      [
+       -11,
+       221,
+       9
+      ],
+      [
+       12,
+       212,
+       9
+      ]
+     ],
+     "bunkers": [
+      [
+       -8,
+       204,
+       9,
+       4
+      ],
+      [
+       22,
+       214,
+       4,
+       5
+      ],
+      [
+       -21,
+       226,
+       4,
+       3
+      ],
+      [
+       -5,
+       232,
+       5,
+       2.2
+      ]
+     ],
+     "water": [
+      [
+       0,
+       262,
+       150,
+       20
+      ],
+      [
+       -70,
+       205,
+       26,
+       70
+      ]
+     ],
+     "trees": false,
+     "label": "Pebble Beach, 17th \u00b7 210-yd par 3 \u00b7 1982 U.S. Open"
+    },
+    "flag": [
+     -8,
+     222
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -9.5,
+       219
+      ],
+      "height": 24,
+      "curve": -4,
+      "cue": 1,
+      "delay": 0.2,
+      "dur": 2.2,
+      "tag": "2-iron"
+     },
+     {
+      "from": [
+       -9.5,
+       219
+      ],
+      "to": [
+       -12.5,
+       225
+      ],
+      "type": "roll",
+      "cue": 1,
+      "delay": 2.4,
+      "dur": 0.8,
+      "tag": "2-iron"
+     },
+     {
+      "from": [
+       -12.5,
+       225
+      ],
+      "to": [
+       -10.6,
+       223.6
+      ],
+      "height": 1.0,
+      "cue": 3,
+      "delay": 0.4,
+      "dur": 0.7,
+      "tag": "Sand wedge",
+      "fresh": true
+     },
+     {
+      "from": [
+       -10.6,
+       223.6
+      ],
+      "to": [
+       -8,
+       222
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 1.1,
+      "dur": 1.0,
+      "tag": "Sand wedge"
+     }
+    ],
+    "finish": "hole",
+    "result": "CHIP-IN BIRDIE \u00b7 WON BY 2",
+    "labels": [
+     {
+      "at": [
+       -12.5,
+       225
+      ],
+      "text": "Deep rough \u00b7 ~16 ft",
+      "dx": 0,
+      "dy": -130,
+      "cue": 1,
+      "delay": 3.0,
+      "hold": 3.0,
+      "size": 44
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 1.9,
+      "at": [
+       -10,
+       222
+      ],
+      "scale": 2.6,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1180
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "U.S. OPEN, 2019",
+   "headline": [
+    "A chip from",
+    "*THE GREEN*."
+   ],
+   "lines": [
+    "Twenty nineteen. Gary Woodland leads by two. His five-iron finds the green, on the far right edge.",
+    "About ninety feet from the hole, with a hump in between.",
+    "So he takes a sixty-four degree wedge, and chips it right off the putting surface.",
+    "Over the hump, to tap-in range. Par. Then birdie at eighteen. He wins by three."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "seed": 5,
+    "lat": 22,
+    "far": 290,
+    "markers": false,
+    "hole": {
+     "length": 220,
+     "par": 3,
+     "green": [
+      0,
+      216
+     ],
+     "green_r": 11,
+     "fairway_width": 20,
+     "other_greens": [
+      [
+       -11,
+       221,
+       9
+      ],
+      [
+       12,
+       212,
+       9
+      ]
+     ],
+     "bunkers": [
+      [
+       -8,
+       204,
+       9,
+       4
+      ],
+      [
+       22,
+       214,
+       4,
+       5
+      ],
+      [
+       -21,
+       226,
+       4,
+       3
+      ],
+      [
+       -5,
+       232,
+       5,
+       2.2
+      ]
+     ],
+     "water": [
+      [
+       0,
+       262,
+       150,
+       20
+      ],
+      [
+       -70,
+       205,
+       26,
+       70
+      ]
+     ],
+     "trees": false,
+     "label": "Pebble Beach, 17th \u00b7 220-yd par 3 \u00b7 2019 U.S. Open"
+    },
+    "flag": [
+     -10,
+     214
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       17,
+       219
+      ],
+      "height": 24,
+      "curve": 3,
+      "cue": 0,
+      "delay": 3.6,
+      "dur": 2.2,
+      "tag": "5-iron"
+     },
+     {
+      "from": [
+       17,
+       219
+      ],
+      "to": [
+       19,
+       221
+      ],
+      "type": "roll",
+      "cue": 0,
+      "delay": 5.8,
+      "dur": 0.6,
+      "tag": "5-iron"
+     },
+     {
+      "from": [
+       19,
+       221
+      ],
+      "to": [
+       3,
+       217.5
+      ],
+      "height": 3,
+      "cue": 2,
+      "delay": 2.4,
+      "dur": 1.1,
+      "tag": "64\u00b0 wedge",
+      "fresh": true
+     },
+     {
+      "from": [
+       3,
+       217.5
+      ],
+      "to": [
+       -9.4,
+       214.3
+      ],
+      "type": "roll",
+      "cue": 3,
+      "delay": 0.0,
+      "dur": 1.8,
+      "tag": "64\u00b0 wedge"
+     }
+    ],
+    "result": "PAR \u00b7 WON BY 3",
+    "labels": [
+     {
+      "at": [
+       5,
+       218
+      ],
+      "text": "~90 ft \u00b7 over a hump",
+      "dx": 0,
+      "dy": -130,
+      "cue": 1,
+      "delay": 0.3,
+      "hold": 3.5,
+      "size": 44
+     }
+    ],
+    "zoom": [
+     {
+      "cue": 1,
+      "delay": 0.0,
+      "at": [
+       4,
+       217
+      ],
+      "scale": 2.2,
+      "dur": 0.7,
+      "screen": [
+       540,
+       1180
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Nicklaus, Watson or Woodland: which shot was the best? Comment one, two or three.",
+    "And send this to the friend who always says: get it close."
+   ],
+   "headline": [
+    "Which shot was",
+    "the *BEST*?"
+   ],
+   "chip": "Comment 1, 2 or 3",
+   "notes": [
+    "Send this to the friend who",
+    "*always says \u201cget it close.\u201d*"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "filename": "Golf on a frozen sea is real",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 31,
+ "thumbnail": {
+  "bg": {
+   "kind": "ice",
+   "snow": true,
+   "ball": "rest",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "GOLF ON ICE?",
+    "color": "white",
+    "size": 150
+   },
+   {
+    "text": "IT'S REAL.",
+    "color": "accent",
+    "size": 150
+   }
+  ],
+  "chip": "Winter golf facts that sound fake",
+  "chip_y": 1520
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "There's a golf championship played on a frozen sea, between icebergs ten stories tall.",
+    "Winter golf facts that sound fake. All true."
+   ],
+   "top": "ON A FROZEN SEA.",
+   "punch": "GOLF.",
+   "sub": "Winter golf facts that sound fake.",
+   "bg": {
+    "kind": "ice",
+    "ball": "flight",
+    "snow": true,
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "GREENLAND, SINCE 1999",
+   "headline": [
+    "Played on a",
+    "*FROZEN SEA*."
+   ],
+   "lines": [
+    "Oo-mah-nahk, Greenland. About six hundred kilometers north of the Arctic Circle.",
+    "Since nineteen ninety-nine, it has hosted the World Ice Golf Championship. Nine holes, on the frozen fjord.",
+    "And because the ice and the icebergs shift, the course is different every year."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "600 km",
+    "label": "north of the Arctic Circle",
+    "cue": 0,
+    "delay": 2.0,
+    "note": {
+     "text": "World Ice Golf Championship, Uummannaq",
+     "cue": 1,
+     "delay": 1.0
+    }
+   },
+   "bg": {
+    "kind": "ice",
+    "ball": "rest",
+    "seed": 4
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ICE GOLF RULES",
+   "headline": [
+    "The greens",
+    "are *WHITES*."
+   ],
+   "lines": [
+    "The greens are called whites. They're smooth ice, and you can sweep your putting line with a broom.",
+    "The hole is twice the normal width. The balls are colored, so they don't vanish in the snow.",
+    "In March it averages about minus fourteen Celsius, and can hit minus twenty-five."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Greens = *whites*",
+      "cue": 0,
+      "delay": 0.8
+     },
+     {
+      "text": "Hole: *2\u00d7 the width*",
+      "cue": 1,
+      "delay": 0.3
+     },
+     {
+      "text": "Colored *balls*",
+      "cue": 1,
+      "delay": 2.6
+     },
+     {
+      "text": "Avg *\u221214\u00b0C* \u00b7 low *\u221225\u00b0C*",
+      "cue": 2,
+      "delay": 1.0
+     }
+    ]
+   },
+   "bg": {
+    "kind": "ice",
+    "ball": "flight",
+    "ball_color": [
+     255,
+     140,
+     30
+    ],
+    "snow": true,
+    "seed": 6,
+    "bergs": 4
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "ANTARCTICA",
+   "headline": [
+    "A bird took",
+    "your ball? *+1*."
+   ],
+   "lines": [
+    "Antarctica. At New Zealand's Scott Base, people played golf on the sea ice.",
+    "The hazard? Skuas, big brown seabirds that steal golf balls.",
+    "So their local rule says: if a skua carries off your ball, add one shot."
+   ],
+   "bg": {
+    "kind": "ice",
+    "polar": true,
+    "ball": "skua",
+    "ball_color": [
+     255,
+     140,
+     30
+    ],
+    "seed": 5,
+    "bergs": 4,
+    "skua": {
+     "cue": 1,
+     "delay": 0.0,
+     "dur": 7.0
+    }
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AND AT HOME?",
+   "headline": [
+    "Cold air costs",
+    "*YARDS*."
+   ],
+   "lines": [
+    "And your winter round? In TrackMan tests, a drive lost about two yards for every ten degrees Fahrenheit colder.",
+    "So a two-fifty drive at seventy degrees goes about two forty-two at thirty."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Driver at 70\u00b0F",
+      "value": "250 yd",
+      "frac": 1.0,
+      "color": "accent",
+      "cue": 1,
+      "delay": 0.4
+     },
+     {
+      "label": "Driver at 30\u00b0F",
+      "value": "~242 yd",
+      "frac": 0.968,
+      "color": "alt",
+      "cue": 1,
+      "delay": 2.0
+     }
+    ],
+    "note": {
+     "text": "~2 yards per 10\u00b0F (TrackMan tests)",
+     "cue": 1,
+     "delay": 3.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Would you play golf on a frozen sea? Comment yes or no.",
+    "And send this to the friend who still plays in December."
+   ],
+   "headline": [
+    "Golf on a",
+    "*FROZEN SEA*?"
+   ],
+   "chip": "Comment YES or NO",
+   "notes": [
+    "Send this to the friend who",
+    "*still plays in December.*"
+   ],
+   "bg": {
+    "kind": "ice",
+    "ball": "rest",
+    "snow": true,
+    "seed": 3,
+    "ball_color": [
+     236,
+     64,
+     40
+    ]
+   }
+  }
+ ]
+}

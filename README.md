@@ -138,3 +138,10 @@ Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `label
 - `replay` prop (2026-12-23): `"throw": [{"from": [x, y, rx, ry], "to": [x, y, rx, ry], "cue", "delay", "dur", "n", "height", "seed"}]` — a crowd showering
   the tee/green with beer cans, paper cups and caps (celebrations); see `specs/2026-12-23-a.json`. Several aces in one scene: give each holed roll
   `"caught": true` (ball vanishes in the cup) and the next shot `"fresh": true`; `"finish": "hole"` only on the last one.
+
+## `ice` backdrop: golf on a frozen sea (2026-12-24)
+
+`{"kind": "ice", "seed": 3, "polar": false, "ball": "rest" | "flight" | "none" | "skua", "ball_color": [r, g, b], "snow": true, "bergs": 5,
+"skua": {"cue", "delay", "dur"}}` — frozen fjord with icebergs and a smooth-ice "white" with an oversized cup (Greenland ice golf);
+`"polar": true` = flat Antarctic sea ice with a volcano on the horizon. `"ball": "skua"` leaves a coloured ball on the ice until a brown skua swoops
+in and carries it off. See `specs/2026-12-24-b.json`.

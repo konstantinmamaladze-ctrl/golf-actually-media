@@ -417,6 +417,8 @@ def make_bg(spec, dur, idx, cues=None):
         return make_moon(dur, ball=spec.get("ball", True))
     if kind == "hole":
         return make_hole(dur, mode=spec.get("ball", "in"))
+    if kind == "ice":
+        return make_ice(spec, dur, cues)
     tods = ["day", "sunset", "morning"]
     return make_course(dur, tod=spec.get("tod", tods[idx % 3]), seed=spec.get("seed", 1 + idx % 3),
                        ball=spec.get("ball", "rest"))
@@ -1917,5 +1919,172 @@ def make_map(spec, dur, cues=None):
             _tag(f, m["text"].format(v), W / 2 + m.get("dx", 0), m.get("y", 1600 + 90 * i), size=m.get("size", 54), fg=(12, 30, 18) if hot else (255, 255, 255), bg=(222, 255, 90) if hot else (10, 28, 16),
                  alpha=min(1.0, (t - (at(m) if "cue" in m else a0)) / 0.25 + 0.01))
         if spec.get("label"): _tag(f, spec["label"], W / 2, 1850, size=38)
+        return f
+    return bg
+
+
+# ---------------------------------------------------------------- ice: golf on a frozen fjord / polar sea ice (2026-12-24)
+# {"kind": "ice", "seed": 3, "polar": false, "ball": "rest" | "flight" | "none" | "skua" (waits on the ice, the skua carries it off), "ball_color": [235, 60, 40],
+#  "snow": true, "skua": {"cue": 1, "delay": 0.5, "dur": 4.0}, "bergs": 5}
+# polar=false: Greenland fjord (icebergs, glacier mountains); polar=true: flat Antarctic sea ice, volcano on the horizon.
+@lru_cache(None)
+def ice_base(seed=3, polar=False, bergs=5):
+    rng = random.Random(seed)
+    hz = int(BH * 0.42)
+    sky = vgrad(hz + 220, BW, [(0, (34, 62, 120)), (0.55, (128, 170, 214)), (0.9, (226, 214, 222)), (1, (248, 226, 212))])
+    img = Image.new("RGBA", (BW, BH), (0, 0, 0, 255))
+    img.paste(_np2img(sky), (0, 0))
+    sx, sy = int(BW * 0.24), int(hz - 90)
+    g_ = soft_blob((560, 560), (255, 214, 180), 90, 120); _paste(img, g_, sx - 280, sy - 280)
+    g_ = soft_blob((90, 90), (255, 240, 220), 255, 3); _paste(img, g_, sx - 45, sy - 45)
+    for _ in range(5):
+        w = rng.randint(300, 560); h = int(w * rng.uniform(0.12, 0.2))
+        _paste(img, soft_blob((w, h), (250, 236, 240), 80, 26), rng.randint(-100, BW - 150), rng.randint(90, hz - 380))
+    d = ImageDraw.Draw(img)
+    if not polar:                                          # snowy fjord mountains with glacier tongues
+        for row, (amp, base_y, col) in enumerate([(330, hz - 30, (150, 172, 204)), (200, hz + 10, (214, 226, 242))]):
+            nz = fbm(1, BW, seed + 20 + row, octaves=4, base=5)[0]
+            pts = [(x, base_y - amp * nz[x] - 40 * math.sin(x / 140 + row)) for x in range(0, BW, 4)] + [(BW, hz + 60), (0, hz + 60)]
+            d.polygon(pts, fill=col + (255,))
+    else:                                                  # distant volcano and flat ice shelf
+        d.polygon([(BW * 0.52, hz - 230), (BW * 0.58, hz - 250), (BW * 0.95, hz + 10), (BW * 0.15, hz + 10)], fill=(196, 208, 226, 255))
+        d.polygon([(BW * 0.52, hz - 230), (BW * 0.58, hz - 250), (BW * 0.66, hz - 150), (BW * 0.50, hz - 160)], fill=(244, 248, 252, 255))
+        d.rectangle([0, hz - 20, BW, hz + 20], fill=(222, 232, 244, 255))
+    # sea ice under a thin layer of powder
+    gh = BH - hz
+    k = np.linspace(0, 1, gh)[:, None]
+    nz = fbm(gh, BW, seed + 8, octaves=6, base=7)
+    snow = np.zeros((gh, BW, 3))
+    snow[:] = np.array([206, 222, 240], float)
+    snow *= (0.92 + 0.12 * k)[..., None]
+    snow *= (0.93 + 0.1 * nz)[..., None]
+    sl = _np2img(np.dstack([snow, np.full((gh, BW), 255.0)]))
+    img.paste(sl, (0, hz))
+    d = ImageDraw.Draw(img)
+    # wind ridges / sastrugi
+    for _ in range(46):
+        y = rng.randint(hz + 40, BH); pk = (y - hz) / gh
+        x = rng.randint(-100, BW); w = rng.randint(60, 220) * (0.4 + pk)
+        d.arc([x - w, y - 8 * (0.4 + pk), x + w, y + 8 * (0.4 + pk)], 190, 350, fill=(244, 249, 255, 255), width=max(2, int(4 * pk + 1)))
+        d.arc([x - w, y - 6 * (0.4 + pk) + 4, x + w, y + 6 * (0.4 + pk) + 4], 200, 340, fill=(170, 190, 216, 255), width=max(1, int(2 * pk + 1)))
+    # icebergs (up to 'ten storeys' tall)
+    slots = [(0.10, 1.25), (0.86, 1.0), (0.40, 0.55), (0.66, 0.45), (0.98, 0.6), (0.24, 0.4)][:bergs]
+    for i, (bx, size) in enumerate(slots):
+        cx = int(bx * BW); by = hz + int(26 + 50 * size)
+        w = int(260 * size * rng.uniform(0.85, 1.2)); h = int((420 if not polar else 180) * size * rng.uniform(0.8, 1.15))
+        n = 9; top = []
+        for j in range(n + 1):
+            u = j / n
+            top.append((cx - w / 2 + w * u, by - h * (math.sin(u * math.pi) ** 0.6) * rng.uniform(0.78, 1.0)))
+        poly = [(cx - w / 2 - 20, by)] + top + [(cx + w / 2 + 20, by)]
+        d.polygon(poly, fill=(236, 244, 252, 255))
+        peak = max(top, key=lambda p: -p[1])
+        d.polygon([peak] + [p for p in top if p[0] >= peak[0]] + [(cx + w / 2 + 20, by), (peak[0] + w * 0.08, by)], fill=(150, 196, 228, 255))
+        d.polygon([peak, (peak[0] + w * 0.08, by), (peak[0] - w * 0.06, by)], fill=(190, 222, 244, 255))
+        d.line([(cx - w / 2 - 30, by + 4), (cx + w / 2 + 30, by + 4)], fill=(150, 175, 205, 255), width=5)
+    # packed-snow fairway and the 'white' (smooth ice green)
+    fy = hz + 170
+    fw = Image.new("RGBA", (BW, BH), (180, 198, 222, 0)); fd = ImageDraw.Draw(fw)
+    fd.polygon([(BW * 0.60, fy), (BW * 0.78, fy), (BW * 0.98, BH), (BW * 0.06, BH)], fill=(180, 198, 222, 110))
+    img.alpha_composite(fw.filter(ImageFilter.GaussianBlur(30)))
+    gx, gy = int(BW * 0.70), int(BH * 0.80)
+    gl = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
+    gd.ellipse([gx - 340, gy - 74, gx + 340, gy + 84], fill=(150, 196, 226, 255))
+    gd.ellipse([gx - 320, gy - 66, gx + 320, gy + 74], fill=(184, 222, 244, 255))
+    gd.ellipse([gx - 260, gy - 52, gx + 40, gy - 8], fill=(232, 246, 255, 200))       # glare on the ice
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(2)))
+    a = np.asarray(img, float)
+    a[..., :3] += np.random.default_rng(seed).normal(0, 2.6, (BH, BW, 1))
+    yy, xx = np.mgrid[0:BH, 0:BW]
+    v = 1 - 0.26 * (((xx - BW / 2) / BW) ** 2 + ((yy - BH / 2) / BH) ** 2) * 2.2
+    a[..., :3] *= v[..., None]
+    return _np2img(a), (gx, gy)
+
+
+def _tinted_ball(img, cx, cy, R, frame, col, shadow=None):
+    R = max(4, int(R))
+    if shadow:
+        sx, sy, sr = shadow
+        sh = soft_blob((int(sr * 2.2), int(sr * 0.6)), (20, 40, 80), 110, max(3, int(sr * 0.12)))
+        _paste(img, sh, int(sx - sh.width / 2), int(sy - sh.height / 2))
+    base = ball_sprite(64 if R <= 64 else 150 if R <= 150 else 300, frame % 16)
+    b = base.resize((2 * R + 4, 2 * R + 4), Image.BICUBIC) if base.width != 2 * R + 4 else base
+    a = np.asarray(b, float).copy()
+    lum = a[..., :3].mean(-1, keepdims=True) / 248.0
+    spec = np.clip(lum - 1.0, 0, 1)
+    a[..., :3] = np.clip(np.array(col, float)[None, None, :] * np.clip(lum, 0, 1) * 1.05 + 255 * spec * 2, 0, 255)
+    _paste(img, _np2img(a), int(cx - b.width / 2), int(cy - b.height / 2))
+
+
+def _skua(img, x, y, s, t, face=1):
+    """a brown skua in flight: the generic gull, re-coloured"""
+    lay = Image.new("RGBA", (int(s * 5), int(s * 5)), (0, 0, 0, 0))
+    _gull(lay, lay.width / 2, lay.height / 2, s, t, True, face)
+    a = np.asarray(lay, float).copy()
+    rgb = a[..., :3]
+    orange = (rgb[..., 0] > 200) & (rgb[..., 2] < 120)
+    lum = rgb.mean(-1, keepdims=True) / 255.0
+    brown = np.array([118, 84, 56], float) * (0.45 + 0.75 * lum)
+    rgb[:] = np.where(orange[..., None], np.array([40, 36, 34], float), brown)
+    _paste(img, _np2img(a), int(x - lay.width / 2), int(y - lay.height / 2))
+
+
+def make_ice(spec, dur, cues=None):
+    cues = cues or [0.0]
+    base, (gx, gy) = ice_base(spec.get("seed", 3), bool(spec.get("polar", False)), spec.get("bergs", 5))
+    col = tuple(spec.get("ball_color", [236, 64, 40]))
+    mode = spec.get("ball", "rest")
+    flakes = random.Random(7)
+    fl = [(flakes.uniform(0, W), flakes.uniform(0, H), flakes.uniform(2, 7), flakes.uniform(0.6, 1.4)) for _ in range(140)]
+    sk = spec.get("skua")
+
+    def cue_t(c, delay=0.0):
+        return (cues[c] if c < len(cues) else cues[-1]) + delay
+
+    def bg(t):
+        f, box = camera(base, t, dur, 1.0, 1.1, pan=(0, -60), focus=(0.5, 0.52))
+        s = frame_scale(box)
+        fx, fy = to_frame(box, gx, gy)
+        d = ImageDraw.Draw(f)
+        d.ellipse([fx - 34 * s, fy - 10 * s, fx + 34 * s, fy + 10 * s], fill=(16, 30, 50, 255))   # oversized cup
+        draw_flag(f, fx, fy, s * 1.5, t)
+        if mode == "rest":
+            bx, by = to_frame(box, BW * 0.47, BH * 0.905)
+            _tinted_ball(f, bx, by - 70 * s, 70 * s, 2, col, shadow=(bx + 14 * s, by - 6 * s, 70 * s))
+        elif mode == "flight":
+            T = 2.4
+            u = (t % (T + 1.2)) / T
+            if u <= 1:
+                pts = [(0.12, 1.02, 1.0), (0.62, 0.18, 0.30), (0.80, 0.42, 0.10)]
+                def at(uu):
+                    a_ = (1 - uu) ** 2; b_ = 2 * uu * (1 - uu); c_ = uu * uu
+                    return [a_ * pts[0][i] + b_ * pts[1][i] + c_ * pts[2][i] for i in range(3)]
+                for k in range(14, 0, -1):
+                    x, y, r = at(max(0, u - k * 0.012))
+                    px, py = to_frame(box, x * BW, y * BH)
+                    rr = max(2, 60 * r * s * 0.6)
+                    trail = soft_blob((int(rr * 2), int(rr * 2)), col, int(80 * (1 - k / 15)), 3)
+                    _paste(f, trail, int(px - trail.width / 2), int(py - trail.height / 2))
+                x, y, r = at(u)
+                px, py = to_frame(box, x * BW, y * BH)
+                _tinted_ball(f, px, py, 60 * r * s, int(t * 30), col)
+        if sk:
+            t0 = cue_t(sk.get("cue", 0), sk.get("delay", 0.5)); dd = sk.get("dur", 4.0)
+            u = (t - t0) / dd
+            if 0 <= u <= 1:                                # swoops in from the right, down to the ball, off to the left with it
+                x = W * (1.15 - 1.4 * u)
+                y = H * (0.30 + 0.48 * math.sin(min(1, u * 1.6) * math.pi / 2) - 0.55 * max(0, u - 0.62) ** 1.4)
+                size = 150
+                if u > 0.5:
+                    _tinted_ball(f, x + 0.62 * size, y + 0.62 * size, 24, 3, col)
+                _skua(f, x, y, size, t, face=-1)
+            if mode == "skua" and u < 0.5:                 # ball waits on the ice until the skua grabs it
+                px_, py_ = W * 0.45 + 0.62 * 150, H * (0.30 + 0.48 * math.sin(0.8 * math.pi / 2)) + 0.62 * 150
+                _tinted_ball(f, px_, py_, 24, 3, col, shadow=(px_ + 6, py_ + 22, 22))
+        if spec.get("snow"):
+            for (x0, y0, r, sp) in fl:
+                y = (y0 + t * 120 * sp) % H
+                x = x0 + 30 * math.sin(t * 0.9 * sp + y0)
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 200))
         return f
     return bg
