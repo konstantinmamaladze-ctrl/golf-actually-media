@@ -139,6 +139,10 @@ Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `label
   the tee/green with beer cans, paper cups and caps (celebrations); see `specs/2026-12-23-a.json`. Several aces in one scene: give each holed roll
   `"caught": true` (ball vanishes in the cup) and the next shot `"fresh": true`; `"finish": "hole"` only on the last one.
 
+- `replay` props (2026-12-25): `"stands": [[x, y, width_yd, depth_yd, height_yd]]` grandstand facing the tee (rows of faceless spectators, white front
+  railing a ball can hit: end a shot at the front edge with `"z1": 1`), `"tents": [[x, y, width_yd, depth_yd, ridge_yd]]` white hospitality marquee
+  (land a shot on the roof with `"z1"` ≈ 0.8 × ridge, bounce off with `"z0"`). See `specs/2026-12-25-a.json`.
+
 ## `ice` backdrop: golf on a frozen sea (2026-12-24)
 
 `{"kind": "ice", "seed": 3, "polar": false, "ball": "rest" | "flight" | "none" | "skua", "ball_color": [r, g, b], "snow": true, "bergs": 5,

@@ -1,0 +1,265 @@
+{
+ "filename": "Golf balls used to explode",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 33,
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "day",
+   "seed": 1
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "GOLF BALLS",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "EXPLODED.",
+    "color": "accent",
+    "size": 160
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf ball history that sounds fake",
+  "chip_y": 1520
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Some early golf balls had compressed air inside. In hot weather, they exploded.",
+    "Golf ball history that sounds fake. All true."
+   ],
+   "top": "GOLF BALLS USED TO",
+   "punch": "EXPLODE.",
+   "sub": "Golf ball history that sounds fake.",
+   "bg": {
+    "kind": "replay",
+    "tod": "day",
+    "seed": 2,
+    "markers": false,
+    "far": 160,
+    "hole": {
+     "length": 140,
+     "par": 3,
+     "green_r": 12,
+     "bunkers": [
+      [
+       -14,
+       132,
+       5,
+       3
+      ]
+     ]
+    },
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       0.4
+      ],
+      "height": 0.3,
+      "cue": 0,
+      "delay": 4.0,
+      "dur": 0.2,
+      "blast": true,
+      "blast_px": 110
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "text": "Compressed-air core",
+      "dx": 0,
+      "dy": -80,
+      "cue": 0,
+      "delay": 1.2,
+      "hold": 2.8,
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "1898",
+   "headline": [
+    "Rubber thread,",
+    "*WOUND TIGHT*."
+   ],
+   "lines": [
+    "In eighteen ninety-eight, Coburn Haskell filed a patent for a new kind of ball.",
+    "The idea came at a Goodrich rubber plant in Akron, Ohio: wind stretched rubber thread, tight, around a core.",
+    "The wound ball stayed the tour pros' choice for over a hundred years."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "*1898* \u00b7 patent filed",
+      "cue": 0,
+      "delay": 1.5
+     },
+     {
+      "text": "Rubber thread, *wound tight*",
+      "cue": 1,
+      "delay": 2.5
+     },
+     {
+      "text": "Tour choice *100+ years*",
+      "cue": 2,
+      "delay": 0.8
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "morning",
+    "seed": 2
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "THE OPEN, 1902",
+   "headline": [
+    "New ball.",
+    "*WON BY ONE*."
+   ],
+   "lines": [
+    "Nineteen-oh-two Open. Sandy Herd tries the new ball for the first time, in a practice round with John Ball.",
+    "Everyone else is still playing the old gutty. Herd wins by one stroke.",
+    "After his win, everyone started using it."
+   ],
+   "visual": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Herd \u00b7 new rubber ball",
+      "value": "307",
+      "frac": 0.95,
+      "color": "accent",
+      "cue": 1,
+      "delay": 1.5
+     },
+     {
+      "label": "Braid & Vardon \u00b7 gutty",
+      "value": "308",
+      "frac": 0.953,
+      "color": "alt",
+      "cue": 1,
+      "delay": 2.2
+     }
+    ],
+    "note": {
+     "text": "Lowest score wins: Herd by one",
+     "cue": 2,
+     "delay": 0.2
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 3
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "WHAT'S INSIDE?",
+   "headline": [
+    "Air. Mercury.",
+    "*STEEL SPRINGS*."
+   ],
+   "lines": [
+    "Inventors tried everything inside a golf ball.",
+    "Compressed air, until the explosions killed it. One player still won a tournament with an air ball in nineteen-oh-five.",
+    "Cores of mercury, cork or metal. Even patents for balls made of steel and springs."
+   ],
+   "visual": {
+    "kind": "list",
+    "items": [
+     {
+      "text": "Compressed *air* \u2192 boom",
+      "cue": 1,
+      "delay": 0.2
+     },
+     {
+      "text": "*Mercury*, cork, metal",
+      "cue": 2,
+      "delay": 0.3
+     },
+     {
+      "text": "Steel and *springs*",
+      "cue": 2,
+      "delay": 2.6
+     }
+    ]
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "sunset",
+    "seed": 1
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "LAS VEGAS, 2000",
+   "headline": [
+    "47 pros.",
+    "*ONE WEEK*."
+   ],
+   "lines": [
+    "At the two thousand U.S. Open, over seventy percent of balls were wound. Tiger Woods won by fifteen with a solid ball.",
+    "That October, Titleist launched the solid-core Pro V1. Forty-seven players switched that week. Billy Andrade won with it."
+   ],
+   "visual": {
+    "kind": "stat",
+    "value": "47",
+    "label": "tour players switched in one week",
+    "cue": 1,
+    "delay": 2.0,
+    "note": {
+     "text": "Oct 2000 \u00b7 Las Vegas",
+     "cue": 1,
+     "delay": 4.0
+    }
+   },
+   "bg": {
+    "kind": "course",
+    "tod": "day",
+    "seed": 2
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "What ball are you playing? Comment the brand.",
+    "And send this to the friend who loses five a round."
+   ],
+   "headline": [
+    "What ball do",
+    "*YOU* play?"
+   ],
+   "chip": "Comment the brand",
+   "notes": [
+    "Send this to the friend who",
+    "*loses five a round.*"
+   ]
+  }
+ ]
+}

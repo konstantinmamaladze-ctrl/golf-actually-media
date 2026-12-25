@@ -1,0 +1,1441 @@
+{
+ "filename": "He needed a 6 to win the Open and made 7",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 32,
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "sunset",
+   "seed": 2
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "NEEDED A 6.",
+    "color": "white",
+    "size": 160
+   },
+   {
+    "text": "MADE 7.",
+    "color": "accent",
+    "size": 170
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Golf's wildest collapses",
+  "chip_y": 1520
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "He needed a six to win the Open. He made seven.",
+    "Golf's wildest collapses. All true."
+   ],
+   "top": "NEEDED A 6 TO WIN.",
+   "punch": "MADE 7.",
+   "sub": "Golf's wildest collapses. All true.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "sunset"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "CARNOUSTIE, 1999",
+   "headline": [
+    "Off the",
+    "*GRANDSTAND*."
+   ],
+   "lines": [
+    "Carnoustie, nineteen ninety-nine. Jean van de Velde leads the Open by three on the last hole.",
+    "Driver, way right. Then a two-iron hits the grandstand rail and bounces fifty yards back, into knee-deep rough.",
+    "Next: into the Barry Burn. Shoes and socks off, he wades in. Then takes a drop.",
+    "Bunker. Out to six feet. In, for a seven. He lost the playoff."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 7,
+       "markers": false,
+       "lat": 46,
+       "hole": {
+        "length": 487,
+        "par": 4,
+        "green": [
+         0,
+         487
+        ],
+        "green_r": 13,
+        "fairway_width": 36,
+        "trees": false,
+        "water": [
+         [
+          34,
+          215,
+          3.5,
+          85
+         ],
+         [
+          0,
+          452,
+          70,
+          3.5
+         ]
+        ],
+        "bunkers": [
+         [
+          -17,
+          474,
+          5,
+          3
+         ],
+         [
+          16,
+          500,
+          4,
+          3
+         ]
+        ],
+        "label": "Carnoustie, 18th \u00b7 487-yd par 4 \u00b7 1999 Open"
+       },
+       "stands": [
+        [
+         40,
+         468,
+         26,
+         9,
+         6
+        ]
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          58,
+          250
+         ],
+         "height": 40,
+         "curve": 14,
+         "cue": 1,
+         "delay": 0.1,
+         "dur": 1.4,
+         "stroke": 1,
+         "tag": "Driver, way right"
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "labels": [
+        {
+         "at": [
+          60,
+          250
+         ],
+         "text": "17th hole",
+         "dx": 90,
+         "dy": -40,
+         "cue": 1,
+         "delay": 1.6,
+         "hold": 1.8
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": 1.9,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 7,
+       "markers": false,
+       "lat": 30,
+       "far": 300,
+       "no_tee_ball": true,
+       "hole": {
+        "length": 287,
+        "par": 4,
+        "tee": false,
+        "green": [
+         -30,
+         287
+        ],
+        "green_r": 13,
+        "fairway_width": 36,
+        "route": [
+         [
+          -30,
+          0
+         ],
+         [
+          -30,
+          287
+         ]
+        ],
+        "trees": false,
+        "water": [
+         [
+          4,
+          15,
+          3.5,
+          85
+         ],
+         [
+          -30,
+          252,
+          70,
+          3.5
+         ]
+        ],
+        "bunkers": [
+         [
+          -47,
+          274,
+          5,
+          3
+         ],
+         [
+          -14,
+          300,
+          4,
+          3
+         ]
+        ],
+        "label": "Carnoustie, 18th \u00b7 487-yd par 4 \u00b7 1999 Open"
+       },
+       "stands": [
+        [
+         10,
+         268,
+         26,
+         9,
+         6
+        ]
+       ],
+       "shots": [
+        {
+         "from": [
+          28,
+          50
+         ],
+         "to": [
+          28,
+          50.1
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": -9,
+         "dur": 0.1,
+         "stroke": 1
+        },
+        {
+         "from": [
+          28,
+          50
+         ],
+         "to": [
+          4,
+          268
+         ],
+         "height": 30,
+         "z1": 1.0,
+         "curve": -6,
+         "cue": 1,
+         "delay": 2.8,
+         "dur": 1.3,
+         "stroke": 2,
+         "tag": "2-iron"
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "labels": [
+        {
+         "at": [
+          10,
+          274
+         ],
+         "text": "Grandstand",
+         "dx": 120,
+         "dy": -130,
+         "cue": 1,
+         "delay": 2.2,
+         "hold": 4.5
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": 4.05,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 7,
+       "markers": false,
+       "lat": 14,
+       "far": 128,
+       "camera": {
+        "tee_x": 560,
+        "far_x": 440
+       },
+       "hole": {
+        "length": 107,
+        "par": 4,
+        "tee": false,
+        "green": [
+         0,
+         107
+        ],
+        "green_r": 13,
+        "fairway_width": 30,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          50
+         ],
+         [
+          0,
+          107
+         ]
+        ],
+        "trees": false,
+        "water": [
+         [
+          0,
+          72,
+          80,
+          3.2
+         ]
+        ],
+        "bunkers": [
+         [
+          -17,
+          94,
+          5,
+          3
+         ],
+         [
+          16,
+          120,
+          4,
+          3
+         ]
+        ],
+        "label": "Carnoustie, 18th \u00b7 487-yd par 4 \u00b7 1999 Open"
+       },
+       "stands": [
+        [
+         40,
+         88,
+         26,
+         9,
+         6
+        ]
+       ],
+       "shots": [
+        {
+         "from": [
+          34,
+          88
+         ],
+         "to": [
+          26,
+          40
+         ],
+         "type": "roll",
+         "hops": 3,
+         "hop_height": 4,
+         "cue": 1,
+         "delay": 4.15,
+         "dur": 1.0,
+         "stroke": 2,
+         "tag": "50 yd back!"
+        },
+        {
+         "from": [
+          26,
+          40
+         ],
+         "to": [
+          7,
+          72
+         ],
+         "height": 7,
+         "cue": 2,
+         "delay": 0.3,
+         "dur": 0.9,
+         "splash": true,
+         "floats": true,
+         "stroke": 3,
+         "tag": "Barry Burn"
+        },
+        {
+         "from": [
+          7,
+          72
+         ],
+         "to": [
+          10,
+          61
+         ],
+         "type": "roll",
+         "cue": 2,
+         "delay": 4.2,
+         "dur": 0.5,
+         "stroke": 4,
+         "tag": "Penalty drop",
+         "fresh": true
+        },
+        {
+         "from": [
+          10,
+          61
+         ],
+         "to": [
+          -16,
+          94
+         ],
+         "height": 9,
+         "cue": 3,
+         "delay": 0.0,
+         "dur": 0.8,
+         "stroke": 5,
+         "tag": "Bunker"
+        },
+        {
+         "from": [
+          -16,
+          94
+         ],
+         "to": [
+          -1.6,
+          106
+         ],
+         "height": 5,
+         "cue": 3,
+         "delay": 0.9,
+         "dur": 0.7,
+         "stroke": 6,
+         "tag": "6 ft"
+        },
+        {
+         "from": [
+          -1.6,
+          106
+         ],
+         "to": [
+          0,
+          107
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 1.9,
+         "dur": 0.6,
+         "stroke": 7
+        }
+       ],
+       "finish": "hole",
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "result": "TRIPLE BOGEY 7",
+       "labels": [
+        {
+         "at": [
+          7,
+          72
+         ],
+         "text": "Shoes & socks off",
+         "dx": -80,
+         "dy": 110,
+         "cue": 2,
+         "delay": 1.8,
+         "hold": 2.4
+        },
+        {
+         "at": [
+          40,
+          94
+         ],
+         "text": "Grandstand",
+         "dx": -40,
+         "dy": -150,
+         "cue": 1,
+         "delay": 4.1,
+         "hold": 2.5
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "WINGED FOOT, 2006",
+   "headline": [
+    "Off a",
+    "*TENT ROOF*."
+   ],
+   "lines": [
+    "Twenty-oh-six U.S. Open. Phil Mickelson needs a par on the last to win.",
+    "Driver, way left, off a hospitality tent.",
+    "Through the trees? It hits one and comes back. Net gain: twenty-five yards.",
+    "Plugged in the bunker. Across the green. Double bogey. Lost by one. I am such an idiot, he said."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "seed": 9,
+       "markers": false,
+       "hole": {
+        "length": 450,
+        "par": 4,
+        "green": [
+         -38,
+         450
+        ],
+        "green_r": 13,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          240
+         ],
+         [
+          -38,
+          450
+         ]
+        ],
+        "fairway_width": 34,
+        "bunkers": [
+         [
+          -55,
+          438,
+          5,
+          4
+         ],
+         [
+          -20,
+          440,
+          4,
+          4
+         ]
+        ],
+        "label": "Winged Foot, 18th \u00b7 450-yd par 4 \u00b7 2006 U.S. Open"
+       },
+       "tents": [
+        [
+         -64,
+         246,
+         24,
+         14,
+         7
+        ]
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          -58,
+          250
+         ],
+         "height": 38,
+         "z1": 5.5,
+         "curve": -12,
+         "cue": 1,
+         "delay": 0.1,
+         "dur": 1.5,
+         "stroke": 1,
+         "tag": "Driver, way left"
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "labels": [
+        {
+         "at": [
+          -64,
+          252
+         ],
+         "text": "Hospitality tent",
+         "dx": 40,
+         "dy": -110,
+         "cue": 1,
+         "delay": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": 1.75,
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "seed": 9,
+       "markers": false,
+       "lat": 30,
+       "far": 240,
+       "hole": {
+        "length": 220,
+        "par": 4,
+        "tee": false,
+        "green": [
+         7,
+         220
+        ],
+        "green_r": 13,
+        "route": [
+         [
+          45,
+          -10
+         ],
+         [
+          45,
+          10
+         ],
+         [
+          7,
+          220
+         ]
+        ],
+        "fairway_width": 34,
+        "bunkers": [
+         [
+          -10,
+          208,
+          5,
+          4
+         ],
+         [
+          25,
+          210,
+          4,
+          4
+         ]
+        ],
+        "big_trees": [
+         [
+          -1,
+          86,
+          16,
+          7
+         ]
+        ],
+        "label": "Winged Foot, 18th \u00b7 450-yd par 4 \u00b7 2006 U.S. Open"
+       },
+       "tents": [
+        [
+         -19,
+         12,
+         24,
+         14,
+         7
+        ]
+       ],
+       "no_tee_ball": true,
+       "shots": [
+        {
+         "from": [
+          -13,
+          16
+         ],
+         "to": [
+          1,
+          17
+         ],
+         "height": 3,
+         "z0": 5.5,
+         "cue": 1,
+         "delay": 1.8,
+         "dur": 0.6,
+         "stroke": 1,
+         "tag": "Off the tent!"
+        },
+        {
+         "from": [
+          1,
+          17
+         ],
+         "to": [
+          -1,
+          80
+         ],
+         "height": 3,
+         "z1": 6,
+         "cue": 2,
+         "delay": 0.4,
+         "dur": 0.7,
+         "stroke": 2,
+         "tag": "Hits a tree"
+        },
+        {
+         "from": [
+          -1,
+          80
+         ],
+         "to": [
+          0,
+          42
+         ],
+         "height": 2,
+         "z0": 6,
+         "cue": 2,
+         "delay": 1.1,
+         "dur": 0.6,
+         "stroke": 2,
+         "tag": "Only 25 yd"
+        },
+        {
+         "from": [
+          0,
+          42
+         ],
+         "to": [
+          -10,
+          208
+         ],
+         "height": 30,
+         "cue": 3,
+         "delay": 0.0,
+         "dur": 1.0,
+         "stroke": 3,
+         "tag": "Plugged",
+         "fresh": true
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       }
+      }
+     },
+     {
+      "cue": 3,
+      "delay": 1.1,
+      "bg": {
+       "kind": "replay",
+       "tod": "morning",
+       "seed": 9,
+       "markers": false,
+       "lat": 14,
+       "far": 72,
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "hole": {
+        "length": 50,
+        "par": 4,
+        "tee": false,
+        "green": [
+         0,
+         50
+        ],
+        "green_r": 13,
+        "fairway_width": 26,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          50
+         ]
+        ],
+        "bunkers": [
+         [
+          -17,
+          38,
+          5,
+          4
+         ],
+         [
+          18,
+          40,
+          4,
+          4
+         ]
+        ],
+        "label": "Winged Foot, 18th \u00b7 450-yd par 4 \u00b7 2006 U.S. Open"
+       },
+       "shots": [
+        {
+         "from": [
+          -17,
+          38
+         ],
+         "to": [
+          14,
+          66
+         ],
+         "height": 6,
+         "cue": 3,
+         "delay": 1.3,
+         "dur": 0.8,
+         "stroke": 4,
+         "tag": "Into the rough"
+        },
+        {
+         "from": [
+          14,
+          66
+         ],
+         "to": [
+          -4,
+          47
+         ],
+         "height": 3,
+         "cue": 3,
+         "delay": 2.3,
+         "dur": 0.8,
+         "stroke": 5
+        },
+        {
+         "from": [
+          -4,
+          47
+         ],
+         "to": [
+          0,
+          50
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 3.3,
+         "dur": 0.6,
+         "stroke": 6
+        }
+       ],
+       "finish": "hole",
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "result": "DOUBLE BOGEY \u00b7 LOST BY 1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AUGUSTA, 2016",
+   "headline": [
+    "Twice in",
+    "*RAE'S CREEK*."
+   ],
+   "lines": [
+    "Twenty sixteen Masters. Jordan Spieth makes the turn with a five-shot lead. Then, the twelfth.",
+    "Nine-iron. Short. Into Rae's Creek.",
+    "He drops, eighty yards from the green, and chunks a wedge. Splash. Again.",
+    "Into the back bunker. Out, one putt. A quadruple-bogey seven. He lost by three."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 4,
+       "markers": false,
+       "lat": 30,
+       "hole": {
+        "length": 155,
+        "par": 3,
+        "green": [
+         0,
+         155
+        ],
+        "green_r": 9,
+        "fairway_width": 22,
+        "water": [
+         [
+          0,
+          140,
+          70,
+          4.5
+         ]
+        ],
+        "bunkers": [
+         [
+          -3,
+          147,
+          5,
+          1.6
+         ],
+         [
+          -8,
+          166,
+          5,
+          2
+         ],
+         [
+          9,
+          165,
+          3.5,
+          1.8
+         ]
+        ],
+        "label": "Augusta National, 12th \u00b7 155-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        3,
+        156
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          2,
+          147
+         ],
+         "height": 26,
+         "cue": 1,
+         "delay": 0.1,
+         "dur": 1.5,
+         "stroke": 1,
+         "tag": "9-iron"
+        },
+        {
+         "from": [
+          2,
+          147
+         ],
+         "to": [
+          2,
+          140.5
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 1.65,
+         "dur": 0.6,
+         "splash": true,
+         "stroke": 1,
+         "tag": "Rolls back... splash"
+        },
+        {
+         "from": [
+          6,
+          68
+         ],
+         "to": [
+          6,
+          68.05
+         ],
+         "type": "roll",
+         "cue": 2,
+         "delay": 0.0,
+         "dur": 0.1,
+         "stroke": 2,
+         "fresh": true
+        },
+        {
+         "from": [
+          6,
+          68
+         ],
+         "to": [
+          -1,
+          139
+         ],
+         "height": 16,
+         "cue": 2,
+         "delay": 1.6,
+         "dur": 1.0,
+         "splash": true,
+         "stroke": 3,
+         "tag": "Chunked",
+         "fresh": true
+        },
+        {
+         "from": [
+          6,
+          68
+         ],
+         "to": [
+          -8,
+          166
+         ],
+         "height": 22,
+         "cue": 3,
+         "delay": 0.0,
+         "dur": 1.1,
+         "stroke": 5,
+         "tag": "Back bunker",
+         "fresh": true
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "labels": [
+        {
+         "at": [
+          6,
+          68
+         ],
+         "text": "Drop: 80 yd from the green",
+         "dx": 0,
+         "dy": -70,
+         "cue": 2,
+         "delay": 0.2,
+         "hold": 3.0
+        },
+        {
+         "at": [
+          -25,
+          140
+         ],
+         "text": "Rae's Creek",
+         "dx": -60,
+         "dy": 70,
+         "cue": 1,
+         "delay": 1.0,
+         "hold": 1.6
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": 1.45,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 4,
+       "markers": false,
+       "lat": 14,
+       "far": 60,
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "hole": {
+        "length": 35,
+        "par": 3,
+        "tee": false,
+        "green": [
+         0,
+         35
+        ],
+        "green_r": 9,
+        "fairway_width": 22,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          35
+         ]
+        ],
+        "water": [
+         [
+          0,
+          20,
+          70,
+          4.5
+         ]
+        ],
+        "bunkers": [
+         [
+          -3,
+          27,
+          5,
+          1.6
+         ],
+         [
+          -8,
+          46,
+          5,
+          2
+         ],
+         [
+          9,
+          45,
+          3.5,
+          1.8
+         ]
+        ],
+        "label": "Augusta National, 12th \u00b7 155-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        3,
+        36
+       ],
+       "shots": [
+        {
+         "from": [
+          2,
+          27
+         ],
+         "to": [
+          2,
+          20.5
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 1.65,
+         "dur": 0.6,
+         "splash": true,
+         "stroke": 1,
+         "tag": "Rolls back... splash"
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "labels": [
+        {
+         "at": [
+          -14,
+          20
+         ],
+         "text": "Rae's Creek",
+         "dx": 0,
+         "dy": 70,
+         "cue": 1,
+         "delay": 1.5,
+         "hold": 3
+        }
+       ]
+      }
+     },
+     {
+      "cue": 2,
+      "delay": -0.1,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 4,
+       "markers": false,
+       "lat": 30,
+       "hole": {
+        "length": 155,
+        "par": 3,
+        "green": [
+         0,
+         155
+        ],
+        "green_r": 9,
+        "fairway_width": 22,
+        "water": [
+         [
+          0,
+          140,
+          70,
+          4.5
+         ]
+        ],
+        "bunkers": [
+         [
+          -3,
+          147,
+          5,
+          1.6
+         ],
+         [
+          -8,
+          166,
+          5,
+          2
+         ],
+         [
+          9,
+          165,
+          3.5,
+          1.8
+         ]
+        ],
+        "label": "Augusta National, 12th \u00b7 155-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        3,
+        156
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          2,
+          147
+         ],
+         "height": 26,
+         "cue": 1,
+         "delay": 0.1,
+         "dur": 1.5,
+         "stroke": 1,
+         "tag": "9-iron"
+        },
+        {
+         "from": [
+          2,
+          147
+         ],
+         "to": [
+          2,
+          140.5
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": 1.65,
+         "dur": 0.6,
+         "splash": true,
+         "stroke": 1,
+         "tag": "Rolls back... splash"
+        },
+        {
+         "from": [
+          6,
+          68
+         ],
+         "to": [
+          -1,
+          139
+         ],
+         "height": 16,
+         "cue": 2,
+         "delay": 1.6,
+         "dur": 1.0,
+         "splash": true,
+         "stroke": 3,
+         "tag": "Chunked",
+         "fresh": true
+        },
+        {
+         "from": [
+          6,
+          68
+         ],
+         "to": [
+          -8,
+          166
+         ],
+         "height": 22,
+         "cue": 3,
+         "delay": 0.0,
+         "dur": 1.1,
+         "stroke": 5,
+         "tag": "Back bunker",
+         "fresh": true
+        }
+       ],
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "labels": [
+        {
+         "at": [
+          6,
+          68
+         ],
+         "text": "Drop: 80 yd from the green",
+         "dx": 0,
+         "dy": -70,
+         "cue": 2,
+         "delay": 0.2,
+         "hold": 3.0
+        },
+        {
+         "at": [
+          -25,
+          140
+         ],
+         "text": "Rae's Creek",
+         "dx": -60,
+         "dy": 70,
+         "cue": 1,
+         "delay": 1.0,
+         "hold": 3.0
+        }
+       ]
+      }
+     },
+     {
+      "cue": 3,
+      "delay": 1.2,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 4,
+       "markers": false,
+       "lat": 14,
+       "far": 60,
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "hole": {
+        "length": 35,
+        "par": 3,
+        "tee": false,
+        "green": [
+         0,
+         35
+        ],
+        "green_r": 9,
+        "fairway_width": 22,
+        "route": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          35
+         ]
+        ],
+        "water": [
+         [
+          0,
+          20,
+          70,
+          4.5
+         ]
+        ],
+        "bunkers": [
+         [
+          -3,
+          27,
+          5,
+          1.6
+         ],
+         [
+          -8,
+          46,
+          5,
+          2
+         ],
+         [
+          9,
+          45,
+          3.5,
+          1.8
+         ]
+        ],
+        "label": "Augusta National, 12th \u00b7 155-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        3,
+        36
+       ],
+       "shots": [
+        {
+         "from": [
+          -8,
+          46
+         ],
+         "to": [
+          -8,
+          46.05
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 1.1,
+         "dur": 0.1,
+         "stroke": 5,
+         "fresh": true
+        },
+        {
+         "from": [
+          -8,
+          46
+         ],
+         "to": [
+          1,
+          37
+         ],
+         "height": 4,
+         "cue": 3,
+         "delay": 1.4,
+         "dur": 0.7,
+         "stroke": 6
+        },
+        {
+         "from": [
+          1,
+          37
+         ],
+         "to": [
+          3,
+          36
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 2.4,
+         "dur": 0.6,
+         "stroke": 7
+        }
+       ],
+       "finish": "hole",
+       "tally": {
+        "prefix": "STROKE"
+       },
+       "result": "QUADRUPLE BOGEY 7"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which collapse hurts most? Comment one, two or three.",
+    "And send this to the friend who blows up on the last hole."
+   ],
+   "headline": [
+    "Which one",
+    "*HURTS MOST*?"
+   ],
+   "chip": "Comment 1, 2 or 3",
+   "notes": [
+    "Send this to the friend who",
+    "*blows up on the last hole.*"
+   ]
+  }
+ ]
+}

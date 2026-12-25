@@ -667,6 +667,50 @@ def _car(d, x, y, s, k=0, face=1):
             d.ellipse([x + (wx_ - r) * s, y - 0.1 * s - r * s, x + (wx_ + r) * s, y - 0.1 * s + r * s], fill=c)
 
 
+def _stand(d, P, x, y, w, depth, h, seed=4):
+    """grandstand facing the tee: front-centre (x, y) yards, w wide, rows rising to h yards over `depth`;
+    tiers of faceless spectators and a white front railing (the rail a ball can bounce off)"""
+    q = lambda a, b, c: P(x + a, y + b, c)
+    hw = w / 2
+    d.polygon([q(-hw, depth, 0), q(hw, depth, 0), q(hw, depth, h), q(-hw, depth, h)], fill=(70, 76, 88, 255))      # back wall
+    d.polygon([q(-hw, 0, 0), q(-hw, depth, h), q(-hw, depth, 0)], fill=(96, 102, 114, 255))                         # side
+    d.polygon([q(hw, 0, 0), q(hw, depth, h), q(hw, depth, 0)], fill=(96, 102, 114, 255))
+    rows = max(3, int(h / 1.1))
+    rg = random.Random(seed)
+    for r in range(rows, 0, -1):
+        k0, k1 = (r - 1) / rows, r / rows
+        d.polygon([q(-hw, depth * k0, h * k0), q(hw, depth * k0, h * k0), q(hw, depth * k1, h * k1), q(-hw, depth * k1, h * k1)],
+                  fill=(150, 156, 166, 255) if r % 2 else (132, 138, 150, 255))
+        sx0, sy0 = q(-hw, depth * k1, h * k1); sx1, _ = q(hw, depth * k1, h * k1)
+        s = max(2.0, 0.9 * P.scale(y + depth * k1))
+        n = int((sx1 - sx0) / max(3, s * 1.1))
+        for j in range(n):
+            if rg.random() < 0.85:
+                cx = sx0 + (j + 0.5) * (sx1 - sx0) / n
+                d.ellipse([cx - 0.4 * s, sy0 - 1.3 * s, cx + 0.4 * s, sy0 - 0.2 * s], fill=_SHIRTS[rg.randrange(len(_SHIRTS))] + (255,))
+                d.ellipse([cx - 0.25 * s, sy0 - 1.75 * s, cx + 0.25 * s, sy0 - 1.25 * s], fill=(214, 170, 130, 255))
+    d.polygon([q(-hw, 0, 0), q(hw, 0, 0), q(hw, 0, 1.0), q(-hw, 0, 1.0)], fill=(56, 92, 60, 255))                  # front skirt
+    d.line([q(-hw, 0, 1.0), q(hw, 0, 1.0)], fill=(250, 250, 250, 255), width=max(3, int(0.25 * P.scale(y))))       # railing
+
+
+def _tent(d, P, x, y, w, depth, h):
+    """white hospitality marquee: front-centre (x, y) yards, w wide, `depth` deep, ridge h yards high"""
+    q = lambda a, b, c: P(x + a, y + b, c)
+    hw, eave = w / 2, h * 0.62
+    d.polygon([q(-hw, 0, 0), q(-hw, depth, 0), q(-hw, depth, eave), q(-hw, 0, eave)], fill=(214, 216, 210, 255))
+    d.polygon([q(hw, 0, 0), q(hw, depth, 0), q(hw, depth, eave), q(hw, 0, eave)], fill=(214, 216, 210, 255))
+    d.polygon([q(-hw, 0, eave), q(hw, 0, eave), q(hw, depth / 2, h), q(-hw, depth / 2, h)], fill=(250, 250, 246, 255))     # roof
+    for k in range(1, 6):                                                                                                    # roof seams
+        a = -hw + w * k / 6
+        d.line([q(a, 0, eave), q(a, depth / 2, h)], fill=(214, 218, 214, 255), width=2)
+    d.polygon([q(-hw, 0, 0), q(hw, 0, 0), q(hw, 0, eave), q(-hw, 0, eave)], fill=(240, 240, 234, 255))                     # front wall
+    for k in range(6):                                                                                                       # window panels
+        a = -hw + w * (k + 0.2) / 6; b = a + w * 0.6 / 6
+        d.polygon([q(a, 0, eave * 0.3), q(b, 0, eave * 0.3), q(b, 0, eave * 0.8), q(a, 0, eave * 0.8)], fill=(176, 198, 214, 255))
+    d.polygon([q(-hw, 0, eave), q(hw, 0, eave), q(0, 0, h)], fill=(232, 232, 226, 255))                                    # gable
+    d.line([q(-hw, 0, eave), q(hw, 0, eave)], fill=(30, 70, 50, 255), width=max(2, int(0.3 * P.scale(y))))
+
+
 def _animal(img, x, y, s, kind, face, t, ph, graze=True):
     """a grazing cow or a turkey, s = body length in px, feet at (x, y)"""
     lay = Image.new("RGBA", (int(s * 2.6), int(s * 1.9)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -1090,7 +1134,9 @@ def make_replay(spec, dur, cues=None):
         # standing / walking props, far to near: animals, golf carts, spectators
         pr_ = [(a_["at"][1], "a", a_) for a_ in spec.get("animals", [])] + [(c_[1], "c", c_) for c_ in spec.get("carts", [])] + \
               [(p_["at"][1], "p", p_) for p_ in spec.get("people", [])] + \
-              [(c_[1], "car", c_) for c_ in spec.get("cars", [])]        # cars: [[x, y, length_yd, colour_k, face]]
+              [(c_[1], "car", c_) for c_ in spec.get("cars", [])] + \
+              [(s_[1], "stand", s_) for s_ in spec.get("stands", [])] + \
+              [(s_[1], "tent", s_) for s_ in spec.get("tents", [])]       # cars: [[x, y, length_yd, colour_k, face]]; stands/tents: [[x, y, w, depth, h]]
         # boulder: {"at", "r": yards, "moves": [{"cue", "delay", "dur", "by": [dx, dy]}]}; people with "push": true shove it along
         bo_ = spec.get("boulder"); bdx, bdy, heave = 0.0, 0.0, 0.0
         if bo_:
@@ -1109,6 +1155,10 @@ def make_replay(spec, dur, cues=None):
                 _boulder(f, x_, y_, o_["r"] * P.scale(o_["at"][1]), bdx / o_["r"]); d = ImageDraw.Draw(f)
             elif kd_ == "c":
                 x_, y_ = P(o_[0], o_[1]); _cart(d, x_, y_, o_[2] * P.scale(o_[1]))
+            elif kd_ == "stand":
+                _stand(d, P, *o_[:5])
+            elif kd_ == "tent":
+                _tent(d, P, *o_[:5])
             elif kd_ == "car":
                 x_, y_ = P(o_[0], o_[1])
                 _car(d, x_, y_, o_[2] * P.scale(o_[1]), o_[3] if len(o_) > 3 else 0, o_[4] if len(o_) > 4 else 1)
