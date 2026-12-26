@@ -143,6 +143,11 @@ Side view with helicopter (`heli`), one `shot`, a live `drop_ft` counter, `label
   railing a ball can hit: end a shot at the front edge with `"z1": 1`), `"tents": [[x, y, width_yd, depth_yd, ridge_yd]]` white hospitality marquee
   (land a shot on the roof with `"z1"` ≈ 0.8 × ridge, bounce off with `"z0"`). See `specs/2026-12-25-a.json`.
 
+- `replay` prop (2026-12-26): `"rest_balls": [{"keys": [{"cue", "delay", "at": [x, y]}, {"cue", "delay", "dur", "at": [x, y]}], "tag", "tag_hold", "hide"}]` —
+  another player's ball lying on the green (appears at its first key; later keys nudge it, e.g. knocked aside by a ricochet). For a
+  carom ace, end a roll at the contact point and play a second roll into the cup. See `specs/2026-12-26-a.json` (also `putt` for a ball
+  hanging on the lip: end one roll at the lip, start the holed one ~2 s later).
+
 ## `ice` backdrop: golf on a frozen sea (2026-12-24)
 
 `{"kind": "ice", "seed": 3, "polar": false, "ball": "rest" | "flight" | "none" | "skua", "ball_color": [r, g, b], "snow": true, "bergs": 5,

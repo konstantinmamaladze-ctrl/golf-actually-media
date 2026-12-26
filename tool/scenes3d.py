@@ -1261,6 +1261,27 @@ def make_replay(spec, dur, cues=None):
             sp = [P(*p) for p in pts]
             if len(sp) > 1:
                 core.line(sp, fill=((255, 230, 120) if kind == "air" else (255, 255, 255)) + (255,), width=5, joint="curve")
+        # rest_balls: another player's ball already on the green, shown from its first key on; later keys
+        # nudge it (e.g. knocked aside by a ricochet), "hide": {"cue", "delay"} removes it again
+        for rb in spec.get("rest_balls", []):
+            ks = [(cues[min(k.get("cue", 0), len(cues) - 1)] + k.get("delay", 0), k["at"], k.get("dur", 0.3)) for k in rb["keys"]]
+            hd = rb.get("hide")
+            if t < ks[0][0] or (hd and t >= cues[min(hd.get("cue", 0), len(cues) - 1)] + hd.get("delay", 0)):
+                continue
+            q = list(ks[0][1])
+            for (ta, pa, _da), (tb, pb, db) in zip(ks[:-1], ks[1:]):
+                if t >= tb:
+                    q = list(pb)
+                elif t >= tb - db:
+                    u = (t - (tb - db)) / max(1e-6, db); u = 1 - (1 - u) ** 2
+                    q = [a_ + (b_ - a_) * u for a_, b_ in zip(pa, pb)]
+            rsx, rsy = P(q[0], q[1], 0)
+            rR = max(7, min(26, 1.6 * P.scale(q[1]))) * rb.get("scale", 1.0)
+            sh = soft_blob((int(rR * 2.2), int(rR * 0.7)), (0, 0, 0), 110, 2)
+            _paste(f, sh, int(rsx - sh.width / 2), int(rsy - sh.height / 2))
+            paste_ball(f, rsx, rsy - rR * 0.2, rR, 0)
+            if rb.get("tag") and t < ks[0][0] + rb.get("tag_hold", 99):
+                _tag(f, rb["tag"], rsx, rsy - rR - 46, size=34, bg=(70, 40, 10))
         # ball (+ shadow), unless it has dropped in the cup
         last_t_end = times[-1][0] + times[-1][1] if times else 0
         holed = finish == "hole" and t >= last_t_end

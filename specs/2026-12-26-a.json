@@ -1,0 +1,946 @@
+{
+ "filename": "His hole-in-one bounced off another ball",
+ "theme": "golf",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "seed": 34,
+ "thumbnail": {
+  "bg": {
+   "kind": "course",
+   "tod": "day",
+   "seed": 3
+  },
+  "t": 3.0,
+  "y": 300,
+  "lines": [
+   {
+    "text": "ACE OFF",
+    "color": "white",
+    "size": 170
+   },
+   {
+    "text": "HIS BALL.",
+    "color": "accent",
+    "size": 170
+   }
+  ],
+  "ball": {
+   "x": 540,
+   "y": 1200,
+   "r": 200
+  },
+  "chip": "Augusta's wildest hole",
+  "chip_y": 1520
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "At the Masters, an ace bounced off another player's ball. And went in.",
+    "Three shots that sound fake. All true."
+   ],
+   "top": "AT THE MASTERS, AN ACE",
+   "punch": "OFF ANOTHER BALL.",
+   "sub": "One hole. Three shots that sound fake.",
+   "bg": {
+    "kind": "course",
+    "ball": "flight",
+    "tod": "day"
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AUGUSTA, 2016",
+   "headline": [
+    "Off ANOTHER",
+    "*PLAYER'S BALL*."
+   ],
+   "lines": [
+    "Twenty sixteen Masters, final round, hole sixteen.",
+    "J.B. Holmes hits first, to about four feet above the hole.",
+    "Then Louis Oosthuizen's seven-iron lands right of the hole and trickles down the slope.",
+    "It clips Holmes' ball, and drops in.",
+    "The third ace there that day. A Masters first."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 5,
+       "markers": false,
+       "hole": {
+        "length": 170,
+        "par": 3,
+        "green": [
+         2,
+         170
+        ],
+        "green_r": 15,
+        "fairway_width": 26,
+        "water": [
+         [
+          -16,
+          96,
+          20,
+          72
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          160,
+          5,
+          3
+         ],
+         [
+          21,
+          178,
+          5,
+          3
+         ]
+        ],
+        "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        -4,
+        173
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          7,
+          168
+         ],
+         "height": 30,
+         "curve": 2,
+         "cue": 1,
+         "delay": 0.2,
+         "dur": 1.5,
+         "tag": "Holmes"
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          -22,
+          100
+         ],
+         "text": "Pond",
+         "dx": -70,
+         "dy": 60,
+         "cue": 0,
+         "delay": 0.6,
+         "hold": 2.5
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": 1.75,
+      "bg": {
+       "lat": 13,
+       "far": 34,
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "markers": false,
+       "kind": "replay",
+       "tod": "day",
+       "seed": 5,
+       "no_tee_ball": true,
+       "hole": {
+        "length": 16.0,
+        "par": 3,
+        "tee": false,
+        "green": [
+         2,
+         16.0
+        ],
+        "green_r": 15,
+        "fairway_width": 26,
+        "route": [
+         [
+          2,
+          -10.0
+         ],
+         [
+          2,
+          16.0
+         ]
+        ],
+        "water": [
+         [
+          -21,
+          -4.0,
+          9,
+          9
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          6.0,
+          5,
+          3
+         ],
+         [
+          21,
+          24.0,
+          5,
+          3
+         ]
+        ],
+        "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        -4,
+        19.0
+       ],
+       "shots": [
+        {
+         "from": [
+          7,
+          14.0
+         ],
+         "to": [
+          -2.7,
+          19.5
+         ],
+         "type": "roll",
+         "via": [
+          [
+           3,
+           17.5
+          ]
+         ],
+         "cue": 1,
+         "delay": 1.7,
+         "dur": 1.6
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          -2.7,
+          19.5
+         ],
+         "text": "4 ft above the hole",
+         "dx": 150,
+         "dy": -120,
+         "cue": 1,
+         "delay": 2.0,
+         "hold": 1.4
+        }
+       ]
+      }
+     },
+     {
+      "cue": 2,
+      "delay": -0.1,
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 5,
+       "markers": false,
+       "hole": {
+        "length": 170,
+        "par": 3,
+        "green": [
+         2,
+         170
+        ],
+        "green_r": 15,
+        "fairway_width": 26,
+        "water": [
+         [
+          -16,
+          96,
+          20,
+          72
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          160,
+          5,
+          3
+         ],
+         [
+          21,
+          178,
+          5,
+          3
+         ]
+        ],
+        "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        -4,
+        173
+       ],
+       "rest_balls": [
+        {
+         "keys": [
+          {
+           "cue": 2,
+           "delay": -0.2,
+           "at": [
+            -2.7,
+            173.5
+           ]
+          }
+         ]
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          9,
+          167
+         ],
+         "height": 32,
+         "curve": 3,
+         "cue": 2,
+         "delay": 1.0,
+         "dur": 1.5,
+         "tag": "Oosthuizen \u00b7 7-iron"
+        }
+       ]
+      }
+     },
+     {
+      "cue": 3,
+      "delay": -2.35,
+      "bg": {
+       "lat": 13,
+       "far": 34,
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "markers": false,
+       "kind": "replay",
+       "tod": "day",
+       "seed": 5,
+       "no_tee_ball": true,
+       "hole": {
+        "length": 16.0,
+        "par": 3,
+        "tee": false,
+        "green": [
+         2,
+         16.0
+        ],
+        "green_r": 15,
+        "fairway_width": 26,
+        "route": [
+         [
+          2,
+          -10.0
+         ],
+         [
+          2,
+          16.0
+         ]
+        ],
+        "water": [
+         [
+          -21,
+          -4.0,
+          9,
+          9
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          6.0,
+          5,
+          3
+         ],
+         [
+          21,
+          24.0,
+          5,
+          3
+         ]
+        ],
+        "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2016 Masters"
+       },
+       "flag": [
+        -4,
+        19.0
+       ],
+       "rest_balls": [
+        {
+         "keys": [
+          {
+           "cue": 3,
+           "delay": -3.0,
+           "at": [
+            -2.7,
+            19.5
+           ]
+          },
+          {
+           "cue": 3,
+           "delay": 0.55,
+           "dur": 0.35,
+           "at": [
+            -2.1,
+            20.4
+           ]
+          }
+         ],
+         "tag": "Holmes",
+         "tag_hold": 2.6
+        }
+       ],
+       "shots": [
+        {
+         "from": [
+          12,
+          2.0
+         ],
+         "to": [
+          8,
+          14.5
+         ],
+         "height": 4,
+         "cue": 3,
+         "delay": -2.3,
+         "dur": 0.55
+        },
+        {
+         "from": [
+          8,
+          14.5
+         ],
+         "to": [
+          -2.75,
+          19.05
+         ],
+         "type": "roll",
+         "via": [
+          [
+           4,
+           17.5
+          ]
+         ],
+         "cue": 3,
+         "delay": -1.7,
+         "dur": 2.25
+        },
+        {
+         "from": [
+          -2.75,
+          19.05
+         ],
+         "to": [
+          -4,
+          19.0
+         ],
+         "type": "roll",
+         "cue": 3,
+         "delay": 0.6,
+         "dur": 0.9
+        }
+       ],
+       "finish": "hole",
+       "result": "HOLE-IN-ONE OFF HIS BALL!",
+       "labels": [
+        {
+         "at": [
+          -2.7,
+          19.3
+         ],
+         "text": "Clip!",
+         "dx": -150,
+         "dy": -60,
+         "cue": 3,
+         "delay": 0.5,
+         "hold": 1.6
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "AUGUSTA, 2005",
+   "headline": [
+    "Two seconds",
+    "*ON THE LIP*."
+   ],
+   "lines": [
+    "Same hole, two thousand five. Tiger Woods' tee shot runs long, behind the green.",
+    "The slope is so severe, he aims way left.",
+    "It checks, turns ninety degrees, and trickles toward the cup.",
+    "It hangs on the lip for two full seconds. Then drops.",
+    "Birdie. He won in a playoff."
+   ],
+   "bg": {
+    "kind": "cut",
+    "parts": [
+     {
+      "bg": {
+       "kind": "replay",
+       "tod": "day",
+       "seed": 6,
+       "markers": false,
+       "hole": {
+        "length": 170,
+        "par": 3,
+        "green": [
+         2,
+         170
+        ],
+        "green_r": 15,
+        "fairway_width": 26,
+        "water": [
+         [
+          -16,
+          96,
+          20,
+          72
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          160,
+          5,
+          3
+         ],
+         [
+          21,
+          178,
+          5,
+          3
+         ]
+        ],
+        "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2005 Masters"
+       },
+       "flag": [
+        -4,
+        173
+       ],
+       "shots": [
+        {
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          -12,
+          188
+         ],
+         "height": 30,
+         "curve": -3,
+         "cue": 0,
+         "delay": 2.2,
+         "dur": 1.6,
+         "tag": "Long"
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          -12,
+          188
+         ],
+         "text": "Second cut",
+         "dx": -40,
+         "dy": -130,
+         "cue": 0,
+         "delay": 4.0,
+         "hold": 1.0
+        }
+       ]
+      }
+     },
+     {
+      "cue": 1,
+      "delay": 0.0,
+      "bg": {
+       "lat": 13,
+       "far": 34,
+       "camera": {
+        "tee_x": 600,
+        "far_x": 500
+       },
+       "markers": false,
+       "kind": "replay",
+       "tod": "day",
+       "seed": 6,
+       "no_tee_ball": true,
+       "hole": {
+        "length": 16.0,
+        "par": 3,
+        "tee": false,
+        "green": [
+         2,
+         16.0
+        ],
+        "green_r": 15,
+        "fairway_width": 26,
+        "route": [
+         [
+          2,
+          -10.0
+         ],
+         [
+          2,
+          16.0
+         ]
+        ],
+        "water": [
+         [
+          -21,
+          -4.0,
+          9,
+          9
+         ]
+        ],
+        "bunkers": [
+         [
+          20,
+          6.0,
+          5,
+          3
+         ],
+         [
+          21,
+          24.0,
+          5,
+          3
+         ]
+        ],
+        "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2005 Masters"
+       },
+       "flag": [
+        -4,
+        19.0
+       ],
+       "shots": [
+        {
+         "from": [
+          -12,
+          34.0
+         ],
+         "to": [
+          -12,
+          34.05
+         ],
+         "type": "roll",
+         "cue": 1,
+         "delay": -5,
+         "dur": 0.1
+        },
+        {
+         "from": [
+          -12,
+          34.0
+         ],
+         "to": [
+          3,
+          25.0
+         ],
+         "height": 3,
+         "cue": 1,
+         "delay": 1.3,
+         "dur": 0.9,
+         "tag": "Aims way left"
+        },
+        {
+         "from": [
+          3,
+          25.0
+         ],
+         "to": [
+          -3.4,
+          19.2
+         ],
+         "type": "roll",
+         "via": [
+          [
+           4.5,
+           22.5
+          ]
+         ],
+         "cue": 2,
+         "delay": 0.3,
+         "dur": 3.2
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          4.5,
+          22.5
+         ],
+         "text": "Right-angle turn",
+         "dx": 130,
+         "dy": -110,
+         "cue": 2,
+         "delay": 1.2,
+         "hold": 2.2
+        }
+       ]
+      }
+     },
+     {
+      "cue": 3,
+      "delay": -0.3,
+      "bg": {
+       "kind": "putt",
+       "tod": "day",
+       "seed": 6,
+       "ppi": 52,
+       "cup": [
+        470,
+        1280
+       ],
+       "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 2005 Masters",
+       "shots": [
+        {
+         "pts": [
+          [
+           10.5,
+           -9.0
+          ],
+          [
+           5.0,
+           -3.6
+          ],
+          [
+           2.35,
+           -1.05
+          ]
+         ],
+         "cue": 3,
+         "delay": -0.3,
+         "dur": 1.1,
+         "ease": 2.2
+        },
+        {
+         "pts": [
+          [
+           2.35,
+           -1.05
+          ],
+          [
+           0.2,
+           -0.1
+          ]
+         ],
+         "cue": 3,
+         "delay": 2.35,
+         "dur": 0.4,
+         "ease": 1.3,
+         "holed": true
+        }
+       ],
+       "labels": [
+        {
+         "at": [
+          2.35,
+          -1.05
+         ],
+         "text": "2 SECONDS ON THE LIP",
+         "dx": 40,
+         "dy": -200,
+         "cue": 3,
+         "delay": 0.5,
+         "hold": 1.9,
+         "size": 54,
+         "red": true
+        }
+       ],
+       "result": {
+        "text": "BIRDIE \u00b7 WON IN A PLAYOFF",
+        "cue": 4,
+        "delay": 0.2
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "fact",
+   "chip": "PRACTICE ROUNDS",
+   "headline": [
+    "Skipped",
+    "*ACROSS THE POND*."
+   ],
+   "lines": [
+    "In practice rounds, players skip balls across the pond.",
+    "Vijay Singh skipped one in for an ace in two thousand nine.",
+    "In twenty twenty, on his birthday, Jon Rahm hits a low four-iron.",
+    "Skip, skip, skip. Onto the green. Down the slope. And in. His second ace in two days."
+   ],
+   "bg": {
+    "kind": "replay",
+    "tod": "morning",
+    "seed": 3,
+    "markers": false,
+    "hole": {
+     "length": 170,
+     "par": 3,
+     "green": [
+      2,
+      170
+     ],
+     "green_r": 15,
+     "fairway_width": 26,
+     "water": [
+      [
+       -16,
+       96,
+       20,
+       72
+      ]
+     ],
+     "bunkers": [
+      [
+       20,
+       160,
+       5,
+       3
+      ],
+      [
+       21,
+       178,
+       5,
+       3
+      ]
+     ],
+     "label": "Augusta National, 16th \u00b7 170-yd par 3 \u00b7 practice round, 2020"
+    },
+    "flag": [
+     -4,
+     173
+    ],
+    "shots": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -9,
+       52
+      ],
+      "height": 3,
+      "cue": 2,
+      "delay": 2.4,
+      "dur": 0.7,
+      "tag": "4-iron, low"
+     },
+     {
+      "from": [
+       -9,
+       52
+      ],
+      "to": [
+       -3,
+       146
+      ],
+      "type": "roll",
+      "hops": 5,
+      "hop_height": 4,
+      "cue": 3,
+      "delay": 0.0,
+      "dur": 1.6,
+      "tag": "Skip, skip, skip"
+     },
+     {
+      "from": [
+       -3,
+       146
+      ],
+      "to": [
+       -4,
+       173
+      ],
+      "type": "roll",
+      "via": [
+       [
+        8,
+        160
+       ]
+      ],
+      "cue": 3,
+      "delay": 1.65,
+      "dur": 1.6
+     }
+    ],
+    "finish": "hole",
+    "result": "SKIP-SHOT ACE!",
+    "zoom": [
+     {
+      "cue": 3,
+      "delay": 1.2,
+      "at": [
+       0,
+       160
+      ],
+      "scale": 2.4,
+      "dur": 0.8,
+      "screen": [
+       540,
+       1250
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       -22,
+       110
+      ],
+      "text": "The pond",
+      "dx": -60,
+      "dy": 80,
+      "cue": 0,
+      "delay": 1.0,
+      "hold": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "end",
+   "lines": [
+    "Which is the wildest? Comment one, two or three.",
+    "Send this to a friend still waiting for their first ace."
+   ],
+   "headline": [
+    "Which one is",
+    "*WILDEST*?"
+   ],
+   "chip": "Comment 1, 2 or 3",
+   "notes": [
+    "Send this to a friend still",
+    "*waiting for their first ace.*"
+   ]
+  }
+ ]
+}
